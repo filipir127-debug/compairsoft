@@ -39,6 +39,10 @@ SYNONYMS = {
     "coyote brown": "coyote", "ranger green": "ranger", "green gas": "greengas", "red gas": "redgas",
     "black gas": "blackgas", "top gas": "topgas",
     "midcap": "mid cap", "hicap": "hi cap", "lowcap": "low cap", "realcap": "real cap",
+    # Czech magazine types and foreign shops' words (Taiwangun in English, Begadi in German/English)
+    "tlacny": "mid cap", "tlacna": "mid cap", "tlacne": "mid cap", "tocny": "hi cap", "tocna": "hi cap", "tocne": "hi cap",
+    "magazin": "magazine", "magazines": "magazine", "schwarz": "black", "oliv": "olive", "sand": "tan",
+    "grau": "grey", "grun": "green", "braun": "brown", "maske": "mask", "handschuhe": "gloves", "pistole replica": "pistol",
 }
 
 _MULTI = sorted((k for k in SYNONYMS if " " in k), key=len, reverse=True)
@@ -46,6 +50,7 @@ _MULTI = sorted((k for k in SYNONYMS if " " in k), key=len, reverse=True)
 
 def normalize(title: str) -> str:
     t = strip_accents(title.lower())
+    t = re.sub(r"\[[a-z-]*\d[a-z0-9-]*\]", " ", t)          # shop codes in brackets: "[P417M]" (a brand "[CYMA]" stays)
     t = re.sub(r"(\d)[.,](\d)", r"\1\2", t)               # 1.000 → 1000, 0,25 → 025
     t = re.sub(r"(\d+)\s*(rds?|ran|bb|ks|mah|g|j|fps)\b", r"\1 \2", t)
     t = re.sub(r"[^a-z0-9]+", " ", t)

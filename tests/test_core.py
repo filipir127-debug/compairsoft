@@ -676,3 +676,42 @@ def test_shipping_from_feed_and_from_shop_rules(tmp_path):
     shard = next(v for f in (tmp_path / "dist/data/p").glob("*.json") for v in json.loads(f.read_text()).values())
     ship = {o["s"]: o.get("d") for o in shard["o"]}
     assert ship == {"Feed shop": 59, "Rule shop": 0, "Unknown shop": None}   # 2100 >= free_over: free
+
+
+def test_crawl_adds_language_query_and_cleans_names():
+    from airsoftcompare.sources.sitemap import crawl, extract_product
+
+    class F:
+        def __init__(self): self.got = []
+        def get(self, url):
+            self.got.append(url)
+            class R: pass
+            r = R(); r.url = url
+            r.content = (b'<html><head><link rel="canonical" href="https://shop.de/p.html">'
+                         b'<script type="application/ld+json">{"@type":"Product","name":"E&amp;L M4 Magazine [P417M] | Shop",'
+                         b'"brand":{"name":"CYMA FB4062G2SP | Available"},"offers":{"price":"23.9","priceCurrency":"EUR"}}'
+                         b'</script></head></html>')
+            return r
+    f = F()
+    shop = {"name": "Shop", "url": "https://shop.de", "sitemap_url": "x", "url_query": "___store=en"}
+    import airsoftcompare.sources.sitemap as sm
+    orig = sm.iter_sitemap
+    sm.iter_sitemap = lambda fetcher, u: iter(["https://shop.de/p.html"])
+    try:
+        (o,) = list(crawl(f, shop, "EUR"))
+    finally:
+        sm.iter_sitemap = orig
+    assert f.got == ["https://shop.de/p.html?___store=en"] and o.url == "https://shop.de/p.html?___store=en"
+    assert o.title == "E&L M4 Magazine [P417M]" and o.brand == "CYMA" and o.currency == "EUR"
+
+
+@pytest.mark.parametrize("title,expected", [
+    ("LCT AK 105 Semi AEG with Begadi CORE EFCS / Mosfet", "guns"),
+    ('ICS Pro Arms PAR MK3 16" S-AEG mit Begadi CORE EFCS / Mosfet', "guns"),
+    ('Cyma CM.127A "Gen 5.5" AEP with Begadi CORE EFCS/Mosfet, CNC HopUp', "pistols"),
+    ("Mosfet for S-AEG V2 gearbox", "parts"),
+    ("Zásobník pro AEP Glock 18C", "magazines"),
+])
+def test_foreign_whole_gun_names(title, expected):
+    from airsoftcompare.categories import categorize
+    assert categorize(title) == expected

@@ -10,6 +10,7 @@ import json
 import logging
 import re
 import time
+from html import unescape
 from typing import Callable, Iterable, Iterator
 from urllib.parse import urljoin, urlsplit
 
@@ -164,6 +165,20 @@ def _offer_from_microdata(doc, page_url: str, default_currency: str) -> Offer | 
 
 def extract_product(page: str | bytes, page_url: str, default_currency: str = "CZK") -> Offer | None:
     """Return the product on a page, or None when the page isn't a product page."""
+    offer = _extract(page, page_url, default_currency)
+    if offer:
+        # "CM.513 Sport Line [CYMA] | Taiwangun": the shop's name after a bar is not part of the product's
+        offer.title = unescape(offer.title)  # "E&amp;L" in some shops' JSON-LD
+        offer.title = re.sub(r"\s+\|\s+[^|]{2,40}$", "", offer.title).strip() or offer.title
+        if offer.brand:  # "CYMA FB4062G2SP | Available" -> "CYMA"
+            words = offer.brand.split("|")[0].split()
+            while len(words) > 1 and re.search(r"\d", words[-1]):
+                words.pop()
+            offer.brand = " ".join(words) or None
+    return offer
+
+
+def _extract(page: str | bytes, page_url: str, default_currency: str = "CZK") -> Offer | None:
     try:
         doc = html.fromstring(page)
     except (etree.ParserError, ValueError):
@@ -234,6 +249,8 @@ def crawl(fetcher: Fetcher, shop: dict, default_currency: str = "CZK",
             if url in seen or (include and not include.search(url)) or (exclude and exclude.search(url)):
                 continue
             seen.add(url)
+            if shop.get("url_query"):  # e.g. "___store=en": the shop's English version of the page
+                url += ("&" if "?" in url else "?") + shop["url_query"]
             if skip(url):
                 continue
             if fetched >= max_pages:
@@ -248,6 +265,8 @@ def crawl(fetcher: Fetcher, shop: dict, default_currency: str = "CZK",
                 continue
             offer = extract_product(r.content, r.url, default_currency)
             if offer:
+                if shop.get("url_query"):
+                    offer.url = url  # keep the language: the canonical address drops it
                 yield offer
 
 

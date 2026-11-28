@@ -200,6 +200,14 @@ def categorize(title: str, shop_category: str | None = None) -> str:
     """The product name decides when it names the product; otherwise the shop's own category
     path is asked before loose hints like a gun model or "CO2"."""
     found, sure = _classify(title)
+    # Foreign shops name whole guns by their type: "LCT AK 105 Semi AEG with Begadi CORE EFCS / Mosfet",
+    # "ICS PAR MK3 S-AEG mit …", "Cyma CM.127A AEP with …". A part says what it's for ("… for AEP").
+    t = _norm(title)
+    if not re.search(r"\b(for|fur|pro(?! arms)|na|do|pasuje|kompatib\w*|compatible|fits?)\b[^,]{0,25}\b(s-?aeg|semi aeg|aeg|aep)\b", t):
+        if re.search(r"\b(s-?aeg|semi aeg)\b", t) and found in (None, "parts", "other", "guns"):
+            found, sure = "guns", True
+        elif re.search(r"\baep\b", t) and found in (None, "parts", "other", "guns"):
+            found, sure = "pistols", True
     if not sure:
         shop_says = _match_path(shop_category) if shop_category else None
         if shop_says and (not found or found in GUN_TYPES | {"gas", "bbs"} or shop_says not in GUN_TYPES):

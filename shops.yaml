@@ -117,6 +117,26 @@ shops:
     max_pages: 2000
     shipping: {from: 6.9, currency: EUR}   # GLS from Austria; checked 28.11.2026
 
+  # ---- Foreign shops (prices in EUR, converted at the ČNB rate; names in English / German) ----
+  - name: Taiwangun                # Poland; English site
+    url: https://www.taiwangun.com
+    type: sitemap
+    sitemap_url: https://www.taiwangun.com/downloads/sitemap/products_1_eng.xml   # products only (~7 300)
+    include: '^https://www\.taiwangun\.com/[a-z0-9-]+/[a-z0-9-]+$'                  # /<category>/<product>
+    currency: EUR
+    shipping: {from: 12.5, currency: EUR}   # to Czechia; checked 28.11.2026
+    max_pages: 8000
+
+  - name: Begadi                   # Germany; English site
+    url: https://www.begadi.com
+    type: sitemap
+    sitemap_url: https://www.begadi.com/sitemap/sitemap_en.xml
+    include: '^https://www\.begadi\.com/[^/]+\.html$'      # products sit at the top level, categories in folders
+    url_query: ___store=en                                   # English names (the sitemap's pages are German)
+    currency: EUR
+    shipping: {from: 17.9, currency: EUR}   # DHL / DPD parcel to Czechia; checked 28.11.2026
+    max_pages: 20000
+
   # Not added:
   #  - actionshop.cz: product pages carry no machine-readable price/stock; ask them for a Heureka feed.
   #  - evike-europe.com: refuses automated requests (HTTP 403).
