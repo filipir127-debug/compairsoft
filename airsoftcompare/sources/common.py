@@ -36,6 +36,7 @@ class Offer:
     brand: str | None = None
     image: str | None = None
     shop_category: str | None = None
+    shipping: float | None = None   # cheapest delivery in the offer's currency (Heureka <DELIVERY>)
 
 
 # ---------------------------------------------------------------- prices

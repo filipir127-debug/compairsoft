@@ -21,7 +21,7 @@
       showMore: "Show more", showLess: "Show less", any: "Any", allOf: "All", results: "Show {n} products",
       "sort.relevance": "Most compared", "sort.price_asc": "Cheapest", "sort.price_desc": "Most expensive", "sort.savings": "Biggest saving", "sort.name": "Name",
       prev: "‹ Previous", next: "Next ›", pageOf: "Page {p} of {n}", nothing: "Nothing matches these filters.",
-      inStock: "In stock", inStockOf: "In stock · {k} of {s} shops", outOfStock: "Out of stock", fromP: "from", compareN: "Compare {n} shops ›", oneShop: "1 shop",
+      shipFree: "Free shipping", shipFrom: "+ shipping from {v}", cheapestShip: "Cheapest with shipping", inStock: "In stock", inStockOf: "In stock · {k} of {s} shops", outOfStock: "Out of stock", fromP: "from", compareN: "Compare {n} shops ›", oneShop: "1 shop",
       compareOffers: "Compare {n} offers", compareOffer: "Compare 1 offer", priceCmp: "Price comparison", priceHist: "Price history", similar: "Similar products",
       brand: "Brand", category: "Category", upTo: "up to {v}", save: "save", inStockAt: "In stock at {k} of {s} shops", outEverywhere: "Out of stock everywhere",
       removed: "Removed", unknown: "Availability unknown", goShop: "Go to shop", cheapest: "Cheapest",
@@ -50,7 +50,7 @@
       showMore: "Zobrazit více", showLess: "Zobrazit méně", any: "Libovolně", allOf: "Vše", results: "Zobrazit {n} produktů",
       "sort.relevance": "Nejvíce porovnávané", "sort.price_asc": "Nejlevnější", "sort.price_desc": "Nejdražší", "sort.savings": "Největší úspora", "sort.name": "Název",
       prev: "‹ Předchozí", next: "Další ›", pageOf: "Strana {p} z {n}", nothing: "Těmto filtrům nic neodpovídá.",
-      inStock: "Skladem", inStockOf: "Skladem · {k} z {s} obchodů", outOfStock: "Není skladem", fromP: "od", compareN: "Porovnat {n} obchodů ›", oneShop: "1 obchod",
+      shipFree: "Doprava zdarma", shipFrom: "+ doprava od {v}", cheapestShip: "Nejlevnější s dopravou", inStock: "Skladem", inStockOf: "Skladem · {k} z {s} obchodů", outOfStock: "Není skladem", fromP: "od", compareN: "Porovnat {n} obchodů ›", oneShop: "1 obchod",
       compareOffers: "Porovnat {n} nabídek", compareOffer: "Zobrazit nabídku", priceCmp: "Porovnání cen", priceHist: "Vývoj ceny", similar: "Podobné produkty",
       brand: "Značka", category: "Kategorie", upTo: "až {v}", save: "ušetříte", inStockAt: "Skladem v {k} z {s} obchodů", outEverywhere: "Nikde skladem",
       removed: "Odstraněno", unknown: "Dostupnost neznámá", goShop: "Do obchodu", cheapest: "Nejlevnější",
@@ -79,7 +79,7 @@
       showMore: "Zobraziť viac", showLess: "Zobraziť menej", any: "Ľubovoľne", allOf: "Všetko", results: "Zobraziť {n} produktov",
       "sort.relevance": "Najviac porovnávané", "sort.price_asc": "Najlacnejšie", "sort.price_desc": "Najdrahšie", "sort.savings": "Najväčšia úspora", "sort.name": "Názov",
       prev: "‹ Predchádzajúca", next: "Ďalšia ›", pageOf: "Strana {p} z {n}", nothing: "Týmto filtrom nič nezodpovedá.",
-      inStock: "Skladom", inStockOf: "Skladom · {k} z {s} obchodov", outOfStock: "Nie je skladom", fromP: "od", compareN: "Porovnať {n} obchodov ›", oneShop: "1 obchod",
+      shipFree: "Doprava zadarmo", shipFrom: "+ doprava od {v}", cheapestShip: "Najlacnejšie s dopravou", inStock: "Skladom", inStockOf: "Skladom · {k} z {s} obchodov", outOfStock: "Nie je skladom", fromP: "od", compareN: "Porovnať {n} obchodov ›", oneShop: "1 obchod",
       compareOffers: "Porovnať {n} ponúk", compareOffer: "Zobraziť ponuku", priceCmp: "Porovnanie cien", priceHist: "Vývoj ceny", similar: "Podobné produkty",
       brand: "Značka", category: "Kategória", upTo: "až {v}", save: "ušetríte", inStockAt: "Skladom v {k} z {s} obchodov", outEverywhere: "Nikde skladom",
       removed: "Odstránené", unknown: "Dostupnosť neznáma", goShop: "Do obchodu", cheapest: "Najlacnejšie",
@@ -108,7 +108,7 @@
       showMore: "Mehr anzeigen", showLess: "Weniger anzeigen", any: "Beliebig", allOf: "Alle", results: "{n} Produkte anzeigen",
       "sort.relevance": "Meist verglichen", "sort.price_asc": "Günstigste", "sort.price_desc": "Teuerste", "sort.savings": "Größte Ersparnis", "sort.name": "Name",
       prev: "‹ Zurück", next: "Weiter ›", pageOf: "Seite {p} von {n}", nothing: "Keine Produkte passen zu diesen Filtern.",
-      inStock: "Auf Lager", inStockOf: "Auf Lager · {k} von {s} Shops", outOfStock: "Nicht auf Lager", fromP: "ab", compareN: "{n} Shops vergleichen ›", oneShop: "1 Shop",
+      shipFree: "Versandkostenfrei", shipFrom: "+ Versand ab {v}", cheapestShip: "Am günstigsten mit Versand", inStock: "Auf Lager", inStockOf: "Auf Lager · {k} von {s} Shops", outOfStock: "Nicht auf Lager", fromP: "ab", compareN: "{n} Shops vergleichen ›", oneShop: "1 Shop",
       compareOffers: "{n} Angebote vergleichen", compareOffer: "Angebot ansehen", priceCmp: "Preisvergleich", priceHist: "Preisverlauf", similar: "Ähnliche Produkte",
       brand: "Marke", category: "Kategorie", upTo: "bis {v}", save: "Ersparnis", inStockAt: "Auf Lager in {k} von {s} Shops", outEverywhere: "Überall ausverkauft",
       removed: "Entfernt", unknown: "Verfügbarkeit unbekannt", goShop: "Zum Shop", cheapest: "Günstigster",
@@ -843,14 +843,21 @@
         itemListElement: crumbs.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE_URL + path })),
       }],
     });
+    // The offer that is cheapest once delivery is added: only when delivery is known for every offer in
+    // stock (an unknown one could be cheaper still)
+    const inStock = d.o.map((o, i) => [i, o]).filter(([, o]) => o.a && o.k !== 0);
+    const bestShip = inStock.length > 1 && inStock.every(([, o]) => o.d != null)
+      ? inStock.reduce((b, x) => (x[1].v + x[1].d < b[1].v + b[1].d ? x : b))[0] : -1;
     const offers = d.o.map((o, i) => {
       const best = i === 0 && o.k !== 0 && o.a;
       const st = !o.a ? `<span class="stock no">${t("removed")}</span>` : o.k === 1 ? `<span class="stock yes">${t("inStock")}</span>`
         : o.k === 0 ? `<span class="stock no">${t("outOfStock")}</span>` : `<span class="stock">${t("unknown")}</span>`;
       const foreign = o.y && o.y !== cur && o.y !== BASE && o.r != null ? `<small>${o.r.toFixed(2)} ${esc(o.y)}</small>` : "";
+      const ship = o.d == null ? "" : `<small class="o-ship">${o.d > 0 ? t("shipFrom", { v: money(o.d) }) : t("shipFree")}</small>`;
+      const shipTag = i === bestShip && !best ? `<span class="tag tag-ship">${t("cheapestShip")}</span>` : "";
       return `<div class="offer ${best ? "best" : ""} ${o.a ? "" : "gone"}">
-        <div class="o-shop"><b>${esc(o.s)}</b>${best && d.o.length > 1 ? `<span class="tag">${t("cheapest")}</span>` : ""}<div class="o-title" title="${esc(o.t)}">${esc((tr && tr.o[i]) || o.t)}</div></div>
-        <div class="o-stock">${st}</div><div class="o-price">${money(o.v)}${foreign}</div>
+        <div class="o-shop"><b>${esc(o.s)}</b>${best && d.o.length > 1 ? `<span class="tag">${t("cheapest")}</span>` : ""}${shipTag}<div class="o-title" title="${esc(o.t)}">${esc((tr && tr.o[i]) || o.t)}</div></div>
+        <div class="o-stock">${st}</div><div class="o-price">${money(o.v)}${foreign}${ship}</div>
         <a class="btn btn-shop" href="${esc(safeUrl(o.u) || "#")}" target="_blank" rel="noopener noreferrer nofollow">${t("goShop")}</a></div>`;
     }).join("");
     app.innerHTML = `

@@ -298,6 +298,24 @@ def export_site(cfg: dict, out: str | Path) -> None:
     cards = {p["id"]: _card(p, shops_of, _brand(p, known)) for p in products}
     similar = _similar(products)
 
+    # Shipping: the cheapest delivery the shop's feed gives for the item, else the shop's rule in
+    # shops.yaml (shipping: {from: 55, free_over: 2000}, amounts in the base currency unless the rule names
+    # its currency: {from: 6.9, currency: EUR}); unknown -> not shown.
+    rules = {s["name"]: s.get("shipping") or {} for s in cfg["shops"]}
+
+    def shipping_of(o) -> float | None:
+        if "shipping" in o.keys() and o["shipping"] is not None:
+            return _num(o["shipping"])
+        rule = rules.get(shop_name.get(o["shop_id"]), {})
+        if "from" not in rule or o["price_base"] is None:
+            return None
+        rate = rates.get(str(rule.get("currency", settings["base_currency"])).upper(), 1 if "currency" not in rule else None)
+        if not rate:
+            return None
+        if rule.get("free_over") and o["price_base"] >= rule["free_over"] * rate:
+            return 0
+        return _num(round(rule["from"] * rate))
+
     # Product detail shards
     shards: dict[str, dict] = defaultdict(dict)
     for p in products:
@@ -305,7 +323,8 @@ def export_site(cfg: dict, out: str | Path) -> None:
         shards[pid[:2]][pid] = {
             "p": {**cards[pid], "b": p["brand"], "e": p["ean"], "orig": safe_url(p["image"]) or ""},
             "o": [{"s": shop_name[o["shop_id"]], "t": o["title"], "u": safe_url(o["url"]) or "#", "v": _num(o["price_base"]),
-                   "r": _num(o["price"]), "y": o["currency"], "k": o["in_stock"], "a": o["active"]}
+                   "r": _num(o["price"]), "y": o["currency"], "k": o["in_stock"], "a": o["active"],
+                   **({"d": d} if (d := shipping_of(o)) is not None else {})}
                   for o in offers.get(pid, [])],
             "hist": history.get(pid, {}),
             "sim": [{k: v for k, v in cards[q].items() if k != "h"} for q in similar.get(pid, [])[:6]],

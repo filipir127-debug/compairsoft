@@ -35,11 +35,13 @@ shops:
     url: https://www.airsoft-online.cz
     type: feed
     feed_url: https://www.airsoft-online.cz/heureka.xml
+    shipping: {from: 55, free_over: 2000}   # Balíkovna; checked 28.11.2026
 
   - name: AirsoftShop
     url: https://airsoftshop.cz
     type: feed
     feed_url: https://airsoftshop.cz/heureka.xml
+    shipping: {from: 60}   # GLS Parcel Shop; free-shipping limit not known yet; checked 28.11.2026
 
   - name: AirsoftGuns
     url: https://www.airsoftguns.cz
@@ -61,6 +63,7 @@ shops:
     timeout: 180                # its sitemap is generated on the fly and is slow
     exclude: '/(blog|clanky|novinky|kontakt|kosik|obchodni-podminky|search|vyhledavani)'
     max_pages: 4000
+    shipping: {from: 69}   # GLS výdejní místo (free for bigger orders; limit not known yet); checked 28.11.2026
 
   - name: Anareus
     url: https://www.anareus.cz
@@ -68,6 +71,7 @@ shops:
     sitemap_url: https://www.anareus.cz/3_cs_0_sitemap.xml   # Czech only; gb/sk are copies
     include: '/cs/[^/]+/\d+-[^/]+\.html$'                    # product pages: /cs/<category>/<id>-<name>.html
     max_pages: 12000
+    shipping: {from: 64}   # GLS výdejní místo; free-shipping limit not known yet; checked 28.11.2026
 
   - name: Army Airsoft
     url: https://www.army-airsoft.cz
@@ -75,30 +79,35 @@ shops:
     exclude: '/(znacka|blog|clanky|kontakt|kosik|obchodni-podminky)/'
     title_strip: '\s+(?:Airsoft|Army shop)?\s*-\s*Army-Airsoft\.cz\s*$'
     max_pages: 20000
+    shipping: {from: 75}   # GLS ParcelShop (SK 290 Kč, PL/DE/AT 590 Kč); free-shipping limit not known yet; checked 28.11.2026
 
   - name: Airsoft Morava
     url: https://www.airsoftmorava.cz
     type: sitemap
     exclude: '/(znacka|blog|clanky|kontakt|kosik|obchodni-podminky)/'
     max_pages: 5000
+    shipping: {from: 65, free_over: 5000}   # GLS výdejní místo; free over 5000 by GLS; checked 28.11.2026
 
   - name: Fallens Airsoft
     url: https://www.fallens-airsoft.cz
     type: sitemap
     exclude: '/cs/(news|contactus|blog|clanky)|nase-zkusenosti'
     max_pages: 2000
+    shipping: {from: 93}   # DPD výdejní místo; checked 28.11.2026
 
   - name: Colosus                 # also sells bows, knives, swords – those land in "Other"
     url: https://www.colosus.cz
     type: sitemap
     exclude: 'obchodni-podminky|/zeta/'
     max_pages: 12000
+    shipping: {from: 55, free_over: 3000}   # Balíkovna; checked 28.11.2026
 
   - name: Catus Airsoft
     url: https://www.catus-airsoft.cz
     type: sitemap
     exclude: '/(blog|o-nas|doprava|platba|kontakt)'
     max_pages: 22000
+    shipping: {from: 164}   # Zásilkovna / DPD výdejní místo; checked 28.11.2026
 
   - name: Novritsch EU
     url: https://eu.novritsch.com
@@ -106,6 +115,7 @@ shops:
     include: '/product/'
     currency: EUR
     max_pages: 2000
+    shipping: {from: 6.9, currency: EUR}   # GLS from Austria; checked 28.11.2026
 
   # Not added:
   #  - actionshop.cz: product pages carry no machine-readable price/stock; ask them for a Heureka feed.

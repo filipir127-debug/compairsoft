@@ -643,3 +643,36 @@ def test_matching_keeps_pack_sizes_brands_and_reused_eans_apart():
     assert g[1] == g[2] and g[0] != g[1]   # the 5-packs together, the single cartridge apart
     assert g[3] != g[4]                    # UHC and G&G BBs are different products
     assert g[5] != g[6]                    # one EAN, a magazine and cartridges 9x the price
+
+
+def test_shipping_from_feed_and_from_shop_rules(tmp_path):
+    import json
+    from airsoftcompare import db as dbmod
+    from airsoftcompare.export import export_site
+    from airsoftcompare.matching import rebuild_products
+    from airsoftcompare.sources.common import Offer
+    from airsoftcompare.sources.feed import parse_feed
+    from airsoftcompare.updater import _shop_id, save_offer
+    feed = b"""<SHOP><SHOPITEM><PRODUCTNAME>Glock 17 CO2</PRODUCTNAME><URL>https://a.cz/g</URL><PRICE_VAT>2000</PRICE_VAT>
+      <DELIVERY><DELIVERY_ID>PPL</DELIVERY_ID><DELIVERY_PRICE>79</DELIVERY_PRICE></DELIVERY>
+      <DELIVERY><DELIVERY_ID>BALIKOVNA</DELIVERY_ID><DELIVERY_PRICE>59</DELIVERY_PRICE><DELIVERY_PRICE_COD>99</DELIVERY_PRICE_COD></DELIVERY>
+      </SHOPITEM></SHOP>"""
+    (fo,) = list(parse_feed(feed))
+    assert fo.shipping == 59
+    dbfile = tmp_path / "t.db"
+    conn = dbmod.connect(str(dbfile))
+    a = _shop_id(conn, {"name": "Feed shop", "url": "https://a.cz", "type": "feed"})
+    b = _shop_id(conn, {"name": "Rule shop", "url": "https://b.cz", "type": "sitemap"})
+    c = _shop_id(conn, {"name": "Unknown shop", "url": "https://c.cz", "type": "sitemap"})
+    fo.ean = "1234567890123"
+    save_offer(conn, a, fo, {"CZK": 1.0})
+    for sid, price in ((b, 2100), (c, 1990)):
+        save_offer(conn, sid, Offer(url=f"https://x{sid}.cz/g", title="Glock 17 CO2", price=price, currency="CZK",
+                                    in_stock=True, ean="1234567890123"), {"CZK": 1.0})
+    rebuild_products(conn)
+    export_site({"settings": {"database": str(dbfile), "base_currency": "CZK"},
+                 "shops": [{"name": "Feed shop"}, {"name": "Rule shop", "shipping": {"from": 55, "free_over": 2000}},
+                           {"name": "Unknown shop"}]}, tmp_path / "dist")
+    shard = next(v for f in (tmp_path / "dist/data/p").glob("*.json") for v in json.loads(f.read_text()).values())
+    ship = {o["s"]: o.get("d") for o in shard["o"]}
+    assert ship == {"Feed shop": 59, "Rule shop": 0, "Unknown shop": None}   # 2100 >= free_over: free

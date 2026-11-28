@@ -709,3 +709,6 @@ h2.sec-title:not(.sec-head .sec-title) { border-bottom: 2px solid var(--ink); pa
 .prose p a, .promo .lead a, .intro p a, .promo .tips a { text-decoration: underline; text-underline-offset: 2px; }
 /* filters wait (dimmed) while the whole catalogue loads behind the first page of All products */
 .filters.pending .filters-box > :not(summary) { opacity: .45; pointer-events: none; }
+/* delivery under an offer's price */
+.o-ship { display: block; font: 500 11.5px var(--f-mono); color: var(--muted); letter-spacing: .02em; margin-top: 2px; }
+.tag-ship { background: var(--ink); color: var(--panel); }

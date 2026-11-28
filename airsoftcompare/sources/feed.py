@@ -42,7 +42,20 @@ def _fields(el) -> dict[str, str]:
     return out
 
 
-def _to_offer(f: dict[str, str], default_currency: str) -> Offer | None:
+def _delivery(el) -> float | None:
+    """Cheapest of the item's Heureka <DELIVERY> options (prepaid; cash on delivery costs more)."""
+    prices = []
+    for d in el:
+        if _local(d.tag).upper() == "DELIVERY":
+            for x in d:
+                if _local(x.tag).upper() == "DELIVERY_PRICE":
+                    p = parse_price((x.text or "").strip())
+                    if p is not None and p >= 0:
+                        prices.append(p)
+    return min(prices) if prices else None
+
+
+def _to_offer(f: dict[str, str], default_currency: str, shipping: float | None = None) -> Offer | None:
     title = f.get("productname") or f.get("product") or f.get("title")
     url = safe_url(f.get("url") or f.get("link"))
     if not title or not url:
@@ -61,6 +74,7 @@ def _to_offer(f: dict[str, str], default_currency: str) -> Offer | None:
         brand=f.get("manufacturer") or f.get("brand"),
         image=safe_url(f.get("imgurl") or f.get("image_link"), url),
         shop_category=f.get("categorytext") or f.get("product_type") or f.get("google_product_category"),
+        shipping=shipping,
     )
 
 
@@ -73,7 +87,7 @@ def parse_feed(data: bytes, default_currency: str = "CZK") -> Iterator[Offer]:
         if _local(el.tag) not in ITEM_TAGS:
             continue
         fields = _fields(el)
-        offer = _to_offer(fields, default_currency)
+        offer = _to_offer(fields, default_currency, _delivery(el))
         el.clear()
         if offer:
             # Variants (sizes, lengths) often share one product URL; keep them apart.

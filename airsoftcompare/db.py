@@ -64,4 +64,6 @@ def connect(path: str | Path) -> sqlite3.Connection:
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA foreign_keys=ON")
     conn.executescript(SCHEMA)
+    if "shipping" not in {r[1] for r in conn.execute("PRAGMA table_info(offers)")}:
+        conn.execute("ALTER TABLE offers ADD COLUMN shipping REAL")  # cheapest delivery, base currency
     return conn

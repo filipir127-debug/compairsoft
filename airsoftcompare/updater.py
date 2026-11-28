@@ -43,21 +43,22 @@ def save_offer(conn: sqlite3.Connection, shop_id: int, o: Offer, rates: dict, da
         else:
             log.warning("Offer with an invalid currency code %r ignored in comparisons.", cur[:10])
     price_base = round(o.price * rate, 2) if (o.price is not None and rate) else None
+    shipping = round(o.shipping * rate, 2) if (o.shipping is not None and rate) else None
     now = _now()
     with _write_lock, conn:
         conn.execute("""
             INSERT INTO offers (shop_id, url, title, norm_title, price, currency, price_base, in_stock,
-                                ean, brand, image, shop_category, category, active, first_seen, updated_at)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?)
+                                ean, brand, image, shop_category, category, active, first_seen, updated_at, shipping)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,1,?,?,?)
             ON CONFLICT(shop_id, url) DO UPDATE SET
                 title=excluded.title, norm_title=excluded.norm_title, price=excluded.price,
                 currency=excluded.currency, price_base=excluded.price_base, in_stock=excluded.in_stock,
                 ean=COALESCE(excluded.ean, offers.ean), brand=COALESCE(excluded.brand, offers.brand),
                 image=COALESCE(excluded.image, offers.image), shop_category=excluded.shop_category,
-                category=excluded.category, active=1, updated_at=excluded.updated_at
+                category=excluded.category, active=1, updated_at=excluded.updated_at, shipping=excluded.shipping
         """, (shop_id, o.url, o.title, normalize(o.title), o.price, o.currency, price_base,
               None if o.in_stock is None else int(o.in_stock), o.ean, o.brand, o.image,
-              o.shop_category, categorize(o.title, o.shop_category), now, now))
+              o.shop_category, categorize(o.title, o.shop_category), now, now, shipping))
         if price_base is not None:
             oid = conn.execute("SELECT id FROM offers WHERE shop_id=? AND url=?", (shop_id, o.url)).fetchone()[0]
             conn.execute("INSERT OR REPLACE INTO price_history VALUES (?,?,?)",
