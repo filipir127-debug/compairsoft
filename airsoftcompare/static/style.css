@@ -756,7 +756,7 @@ h2.sec-title:not(.sec-head .sec-title) { border-bottom: 2px solid var(--ink); pa
   :root:not([data-theme="light"]) .top { background: linear-gradient(rgba(26, 27, 24, .6), rgba(26, 27, 24, .6)), url(camo-dark.svg) 0 0 / 640px 400px; }
   :root:not([data-theme="light"]) .top-nav :is(a, .lang, .theme-btn, select) { text-shadow: none; }
 }
-/* the plate runs out to the screen's left edge; on wider screens it fills the header's height */
-.top-inner .logo { background: var(--brand-2); padding: 6px 14px 6px 0;
-  box-shadow: 0 0 0 100vmax var(--brand-2); clip-path: inset(0 0 0 -100vmax); }
-@media (min-width: 641px) { .top-inner .logo { align-self: stretch; padding: 0 22px 0 0; } }
+/* the plate sits just around the logo (camo shows on both sides); on wider screens it fills the
+   header's height. The negative margin keeps the logo where it was. */
+.top-inner .logo { background: var(--brand-2); padding: 6px 10px; margin-left: -10px; }
+@media (min-width: 641px) { .top-inner .logo { align-self: stretch; padding: 0 20px; margin-left: -20px; } }
