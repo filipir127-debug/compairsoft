@@ -9,17 +9,21 @@
    - they don't name different colours (black vs tan),
    - the two groups don't already contain an offer from the same shop
      (a shop listing two items means they are different variants).
+4. Never merged, whatever the EAN or title says: different pack sizes ("1 ks" vs "set 5 ks"), two different
+   brands named in the titles (UHC vs G&G BBs), or prices more than MAX_PRICE_RATIO apart (a shop reusing
+   one EAN for a magazine and for cartridges).
 """
 from __future__ import annotations
 
 import hashlib
+import re
 import sqlite3
 from collections import Counter, defaultdict
 
 import numpy as np
 from rapidfuzz import fuzz, process
 
-from .text import colors, numbers
+from .text import colors, numbers, strip_accents
 
 
 MAX_PRICE_RATIO = 3.0
@@ -42,6 +46,33 @@ class _UF:
         return min(ra, rb)
 
 
+# Pieces in a pack: "5ks", "set 4ks", "balení 10", "10x černá bombička", "…, 20x", "karton 20x1kg".
+# Up to 200: larger counts are BBs in a bag ("4000ks"), not packs.
+_PACK = re.compile(r"(?<![\d.,])(\d{1,3})\s*(?:ks|kus\w*|pcs|pack)\b|\b(?:set|balen\w*|sada|karton)\s*(?:po\s*)?(\d{1,3})\b"
+                   r"|^\s*(\d{1,3})\s*x\s|\b(\d{1,3})\s*x\s*$|(?<![\d.,])(\d{1,3})\s*x\s*1\s*kg\b")
+_NOT_BRANDS = {"airsoft", "army", "tactical", "military", "original", "ostatni", "ostatní", "nezadano", "no name", "noname",
+               "unbranded", "generic", "ostatni znacky", "ruzne", "bez znacky", "made in china", "oem", "replika"}
+
+
+def pack_size(title: str) -> int:
+    t = strip_accents(title.lower())
+    for m in _PACK.finditer(t):
+        n = int(next(g for g in m.groups() if g))
+        if 1 <= n <= 200:
+            return n
+    return 1
+
+
+def _brand_finder(offers: list[dict]):
+    """Brands named in titles: every brand a shop's feed gives for 3+ offers (G&G, UHC, Specna Arms…)."""
+    seen = Counter(strip_accents((o.get("brand") or "").strip().lower()) for o in offers)
+    names = sorted((b for b, n in seen.items() if n >= 3 and len(b) >= 2 and b not in _NOT_BRANDS), key=len, reverse=True)
+    if not names:
+        return lambda t: frozenset()
+    rx = re.compile(r"(?<![a-z0-9&])(" + "|".join(map(re.escape, names)) + r")(?![a-z0-9&])")
+    return lambda t: frozenset(rx.findall(strip_accents(t.lower())))
+
+
 def _similarity(queries: list[str], choices: list[str], threshold: int) -> np.ndarray:
     """Word-order independent similarity that tolerates one shop adding a few extra words
     ("Specna Arms M4 mid-cap" vs "M4 mid-cap"). Uses two native rapidfuzz passes."""
@@ -60,16 +91,28 @@ def cluster(offers: list[dict], threshold: int = 90, chunk: int = 2000) -> list[
     """Return a group index (root) for each offer."""
     n = len(offers)
     uf = _UF(n)
+    packs = [pack_size(o.get("title") or o["norm_title"]) for o in offers]
+    find_brands = _brand_finder(offers)
+    brands = [find_brands(o.get("title") or o["norm_title"]) for o in offers]
 
-    first_by: dict[tuple, int] = {}
+    def compatible(a: int, b: int) -> bool:
+        if packs[a] != packs[b] or (brands[a] and brands[b] and not brands[a] & brands[b]):
+            return False
+        pa, pb = offers[a].get("price_base") or 0, offers[b].get("price_base") or 0
+        return not (pa > 0 and pb > 0 and max(pa, pb) > MAX_PRICE_RATIO * min(pa, pb))
+
+    first_by: dict[tuple, list[int]] = {}
     for i, o in enumerate(offers):
         for key in (("ean", o["ean"]) if o["ean"] else None, ("t", o["category"], o["norm_title"])):
             if key is None:
                 continue
-            if key in first_by:
-                uf.union(first_by[key], i)
+            # join the first earlier offer with this key that fits (a reused EAN can stand for two products)
+            for j in first_by.setdefault(key, []):
+                if compatible(j, i):
+                    uf.union(j, i)
+                    break
             else:
-                first_by[key] = i
+                first_by[key].append(i)
 
     shops: dict[int, set] = defaultdict(set)
     for i, o in enumerate(offers):
@@ -93,7 +136,8 @@ def cluster(offers: list[dict], threshold: int = 90, chunk: int = 2000) -> list[
             m = _similarity(titles[start:start + chunk], titles, threshold)
             for a, b in zip(*m.nonzero()):
                 a += start
-                if a < b and nums[a] == nums[b] and (not cols[a] or not cols[b] or cols[a] == cols[b]):
+                if (a < b and nums[a] == nums[b] and (not cols[a] or not cols[b] or cols[a] == cols[b])
+                        and compatible(roots[a], roots[b])):
                     pairs[(roots[a], roots[b])] = int(m[a - start, b])
 
     prices: dict[int, tuple[float, float]] = {}

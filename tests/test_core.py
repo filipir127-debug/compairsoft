@@ -606,3 +606,40 @@ def test_export_writes_shop_lists_and_top_list(tmp_path):
     top = json.loads((data / "top.json").read_text())
     assert top["n"] == 2 and len(top["items"]) == 2 and (data / "top.en.json").exists()
     assert json.loads((data / f"s/{b}.top.json").read_text())["n"] == 2
+
+
+def test_translation_locks_new_words_and_long_dashes():
+    from airsoftcompare.translate import _Locker
+    lock = lambda t: _Locker(set()).lock(t, use_glossary=True)
+    text, kept = lock("Luk REX 20-65lb pravý camo - Beast Hunter Luky")
+    assert kept[:2] == ["bow", "bows"]
+    assert lock("Bombička CO2 12g Borner 100ks")[1] == ["cartridge"]
+    assert "tappet plate" in lock("SHS ramínko podavače Ver.2")[1]
+    assert lock("Celta s úchyty PE RipStop 3x3m")[1] == ["tarp"]
+    text, kept = lock("LCT tlačný zásobník AS VAL / VSS, 50 BBs – Černá")
+    assert "–" not in text and kept[-1] == "black"
+    text, kept = lock("Mikina Colosus Cape Woman černá vel.M")
+    assert "hoodie" in kept and "Colosus" in kept and "size" in kept and "vel" not in text
+
+
+def test_matching_keeps_pack_sizes_brands_and_reused_eans_apart():
+    from airsoftcompare.matching import cluster
+    from airsoftcompare.text import normalize
+
+    def offer(shop, title, price, ean=None, brand=None, cat="bbs"):
+        return {"shop_id": shop, "title": title, "norm_title": normalize(title), "ean": ean, "brand": brand,
+                "category": cat, "price_base": price}
+    brands = [offer(9, f"x{i}", 1, brand=b) for i, b in enumerate(["UHC"] * 3 + ["G&G"] * 3)]  # brands known from feeds
+    offers = [
+        offer(1, "Bombička CO2 12g se silikonem 1ks - ASG", 50, ean="111", cat="gas"),
+        offer(2, "ASG CO2 bombička 12g set 5ks se silikonem", 196, ean="111", cat="gas"),
+        offer(3, "CO2 bombička 12g se silikonem - 5ks, ASG", 243, ean="111", cat="gas"),
+        offer(1, "UHC 0,20g 1000ks", 44),
+        offer(2, "Airsoftové kuličky G&G 0,20g 1000 ks", 118),
+        offer(1, "Zásobník Legends Cowboy M29", 69, ean="222", cat="magazines"),
+        offer(2, "Patrony pro zbraň Legends, Umarex", 633, ean="222", cat="magazines"),
+    ] + brands
+    g = cluster(offers)
+    assert g[1] == g[2] and g[0] != g[1]   # the 5-packs together, the single cartridge apart
+    assert g[3] != g[4]                    # UHC and G&G BBs are different products
+    assert g[5] != g[6]                    # one EAN, a magazine and cartridges 9x the price

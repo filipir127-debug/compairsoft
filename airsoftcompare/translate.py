@@ -25,7 +25,11 @@ from . import db as dbmod
 log = logging.getLogger(__name__)
 
 LANGS = ("en", "de", "sk")
-VERSION = 2
+VERSION = 3
+# Names translated by VERSION 2 are only redone when they contain what VERSION 3 changed.
+_CHANGED_V3 = re.compile(r"\b(luk\w*|šíp\w*|kuš\w*|tětiv\w*|pyrotechni\w*|petard\w*|dýmovnic\w*|mikin\w*|svítiln\w*|"
+                         r"čelovk\w*|motor\w*|zátěžov\w*|bombič\w*|bomber|ramínk\w*|vel\.|celt\w*|pochv\w*|pouzdro na|"
+                         r"kabeláž|natahovací|navíjecí|hi-capa|colosus|helikon\w*|nite ize|dark earth)|[–—]", re.I)
 MODELS = {  # Argos Translate packages
     "cs_en": "https://argos-net.com/v1/translate-cs_en-1_9_6.argosmodel",
     "en_de": "https://argos-net.com/v1/translate-en_de-1_3.argosmodel",
@@ -79,11 +83,28 @@ GLOSSARY = {
     "kukla": "balaclava", "maskáče": "camo", "maskovací": "camouflage", "nosič": "carrier",
     "náhradní díl": "spare part", "díl": "part", "dílů": "parts", "upgrade": "upgrade",
     "manuální": "manual", "manuál": "manual", "dávka": "full auto", "blowback": "blowback",
+    # VERSION 3: words the models got wrong ("Luk" -> "Luke", "bombička" -> "bomb", "celta" -> "Cult")
+    "luk": "bow", "luky": "bows", "luku": "bow", "lukem": "bow", "kladkový luk": "compound bow",
+    "reflexní luk": "recurve bow", "tradiční luk": "traditional bow", "šíp": "arrow", "šípy": "arrows", "šípů": "arrows",
+    "kuše": "crossbow", "kuší": "crossbows", "tětiva": "bowstring", "tětivy": "bowstring",
+    "pyrotechnika": "pyrotechnics", "petarda": "firecracker", "petardy": "firecrackers", "dýmovnice": "smoke grenade",
+    "mikina": "hoodie", "mikiny": "hoodies", "s kapucí": "with hood",
+    "svítilna": "flashlight", "svítilny": "flashlights", "svítilnu": "flashlight", "taktická svítilna": "tactical flashlight",
+    "ruční svítilna": "flashlight", "kapesní svítilna": "pocket flashlight", "čelová svítilna": "headlamp",
+    "čelovka": "headlamp", "čelovky": "headlamps",
+    "motor": "motor", "motorek": "motor", "motory": "motors", "zátěžový motor": "high-torque motor", "zátěžový": "high-torque",
+    "bombička": "cartridge", "bombičky": "cartridges", "bombiček": "cartridges", "bombičkou": "cartridge",
+    "co2 bombička": "CO2 cartridge", "co2 bombičky": "CO2 cartridges", "plynová bombička": "gas cartridge",
+    "ramínko podavače": "tappet plate", "ramínka podavače": "tappet plate", "ramínkem podavače": "tappet plate",
+    "zátěžové ramínko": "gear hanger", "ramínko na výstroj": "gear hanger",
+    "vel.": "size", "celta": "tarp", "celty": "tarps", "pochva": "sheath", "pochvou": "sheath", "pochvy": "sheath",
+    "pouzdro na brýle": "glasses case", "pouzdro na nůž": "knife sheath", "pouzdro na zbraň": "gun case",
+    "kabeláž": "wiring", "natahovací páka": "charging handle", "navíjecí lanko": "retractable lanyard",
 }
 # Words already in English in Czech names (colours, brand words). Kept as written, because the
 # models "correct" them: desert -> "dessert", "S&T Armament" -> "S&T Rüstung".
 _KEEP = re.compile(r"\b(desert|coyote(?: brown)?|multicam\w*|ranger green|wolf grey|olive drab|foliage green|"
-                   r"armament|arms|works)\b", re.I)
+                   r"armament|arms|works|bomber|hi-capa|colosus|helikon(?:-tex)?|nite ize|dark earth)\b", re.I)
 # Brand words: any case in a Czech name; in English text only capitalised ("Emerson Gear", not "tactical gear").
 _KEEP_BRANDWORDS = re.compile(r"\b(gear|tactical|optics|defen[cs]e)\b", re.I)
 _KEEP_BRANDWORDS_EN = re.compile(r"(?<=\w )(Gear|GEAR|Tactical|TACTICAL|Optics|OPTICS|Defen[cs]e|DEFEN[CS]E)\b")
@@ -128,6 +149,15 @@ GLOSSARY_OUT = {
         "black": "čierna", "tan": "piesková", "olive": "olivová", "grey": "sivá", "white": "biela", "green": "zelená",
         "brown": "hnedá", "red": "červená", "blue": "modrá", "camo": "maskáčová", "camouflage": "maskovací",
         "different lengths": "rôzne dĺžky", "choose length": "zvoľte dĺžku", "steel": "oceľový",
+        "bow": "luk", "bows": "luky", "compound bow": "kladkový luk", "recurve bow": "reflexný luk", "arrow": "šíp",
+        "arrows": "šípy", "crossbow": "kuša", "bowstring": "tetiva", "pyrotechnics": "pyrotechnika",
+        "firecracker": "petarda", "firecrackers": "petardy", "smoke grenade": "dymovnica", "hoodie": "mikina",
+        "hoodies": "mikiny", "headlamp": "čelovka", "pocket flashlight": "vrecková baterka", "motor": "motor",
+        "high-torque motor": "záťažový motor", "cartridge": "bombička", "cartridges": "bombičky",
+        "CO2 cartridge": "CO2 bombička", "CO2 cartridges": "CO2 bombičky", "gas cartridge": "plynová bombička",
+        "tappet plate": "ramienko podávača", "gear hanger": "vešiak na výstroj", "tarp": "celta", "sheath": "puzdro",
+        "glasses case": "puzdro na okuliare", "knife sheath": "puzdro na nôž", "gun case": "puzdro na zbraň",
+        "wiring": "kabeláž", "charging handle": "naťahovacia páka", "size": "veľkosť",
     },
     "de": {
         "magazine": "Magazin", "magazines": "Magazine", "drum magazine": "Trommelmagazin",
@@ -143,6 +173,15 @@ GLOSSARY_OUT = {
         "goggles": "Schutzbrille", "gloves": "Handschuhe", "airsoft gun": "Airsoft-Waffe",
         "airsoft pistol": "Airsoft-Pistole", "airsoft rifle": "Airsoft-Gewehr", "full metal": "Vollmetall",
         "ball bearings": "Kugellager", "BBs": "BBs",
+        "bow": "Bogen", "bows": "Bögen", "compound bow": "Compoundbogen", "recurve bow": "Recurvebogen", "arrow": "Pfeil",
+        "arrows": "Pfeile", "crossbow": "Armbrust", "bowstring": "Sehne", "pyrotechnics": "Pyrotechnik",
+        "firecracker": "Böller", "firecrackers": "Böller", "smoke grenade": "Rauchgranate", "hoodie": "Hoodie",
+        "hoodies": "Hoodies", "flashlight": "Taschenlampe", "tactical flashlight": "taktische Taschenlampe",
+        "headlamp": "Stirnlampe", "motor": "Motor", "high-torque motor": "High-Torque-Motor", "cartridge": "Kapsel",
+        "cartridges": "Kapseln", "CO2 cartridge": "CO2-Kapsel", "CO2 cartridges": "CO2-Kapseln", "gas cartridge": "Gaskapsel",
+        "tappet plate": "Tappet Plate", "gear hanger": "Ausrüstungsbügel", "tarp": "Plane", "sheath": "Scheide",
+        "glasses case": "Brillenetui", "knife sheath": "Messerscheide", "gun case": "Waffenkoffer",
+        "wiring": "Verkabelung", "charging handle": "Ladehebel", "size": "Größe",
     },
 }
 _GLOSS_OUT_RX = {
@@ -216,6 +255,9 @@ class _Locker:
     def lock(self, text: str, use_glossary: bool, lang: str | None = None) -> tuple[str, list[str]]:
         """use_glossary: Czech airsoft terms (first step). lang: target-language terms (second step)."""
         kept: list[str] = []
+        text = text.replace("–", "-").replace("—", "-")  # a long dash before a placeholder came out as "ITE"
+        if use_glossary:  # "vel.M", "vel. XL": the size, not a model code
+            text = re.sub(r"\bvel\.\s*(?=\w)", "velikost ", text, flags=re.I)
 
         def keep(value: str) -> str:
             kept.append(value)
@@ -258,8 +300,9 @@ def translate_names(cfg: dict, max_minutes: float | None = None) -> None:
     names += [r[0] for r in conn.execute(
         "SELECT o.title FROM offers o JOIN products p ON p.id = o.product_id ORDER BY p.shop_count DESC")]
     current: dict[str, set[str]] = {}
-    for src, lang in conn.execute("SELECT src, lang FROM translations WHERE v >= ?", (VERSION,)):
-        current.setdefault(src, set()).add(lang)
+    for src, lang, v in conn.execute("SELECT src, lang, v FROM translations WHERE v >= 2"):
+        if v >= VERSION or not _CHANGED_V3.search(src):
+            current.setdefault(src, set()).add(lang)
     names = list(dict.fromkeys(names))
     todo = [n for n in names if current.get(n, set()) != set(LANGS)]
     log.info("Translations: %d names up to date, %d to do", len(names) - len(todo), len(todo))
