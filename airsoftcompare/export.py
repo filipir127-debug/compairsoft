@@ -31,6 +31,7 @@ from .text import SYNONYMS, colors, normalize, strip_accents
 log = logging.getLogger(__name__)
 HERE = Path(__file__).parent
 HISTORY_DAYS = 180
+TOP_ITEMS = 5 * 48  # the first pages of All products (app.js: TOP_PAGES x PAGE_SIZE)
 GROUP_ICONS = {"weapons": "crosshair", "ammo": "layers", "sights": "telescope", "upgrades": "cog",
                "gear": "backpack", "protection": "shield", "apparel": "shirt", "radios": "radio",
                "food": "utensils", "misc": "layout-grid"}
@@ -327,6 +328,24 @@ def export_site(cfg: dict, out: str | Path) -> None:
                   {c["id"]: tr[lang][c["t"]] for c in by_group.get(g, []) if c["t"] in tr[lang]})
         n = _dump(out / "data" / "g" / f"{g}.json", by_group.get(g, []))
         log.info("Group %s: %d products (%.1f MB)", g, len(by_group.get(g, [])), n / 1e6)
+
+    # One file per shop ("Show products" on the shops page loads only that shop's products) and the
+    # first pages of "All products" (shown at once while the browser loads the whole catalogue).
+    ordered = [cards[p["id"]] for p in sorted(products, key=lambda p: (-p["shop_count"], p["min_price"]))]
+    by_shop: dict[int, list[dict]] = defaultdict(list)
+    for c in ordered:
+        for sid in c["h"]:
+            by_shop[sid].append(c)
+    lists: dict[str, list[dict] | dict] = {f"s/{sid}": items for sid, items in by_shop.items()}
+    # first pages: {"n": number of products in the whole list, "items": the first TOP_ITEMS}
+    lists["top"] = {"n": len(ordered), "items": ordered[:TOP_ITEMS]}
+    lists.update({f"s/{sid}.top": {"n": len(items), "items": items[:TOP_ITEMS]} for sid, items in by_shop.items()})
+    for name, data in lists.items():
+        _dump(out / "data" / f"{name}.json", data)
+        items = data["items"] if isinstance(data, dict) else data
+        for lang in LANGS:
+            _dump(out / "data" / f"{name}.{lang}.json", {c["id"]: tr[lang][c["t"]] for c in items if c["t"] in tr[lang]})
+    log.info("Shop lists: %s", ", ".join(f"{shop_name[sid]} {len(v)}" for sid, v in sorted(by_shop.items())))
 
     # Metadata and homepage
     counts: dict[str, int] = defaultdict(int)

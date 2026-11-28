@@ -579,3 +579,30 @@ def test_llms_txt_and_no_cors_wildcard(tmp_path):
     llms = (tmp_path / "dist/llms.txt").read_text()
     assert llms.startswith("# CompAirsoft\n\n> ") and "https://www.example.cz/slevy" in llms and "/?cat=weapons" in llms
     assert (tmp_path / "dist/_headers").read_text().startswith("/*\n  ! Access-Control-Allow-Origin\n")
+
+
+def test_export_writes_shop_lists_and_top_list(tmp_path):
+    import json
+    from airsoftcompare import db as dbmod
+    from airsoftcompare.export import export_site
+    from airsoftcompare.matching import rebuild_products
+    from airsoftcompare.sources.common import Offer
+    from airsoftcompare.updater import _shop_id, save_offer
+    dbfile = tmp_path / "t.db"
+    conn = dbmod.connect(str(dbfile))
+    a = _shop_id(conn, {"name": "Shop A", "url": "https://a.cz", "type": "feed"})
+    b = _shop_id(conn, {"name": "Shop B", "url": "https://b.cz", "type": "feed"})
+    for sid, title, price in ((a, "Airsoftová pistole Glock 17 CO2", 2000), (b, "Airsoftová pistole Glock 17 CO2", 2600),
+                              (b, "M4 zásobník mid-cap 120 ran", 300)):
+        save_offer(conn, sid, Offer(url=f"https://x{sid}.cz/{price}", title=title, price=price, currency="CZK",
+                                    in_stock=True, ean="1234567890123" if "Glock" in title else None, brand=None, image=None), {"CZK": 1.0})
+    rebuild_products(conn)
+    export_site({"settings": {"database": str(dbfile), "base_currency": "CZK"}, "shops": [{"name": "Shop A"}, {"name": "Shop B"}]},
+                tmp_path / "dist")
+    data = tmp_path / "dist/data"
+    assert len(json.loads((data / f"s/{a}.json").read_text())) == 1
+    shop_b = json.loads((data / f"s/{b}.json").read_text())
+    assert len(shop_b) == 2 and shop_b[0]["s"] == 2  # most shops first, like the listing
+    top = json.loads((data / "top.json").read_text())
+    assert top["n"] == 2 and len(top["items"]) == 2 and (data / "top.en.json").exists()
+    assert json.loads((data / f"s/{b}.top.json").read_text())["n"] == 2

@@ -387,7 +387,8 @@
   const SHOP = ["shop", "shop", (p) => p.h.map(String), null, "enum"];
   function facetsFor(c) {
     const conf = CATP[c];
-    const ids = (conf ? conf.a : Object.keys(PARAMS)).filter((id) => PARAMS[id]);
+    // without a category (all products, a shop, a search) only filters that fit every product
+    const ids = (conf ? conf.a : ["color"]).filter((id) => PARAMS[id]);
     return { facets: [BRAND, ...ids.map(facetOf), SHOP], basic: ["brand", ...(conf ? conf.b : [])] };
   }
   // every address key a filter can use (to tell a filtered listing from the homepage)
@@ -396,19 +397,24 @@
   const TR_LANGS = ["en", "de", "sk"];
   let TR = {};  // product id -> name in the current language (machine translation)
   const nameOf = (p) => TR[p.id] || p.t;
-  async function loadItems(group) {
-    const key = group || "*";
+  // Product lists: one category group (data/g/<group>.json), one shop's products (data/s/<id>.json,
+  // so "Show products" of a shop doesn't download the whole catalogue) or everything (all groups).
+  const itemsKey = (group, shop) => group || (shop ? "s" + shop : "*");
+  async function loadItems(group, shop = "") {
+    const key = itemsKey(group, shop);
+    if (!group && shop && itemsCache.key === "*") return itemsCache.items;  // everything is here already
+    const files = group ? [`/data/g/${group}`] : shop ? [`/data/s/${shop}`] : Object.keys(GROUPS).map((g) => `/data/g/${g}`);
     if (itemsCache.key !== key) {
-      const files = group ? [group] : Object.keys(GROUPS);
-      itemsCache = { key, items: (await Promise.all(files.map((g) => json(`/data/g/${g}.json`)))).flat() };
+      const items = (await Promise.all(files.map((f) => json(`${f}.json`)))).flat();
+      itemsCache = { key, items };
     }
     if (TR_LANGS.includes(lang) && itemsCache.trKey !== lang + key) {
-      const files = group ? [group] : Object.keys(GROUPS);
-      for (const m of await Promise.all(files.map((g) => json(`/data/g/${g}.${lang}.json`).catch(() => ({}))))) Object.assign(TR, m);
+      for (const m of await Promise.all(files.map((f) => json(`${f}.${lang}.json`).catch(() => ({}))))) Object.assign(TR, m);
       itemsCache.trKey = lang + key;
     }
     return itemsCache.items;
   }
+  const TOP_PAGES = 5;  // data/top.json: the first pages of "All products", shown while the rest loads
 
   // 1, 2, two pages either side of the current one, and the last page; 0 marks a gap ("…").
   const pageNumbers = (page, pages) => {
@@ -428,9 +434,24 @@
     const sort = p.get("sort") || "relevance", page = Math.max(1, +p.get("page") || 1);
     markGroup(group);
     document.querySelector(".search input").value = q;
-    if (itemsCache.key !== (group || "*")) app.innerHTML = `<div class="loading">${t("loading")}</div>`;
+    const shopSel = list(p, "shop"), oneShop = !group && shopSel.length === 1 ? shopSel[0] : "";
+    const have = itemsCache.key === itemsKey(group, oneShop) || (oneShop && itemsCache.key === "*");
+    // All products, or one shop's products, with nothing else chosen: the first pages come from a small
+    // file (data/top.json, data/s/<id>.top.json) and the whole list loads behind them.
+    const plain = !group && !q && shopSel.length <= 1 && [...p.keys()].every((k) => ["all", "page", "sort", "shop"].includes(k))
+      && sort === "relevance" && page <= TOP_PAGES;
+    const quick = plain && !have;
+    if (!quick && !have) app.innerHTML = `<div class="loading">${t("loading")}</div>`;
 
-    let base = await loadItems(group);
+    let base, quickTotal = 0;
+    if (quick) {
+      const f = oneShop ? `/data/s/${oneShop}.top` : "/data/top";
+      const top = await json(`${f}.json`);
+      base = top.items; quickTotal = top.n;
+      if (TR_LANGS.includes(lang)) Object.assign(TR, await json(`${f}.${lang}.json`).catch(() => ({})));
+      const here = location.href;
+      loadItems(null, oneShop).then(() => { if (location.href === here) listing(m); }).catch(() => {});
+    } else base = await loadItems(group, oneShop);
     if (c && !GROUPS[c]) base = base.filter((x) => x.c === c);
     if (q) base = base.filter(matcher(q, m.syn));
     if (stock) base = base.filter((x) => x.k > 0);
@@ -449,28 +470,38 @@
     };
     const chosen = current.sets;
     // does a product pass the chosen parameters (all but one, to count that one's values)?
-    const passesWith = (st) => (x, except) => FACETS.every(([n, , vals, , kind]) => {
-      if (n === except) return true;
+    // the filters something is chosen in; only these can turn a product away
+    const activeIn = (st) => FACETS.filter(([n, , , , kind]) => (kind === "range" ? !(isNaN(st.ranges[n][0]) && isNaN(st.ranges[n][1])) : st.sets[n].size > 0));
+    const passOne = (st, [n, , vals, , kind], x) => {
       if (kind === "range") {
-        const [a, b] = st.ranges[n];
-        if (isNaN(a) && isNaN(b)) return true;
-        const v = x.n && x.n[n];
+        const [a, b] = st.ranges[n], v = x.n && x.n[n];
         return v != null && (isNaN(a) || v >= a) && (isNaN(b) || v <= b);
       }
-      return !st.sets[n].size || vals(x).some((v) => st.sets[n].has(v));
-    });
+      return vals(x).some((v) => st.sets[n].has(v));
+    };
+    // does a product pass the chosen parameters (all but one, to count that one's values)?
+    const passesWith = (st) => { const act = activeIn(st); return (x, except) => act.every((f) => f[0] === except || passOne(st, f, x)); };
+    // Counts per filter value, as if that filter's own choice were cleared. One pass over the products:
+    // a product turned away by two chosen filters counts nowhere, by one only in that filter, by none everywhere.
     const countsWith = (st) => {
-      const ok = passesWith(st);
-      return Object.fromEntries(FACETS.map(([n, , vals, , kind]) => {
-        if (kind === "range") {
-          let lo = Infinity, hi = -Infinity, cnt = 0;
-          for (const x of base) { const v = x.n && x.n[n]; if (v != null && ok(x, n)) { lo = Math.min(lo, v); hi = Math.max(hi, v); cnt++; } }
-          return [n, { lo, hi, cnt }];
+      const act = activeIn(st);
+      const out = Object.fromEntries(FACETS.map(([n, , , , kind]) => [n, kind === "range" ? { lo: Infinity, hi: -Infinity, cnt: 0 } : new Map()]));
+      for (const x of base) {
+        let miss = null, out2 = false;
+        for (const f of act) if (!passOne(st, f, x)) { if (miss) { out2 = true; break; } miss = f[0]; }
+        if (out2) continue;
+        for (const [n, , vals, , kind] of FACETS) {
+          if (miss && miss !== n) continue;
+          if (kind === "range") {
+            const v = x.n && x.n[n];
+            if (v != null) { const r = out[n]; r.lo = Math.min(r.lo, v); r.hi = Math.max(r.hi, v); r.cnt++; }
+          } else {
+            const cnt = out[n];
+            for (const v of new Set(vals(x))) cnt.set(v, (cnt.get(v) || 0) + 1);
+          }
         }
-        const cnt = new Map();
-        for (const x of base) if (ok(x, n)) for (const v of new Set(vals(x))) cnt.set(v, (cnt.get(v) || 0) + 1);
-        return [n, cnt];
-      }));
+      }
+      return out;
     };
     const passes = passesWith(current);
     const items = base.filter((x) => passes(x, null));
@@ -487,7 +518,7 @@
       savings: (a, b) => (b.x - b.p) - (a.x - a.p), name: (a, b) => a.t.localeCompare(b.t, lang),
     }[sort] || ((a, b) => b.s - a.s || a.p - b.p);
     items.sort(by);
-    const total = items.length, pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    const total = quick ? quickTotal : items.length, pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
     const shown = items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
     const shopName = Object.fromEntries(m.shops.map((s) => [String(s.id), s.name]));
 
@@ -615,7 +646,7 @@
     const crumbs = steps.map(([l, h], i) => `<span>›</span>${i < steps.length - 1 ? `<a href="${url(h)}">${esc(l)}</a>` : `<span>${esc(l)}</span>`}`).join("");
     app.innerHTML = `${group ? `<nav class="crumbs"><a href="/">${t("home")}</a><span>›</span><a href="/?cat=${group}">${esc(catName(group))}</a>${crumbs}</nav>` : ""}
       <div class="layout">
-      <aside class="filters"><details class="filters-box" ${open}><summary>${icon("sliders-horizontal")} ${t("filters")}</summary>
+      <aside class="filters ${quick ? "pending" : ""}"><details class="filters-box" ${open}><summary>${icon("sliders-horizontal")} ${t("filters")}</summary>
         ${priceBox}
         <div class="f-sec">${check(minSave >= 10, { save: minSave ? "" : 10, page: "" }, t("onlyDiscount"))}
           ${check(minShops >= 2, { minshops: minShops ? "" : 2, multi: "", page: "" }, t("soldIn2"))}</div>
