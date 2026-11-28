@@ -268,7 +268,7 @@ def export_site(cfg: dict, out: str | Path) -> None:
 
     offers: dict[str, list[dict]] = defaultdict(list)
     shops_of: dict[str, set[int]] = defaultdict(set)
-    for o in conn.execute("SELECT * FROM offers WHERE product_id IS NOT NULL ORDER BY (in_stock = 0), price_base"):
+    for o in conn.execute("SELECT * FROM offers WHERE product_id IS NOT NULL ORDER BY CASE in_stock WHEN 1 THEN 0 WHEN 0 THEN 2 ELSE 1 END, price_base"):  # in stock, unknown, sold out
         offers[o["product_id"]].append(o)
         if o["active"]:
             shops_of[o["product_id"]].add(o["shop_id"])
@@ -335,6 +335,15 @@ def export_site(cfg: dict, out: str | Path) -> None:
                    for lang in LANGS if tr[lang].get(p["title"])},
         }
     size = sum(_dump(out / "data" / "p" / f"{k}.json", v) for k, v in shards.items())
+    # For price alerts (scheduler/alerts.js): per shard, each product's cheapest in-stock price (null when
+    # out of stock everywhere) and a short name. Small, so the Worker reads it within its CPU budget.
+    alert_q: dict[str, dict] = defaultdict(dict)
+    for p in products:
+        live = [o for o in offers.get(p["id"], []) if o["active"] and o["price_base"]]
+        stocked = [o["price_base"] for o in live if o["in_stock"]]
+        alert_q[p["id"][:2]][p["id"]] = [_num(min(stocked)) if stocked else None, p["title"][:90]]
+    for k, v in alert_q.items():
+        _dump(out / "data" / "q" / f"{k}.json", v)
     log.info("Wrote %d product shards (%.1f MB)", len(shards), size / 1e6)
 
     # Listing files, one per top-level category
@@ -431,7 +440,7 @@ def export_site(cfg: dict, out: str | Path) -> None:
             # Embedded in a <script type="application/json">: "</" must not end that element early.
             "config": json.dumps({"cats": CATEGORIES, "groups": GROUPS, "groupOf": GROUP_OF, "icons": GROUP_ICONS,
                                   "currency": settings["base_currency"], "contact": _scramble(settings.get("contact_email") or ""),
-                                  "site": site_url},
+                                  "site": site_url, "alerts": bool(settings.get("price_alerts"))},
                                  ensure_ascii=False).replace("</", "<\\/")}
     for page in ("index", "product", "shops", "privacy", "about", "404"):
         (out / f"{page}.html").write_text(env.get_template(f"{page}.html").render(page=page, **site), encoding="utf-8")
@@ -442,7 +451,7 @@ def export_site(cfg: dict, out: str | Path) -> None:
         f = thumbs / thumb_name(url) if url else None
         return f if f and f.exists() else None
     promo_paths = export_promo(env, out, site, products, offers, history, shop_name, cards, thumb_of)
-    for asset in ("style.css", "app.js", "init.js", "LICENSE-Lucide.txt"):
+    for asset in ("style.css", "app.js", "init.js", "LICENSE-Lucide.txt", "camo-light.svg", "camo-dark.svg"):
         shutil.copy(HERE / "static" / asset, out / "static" / asset)
     for sprite in ("icons.svg", "illustrations.svg"):  # referenced as /static/<file>?v=…#id
         shutil.copy(HERE / "site" / sprite, out / "static" / sprite)

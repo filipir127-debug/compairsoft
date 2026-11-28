@@ -712,3 +712,43 @@ h2.sec-title:not(.sec-head .sec-title) { border-bottom: 2px solid var(--ink); pa
 /* delivery under an offer's price */
 .o-ship { display: block; font: 500 11.5px var(--f-mono); color: var(--muted); letter-spacing: .02em; margin-top: 2px; }
 .tag-ship { background: var(--ink); color: var(--panel); }
+/* price alert on the product page */
+.watch { margin-top: 12px; border: 1.5px dashed var(--line); background: var(--panel); }
+.watch summary { cursor: pointer; padding: 10px 14px; font: 700 15px var(--f-head); letter-spacing: .06em; text-transform: uppercase; display: flex; align-items: center; gap: 8px; list-style: none; }
+.watch summary::-webkit-details-marker { display: none; }
+.watch summary::after { content: "▾"; margin-left: auto; color: var(--muted); }
+.watch[open] summary { border-bottom: 1.5px dashed var(--line); }
+.watch-form { display: grid; gap: 10px; padding: 12px 14px 14px; }
+.w-row { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.w-row input { font: inherit; font-weight: 500; padding: 9px 10px; border: 1.5px solid var(--ink); border-radius: 0; background: var(--panel); color: var(--ink); min-width: 0; }
+.w-price { display: flex; align-items: center; gap: 8px; } .w-price input { width: 140px; }
+.w-note { margin: 0; font-size: 14px; }
+.w-consent { font-size: 13px; align-items: flex-start; } .w-consent input { margin-top: 2px; flex: none; }
+.w-consent a { text-decoration: underline; }
+.watch-form .btn { justify-self: start; }
+.watch-form .btn .ic { width: 16px; height: 16px; }
+.w-msg { margin: 0; font-size: 14px; font-weight: 600; min-height: 1.2em; }
+.w-msg.good { color: var(--good); } .w-msg.bad { color: var(--bad); }
+/* dark mode: the header's bottom rule in black, not in the (light) text colour */
+:root[data-theme="dark"] .top { border-bottom-color: #0a0b06; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .top { border-bottom-color: #0a0b06; } }
+/* filter sections fold by their heading */
+.filters .f-sec > h3[class], .filters .f-sec > h3 { cursor: pointer; display: flex; align-items: center; gap: 6px; user-select: none; }
+.filters .f-sec[data-facet] > h3::after { content: "▾"; margin-left: auto; color: var(--muted); font-size: 12px; transition: transform .2s; }
+.filters .f-sec.folded > h3::after { transform: rotate(-90deg); }
+.filters .f-sec.folded > h3 { margin-bottom: 0; }
+.filters .f-sec.folded > :not(h3) { display: none; }
+/* Breadcrumbs stay in view below the header while scrolling (not on phones: too little room).
+   The page background is painted out to the screen edges so the cards slide under it. */
+@media (min-width: 641px) {
+  .crumbs { position: sticky; top: var(--hdr-h, 120px); z-index: 15; background: var(--bg); margin: -8px 0 6px; padding: 9px 0;
+    box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
+  .filters { top: calc(var(--hdr-h, 120px) + 44px); max-height: calc(100vh - var(--hdr-h, 120px) - 60px); }
+}
+/* Header on camouflage (an original pattern in MultiCam-like colours, static/make_camo.py), darkened
+   so the logo and the white text stay readable; the category bar below stays plain. */
+.top { background: linear-gradient(rgba(30, 33, 19, .55), rgba(30, 33, 19, .55)), url(camo-light.svg) 0 0 / 480px 320px; }
+:root[data-theme="dark"] .top { background: linear-gradient(rgba(8, 9, 7, .35), rgba(8, 9, 7, .35)), url(camo-dark.svg) 0 0 / 480px 320px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .top { background: linear-gradient(rgba(8, 9, 7, .35), rgba(8, 9, 7, .35)), url(camo-dark.svg) 0 0 / 480px 320px; }
+}

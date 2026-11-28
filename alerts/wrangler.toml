@@ -1,0 +1,14 @@
+# Deployed as "compairsoft-alerts" (Cloudflare account of the site). Deploy: npx wrangler deploy
+name = "compairsoft-alerts"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+routes = [{ pattern = "www.compairsoft.eu/api/alerts*", zone_name = "compairsoft.eu" }]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "compairsoft-alerts"
+database_id = "b7ba2d30-79e6-426d-90b1-c257f34aa9a6"   # EU jurisdiction
+
+[triggers]
+crons = ["41 * * * *"]   # hourly; prices change about five times a day

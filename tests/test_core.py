@@ -715,3 +715,24 @@ def test_crawl_adds_language_query_and_cleans_names():
 def test_foreign_whole_gun_names(title, expected):
     from airsoftcompare.categories import categorize
     assert categorize(title) == expected
+
+
+def test_offers_in_stock_first_then_unknown_then_sold_out(tmp_path):
+    import json
+    from airsoftcompare import db as dbmod
+    from airsoftcompare.export import export_site
+    from airsoftcompare.matching import rebuild_products
+    from airsoftcompare.sources.common import Offer
+    from airsoftcompare.updater import _shop_id, save_offer
+    dbfile = tmp_path / "t.db"
+    conn = dbmod.connect(str(dbfile))
+    shops = []
+    for name, price, stock in (("Unknown", 80, None), ("Sold out", 70, False), ("In stock dear", 140, True), ("In stock", 90, True)):
+        sid = _shop_id(conn, {"name": name, "url": f"https://{price}.cz", "type": "feed"})
+        shops.append({"name": name})
+        save_offer(conn, sid, Offer(url=f"https://{price}.cz/t", title="Maskovací páska Woodland", price=price, currency="CZK",
+                                    in_stock=stock, ean="4046872258961"), {"CZK": 1.0})
+    rebuild_products(conn)
+    export_site({"settings": {"database": str(dbfile), "base_currency": "CZK"}, "shops": shops}, tmp_path / "dist")
+    shard = next(v for f in (tmp_path / "dist/data/p").glob("*.json") for v in json.loads(f.read_text()).values())
+    assert [o["s"] for o in shard["o"]] == ["In stock", "In stock dear", "Unknown", "Sold out"]

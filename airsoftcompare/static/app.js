@@ -21,7 +21,7 @@
       showMore: "Show more", showLess: "Show less", any: "Any", allOf: "All", results: "Show {n} products",
       "sort.relevance": "Most compared", "sort.price_asc": "Cheapest", "sort.price_desc": "Most expensive", "sort.savings": "Biggest saving", "sort.name": "Name",
       prev: "‹ Previous", next: "Next ›", pageOf: "Page {p} of {n}", nothing: "Nothing matches these filters.",
-      shipFree: "Free shipping", shipFrom: "+ shipping from {v}", cheapestShip: "Cheapest with shipping", inStock: "In stock", inStockOf: "In stock · {k} of {s} shops", outOfStock: "Out of stock", fromP: "from", compareN: "Compare {n} shops ›", oneShop: "1 shop",
+      "watch.price": "Watch the price", "watch.stock": "Tell me when it's back in stock", "watch.target": "E-mail me when it costs at most", "watch.stockText": "We'll e-mail you once, when any shop has it in stock again.", "watch.email": "Your e-mail", "watch.consent": "I agree to my e-mail being used only for this alert (deleted after the e-mail is sent).", "watch.go": "Start watching", "watch.sent": "Almost done: confirm the alert with the link we just e-mailed you.", "watch.on": "This alert was already on; the target price is updated.", "watch.err": "That didn't work. Check the e-mail address and try again.", "watch.rate": "Too many alerts at once. Try again in an hour.", "watch.needConsent": "Please tick the consent box.", shipFree: "Free shipping", shipFrom: "+ shipping from {v}", cheapestShip: "Cheapest with shipping", inStock: "In stock", inStockOf: "In stock · {k} of {s} shops", outOfStock: "Out of stock", fromP: "from", compareN: "Compare {n} shops ›", oneShop: "1 shop",
       compareOffers: "Compare {n} offers", compareOffer: "Compare 1 offer", priceCmp: "Price comparison", priceHist: "Price history", similar: "Similar products",
       brand: "Brand", category: "Category", upTo: "up to {v}", save: "save", inStockAt: "In stock at {k} of {s} shops", outEverywhere: "Out of stock everywhere",
       removed: "Removed", unknown: "Availability unknown", goShop: "Go to shop", cheapest: "Cheapest",
@@ -36,7 +36,7 @@
       "mt.metal": "Metal", "mt.plastic": "Plastic / ABS", "cap.low": "Low-cap", "cap.mid": "Mid-cap", "cap.hi": "Hi-cap", "cap.real": "Real-cap",
       "col.black": "Black", "col.green": "Green", "col.olive": "Olive", "col.tan": "Tan", "col.brown": "Brown", "col.grey": "Grey", "col.white": "White",
       "col.red": "Red", "col.blue": "Blue", "col.pink": "Pink", "col.orange": "Orange", "col.camo": "Camo",
-      "theme": "Dark / light mode", lang: "Language", privacy: "Privacy", about: "About & contact", deals: "Deals of the week", cheapest: "Cheapest picks", onlyDiscount: "Discounted 10 % or more", soldIn2: "Sold in 2+ shops", availAll: "All products", availStock: "In stock anywhere", moreN: "{n} more", lessBtn: "Show less", priceUpTo: "Up to {v}", removeAll: "Clear all", origName: "Original name", ratesNote: "Prices in {c} are converted from CZK at the Czech National Bank rate of {d}.", zoom: "Show the original photo", showEmail: "Show email address",
+      "theme": "Dark / light mode", lang: "Language", privacy: "Privacy", about: "About & contact", deals: "Deals of the week", cheapestPicks: "Cheapest picks", onlyDiscount: "Discounted 10 % or more", soldIn2: "Sold in 2+ shops", availAll: "All products", availStock: "In stock anywhere", moreN: "{n} more", lessBtn: "Show less", priceUpTo: "Up to {v}", removeAll: "Clear all", origName: "Original name", ratesNote: "Prices in {c} are converted from CZK at the Czech National Bank rate of {d}.", zoom: "Show the original photo", showEmail: "Show email address",
     },
     cs: {
       "search.ph": "Hledat zbraně, zásobníky, kolimátory…", "search.btn": "Hledat", "nav.shops": "Obchody", loading: "Načítání…",
@@ -50,7 +50,7 @@
       showMore: "Zobrazit více", showLess: "Zobrazit méně", any: "Libovolně", allOf: "Vše", results: "Zobrazit {n} produktů",
       "sort.relevance": "Nejvíce porovnávané", "sort.price_asc": "Nejlevnější", "sort.price_desc": "Nejdražší", "sort.savings": "Největší úspora", "sort.name": "Název",
       prev: "‹ Předchozí", next: "Další ›", pageOf: "Strana {p} z {n}", nothing: "Těmto filtrům nic neodpovídá.",
-      shipFree: "Doprava zdarma", shipFrom: "+ doprava od {v}", cheapestShip: "Nejlevnější s dopravou", inStock: "Skladem", inStockOf: "Skladem · {k} z {s} obchodů", outOfStock: "Není skladem", fromP: "od", compareN: "Porovnat {n} obchodů ›", oneShop: "1 obchod",
+      "watch.price": "Hlídat cenu", "watch.stock": "Dát vědět, až bude skladem", "watch.target": "Pošlete mi e-mail, až bude stát nejvýš", "watch.stockText": "Jednou vám napíšeme, až ho bude mít některý obchod znovu skladem.", "watch.email": "Váš e-mail", "watch.consent": "Souhlasím s použitím e-mailu jen pro toto hlídání (po odeslání upozornění se smaže).", "watch.go": "Začít hlídat", "watch.sent": "Skoro hotovo: potvrďte hlídání odkazem, který jsme vám právě poslali e-mailem.", "watch.on": "Toto hlídání už běží; cílová cena je upravená.", "watch.err": "Nepovedlo se. Zkontrolujte e-mail a zkuste to znovu.", "watch.rate": "Příliš mnoho hlídání najednou. Zkuste to za hodinu.", "watch.needConsent": "Zaškrtněte prosím souhlas.", shipFree: "Doprava zdarma", shipFrom: "+ doprava od {v}", cheapestShip: "Nejlevnější s dopravou", inStock: "Skladem", inStockOf: "Skladem · {k} z {s} obchodů", outOfStock: "Není skladem", fromP: "od", compareN: "Porovnat {n} obchodů ›", oneShop: "1 obchod",
       compareOffers: "Porovnat {n} nabídek", compareOffer: "Zobrazit nabídku", priceCmp: "Porovnání cen", priceHist: "Vývoj ceny", similar: "Podobné produkty",
       brand: "Značka", category: "Kategorie", upTo: "až {v}", save: "ušetříte", inStockAt: "Skladem v {k} z {s} obchodů", outEverywhere: "Nikde skladem",
       removed: "Odstraněno", unknown: "Dostupnost neznámá", goShop: "Do obchodu", cheapest: "Nejlevnější",
@@ -65,7 +65,7 @@
       "mt.metal": "Kov", "mt.plastic": "Plast / ABS", "cap.low": "Low-cap", "cap.mid": "Mid-cap", "cap.hi": "Hi-cap", "cap.real": "Real-cap",
       "col.black": "Černá", "col.green": "Zelená", "col.olive": "Olivová", "col.tan": "Písková", "col.brown": "Hnědá", "col.grey": "Šedá", "col.white": "Bílá",
       "col.red": "Červená", "col.blue": "Modrá", "col.pink": "Růžová", "col.orange": "Oranžová", "col.camo": "Maskáčová",
-      "theme": "Tmavý / světlý režim", lang: "Jazyk", privacy: "Ochrana soukromí", about: "O nás a kontakt", deals: "Slevy týdne", cheapest: "Nejlevnější", onlyDiscount: "Se slevou 10 % a více", soldIn2: "Prodáváno ve 2+ obchodech", availAll: "Všechno zboží", availStock: "Skladem kdekoliv", moreN: "Dalších {n}", lessBtn: "Zobrazit méně", priceUpTo: "Do {v}", removeAll: "Zrušit vše", origName: "Původní název", ratesNote: "Ceny v {c} jsou přepočtené z Kč kurzem ČNB ze dne {d}.", zoom: "Zobrazit původní fotku", showEmail: "Zobrazit e-mail",
+      "theme": "Tmavý / světlý režim", lang: "Jazyk", privacy: "Ochrana soukromí", about: "O nás a kontakt", deals: "Slevy týdne", cheapestPicks: "Nejlevnější", onlyDiscount: "Se slevou 10 % a více", soldIn2: "Prodáváno ve 2+ obchodech", availAll: "Všechno zboží", availStock: "Skladem kdekoliv", moreN: "Dalších {n}", lessBtn: "Zobrazit méně", priceUpTo: "Do {v}", removeAll: "Zrušit vše", origName: "Původní název", ratesNote: "Ceny v {c} jsou přepočtené z Kč kurzem ČNB ze dne {d}.", zoom: "Zobrazit původní fotku", showEmail: "Zobrazit e-mail",
     },
     sk: {
       "search.ph": "Hľadať zbrane, zásobníky, kolimátory…", "search.btn": "Hľadať", "nav.shops": "Obchody", loading: "Načítava sa…",
@@ -79,7 +79,7 @@
       showMore: "Zobraziť viac", showLess: "Zobraziť menej", any: "Ľubovoľne", allOf: "Všetko", results: "Zobraziť {n} produktov",
       "sort.relevance": "Najviac porovnávané", "sort.price_asc": "Najlacnejšie", "sort.price_desc": "Najdrahšie", "sort.savings": "Najväčšia úspora", "sort.name": "Názov",
       prev: "‹ Predchádzajúca", next: "Ďalšia ›", pageOf: "Strana {p} z {n}", nothing: "Týmto filtrom nič nezodpovedá.",
-      shipFree: "Doprava zadarmo", shipFrom: "+ doprava od {v}", cheapestShip: "Najlacnejšie s dopravou", inStock: "Skladom", inStockOf: "Skladom · {k} z {s} obchodov", outOfStock: "Nie je skladom", fromP: "od", compareN: "Porovnať {n} obchodov ›", oneShop: "1 obchod",
+      "watch.price": "Strážiť cenu", "watch.stock": "Dať vedieť, keď bude skladom", "watch.target": "Pošlite mi e-mail, keď bude stáť najviac", "watch.stockText": "Raz vám napíšeme, keď ho bude mať niektorý obchod opäť skladom.", "watch.email": "Váš e-mail", "watch.consent": "Súhlasím s použitím e-mailu len pre toto stráženie (po odoslaní upozornenia sa zmaže).", "watch.go": "Začať strážiť", "watch.sent": "Takmer hotovo: potvrďte stráženie odkazom, ktorý sme vám práve poslali e-mailom.", "watch.on": "Toto stráženie už beží; cieľová cena je upravená.", "watch.err": "Nepodarilo sa. Skontrolujte e-mail a skúste to znova.", "watch.rate": "Príliš veľa stráženia naraz. Skúste to o hodinu.", "watch.needConsent": "Zaškrtnite prosím súhlas.", shipFree: "Doprava zadarmo", shipFrom: "+ doprava od {v}", cheapestShip: "Najlacnejšie s dopravou", inStock: "Skladom", inStockOf: "Skladom · {k} z {s} obchodov", outOfStock: "Nie je skladom", fromP: "od", compareN: "Porovnať {n} obchodov ›", oneShop: "1 obchod",
       compareOffers: "Porovnať {n} ponúk", compareOffer: "Zobraziť ponuku", priceCmp: "Porovnanie cien", priceHist: "Vývoj ceny", similar: "Podobné produkty",
       brand: "Značka", category: "Kategória", upTo: "až {v}", save: "ušetríte", inStockAt: "Skladom v {k} z {s} obchodov", outEverywhere: "Nikde skladom",
       removed: "Odstránené", unknown: "Dostupnosť neznáma", goShop: "Do obchodu", cheapest: "Najlacnejšie",
@@ -94,7 +94,7 @@
       "mt.metal": "Kov", "mt.plastic": "Plast / ABS", "cap.low": "Low-cap", "cap.mid": "Mid-cap", "cap.hi": "Hi-cap", "cap.real": "Real-cap",
       "col.black": "Čierna", "col.green": "Zelená", "col.olive": "Olivová", "col.tan": "Piesková", "col.brown": "Hnedá", "col.grey": "Sivá", "col.white": "Biela",
       "col.red": "Červená", "col.blue": "Modrá", "col.pink": "Ružová", "col.orange": "Oranžová", "col.camo": "Maskáčová",
-      "theme": "Tmavý / svetlý režim", lang: "Jazyk", privacy: "Ochrana súkromia", about: "O nás a kontakt", deals: "Zľavy týždňa", cheapest: "Najlacnejšie", onlyDiscount: "So zľavou 10 % a viac", soldIn2: "Predávané v 2+ obchodoch", availAll: "Všetok tovar", availStock: "Skladom kdekoľvek", moreN: "Ďalších {n}", lessBtn: "Zobraziť menej", priceUpTo: "Do {v}", removeAll: "Zrušiť všetko", origName: "Pôvodný názov", ratesNote: "Ceny v {c} sú prepočítané z Kč kurzom ČNB zo dňa {d}.", zoom: "Zobraziť pôvodnú fotku", showEmail: "Zobraziť e-mail",
+      "theme": "Tmavý / svetlý režim", lang: "Jazyk", privacy: "Ochrana súkromia", about: "O nás a kontakt", deals: "Zľavy týždňa", cheapestPicks: "Najlacnejšie", onlyDiscount: "So zľavou 10 % a viac", soldIn2: "Predávané v 2+ obchodoch", availAll: "Všetok tovar", availStock: "Skladom kdekoľvek", moreN: "Ďalších {n}", lessBtn: "Zobraziť menej", priceUpTo: "Do {v}", removeAll: "Zrušiť všetko", origName: "Pôvodný názov", ratesNote: "Ceny v {c} sú prepočítané z Kč kurzom ČNB zo dňa {d}.", zoom: "Zobraziť pôvodnú fotku", showEmail: "Zobraziť e-mail",
     },
     de: {
       "search.ph": "Waffen, Magazine, Red Dots suchen…", "search.btn": "Suchen", "nav.shops": "Shops", loading: "Wird geladen…",
@@ -108,7 +108,7 @@
       showMore: "Mehr anzeigen", showLess: "Weniger anzeigen", any: "Beliebig", allOf: "Alle", results: "{n} Produkte anzeigen",
       "sort.relevance": "Meist verglichen", "sort.price_asc": "Günstigste", "sort.price_desc": "Teuerste", "sort.savings": "Größte Ersparnis", "sort.name": "Name",
       prev: "‹ Zurück", next: "Weiter ›", pageOf: "Seite {p} von {n}", nothing: "Keine Produkte passen zu diesen Filtern.",
-      shipFree: "Versandkostenfrei", shipFrom: "+ Versand ab {v}", cheapestShip: "Am günstigsten mit Versand", inStock: "Auf Lager", inStockOf: "Auf Lager · {k} von {s} Shops", outOfStock: "Nicht auf Lager", fromP: "ab", compareN: "{n} Shops vergleichen ›", oneShop: "1 Shop",
+      "watch.price": "Preis beobachten", "watch.stock": "Benachrichtigen, wenn wieder auf Lager", "watch.target": "Schreib mir, wenn es höchstens kostet", "watch.stockText": "Wir schreiben dir einmal, sobald ein Shop es wieder auf Lager hat.", "watch.email": "Deine E-Mail", "watch.consent": "Ich bin einverstanden, dass meine E-Mail nur für diesen Alarm genutzt wird (gelöscht, sobald die E-Mail verschickt ist).", "watch.go": "Beobachten", "watch.sent": "Fast geschafft: bestätige den Alarm über den Link, den wir dir gerade geschickt haben.", "watch.on": "Dieser Alarm läuft schon; der Wunschpreis ist aktualisiert.", "watch.err": "Das hat nicht geklappt. Prüfe die E-Mail-Adresse und versuche es erneut.", "watch.rate": "Zu viele Alarme auf einmal. Versuch es in einer Stunde.", "watch.needConsent": "Bitte setze das Häkchen zur Einwilligung.", shipFree: "Versandkostenfrei", shipFrom: "+ Versand ab {v}", cheapestShip: "Am günstigsten mit Versand", inStock: "Auf Lager", inStockOf: "Auf Lager · {k} von {s} Shops", outOfStock: "Nicht auf Lager", fromP: "ab", compareN: "{n} Shops vergleichen ›", oneShop: "1 Shop",
       compareOffers: "{n} Angebote vergleichen", compareOffer: "Angebot ansehen", priceCmp: "Preisvergleich", priceHist: "Preisverlauf", similar: "Ähnliche Produkte",
       brand: "Marke", category: "Kategorie", upTo: "bis {v}", save: "Ersparnis", inStockAt: "Auf Lager in {k} von {s} Shops", outEverywhere: "Überall ausverkauft",
       removed: "Entfernt", unknown: "Verfügbarkeit unbekannt", goShop: "Zum Shop", cheapest: "Günstigster",
@@ -123,7 +123,7 @@
       "mt.metal": "Metall", "mt.plastic": "Kunststoff / ABS", "cap.low": "Low-Cap", "cap.mid": "Mid-Cap", "cap.hi": "Hi-Cap", "cap.real": "Real-Cap",
       "col.black": "Schwarz", "col.green": "Grün", "col.olive": "Oliv", "col.tan": "Tan", "col.brown": "Braun", "col.grey": "Grau", "col.white": "Weiß",
       "col.red": "Rot", "col.blue": "Blau", "col.pink": "Rosa", "col.orange": "Orange", "col.camo": "Tarn",
-      "theme": "Dunkel / hell", lang: "Sprache", privacy: "Datenschutz", about: "Über uns & Kontakt", deals: "Angebote der Woche", cheapest: "Günstigste Tipps", onlyDiscount: "Mit Rabatt ab 10 %", soldIn2: "In 2+ Shops erhältlich", availAll: "Alle Artikel", availStock: "Irgendwo auf Lager", moreN: "{n} weitere", lessBtn: "Weniger anzeigen", priceUpTo: "Bis {v}", removeAll: "Alle entfernen", origName: "Originalname", ratesNote: "Preise in {c} sind aus CZK zum Kurs der Tschechischen Nationalbank vom {d} umgerechnet.", zoom: "Originalfoto anzeigen", showEmail: "E-Mail-Adresse anzeigen",
+      "theme": "Dunkel / hell", lang: "Sprache", privacy: "Datenschutz", about: "Über uns & Kontakt", deals: "Angebote der Woche", cheapestPicks: "Günstigste Tipps", onlyDiscount: "Mit Rabatt ab 10 %", soldIn2: "In 2+ Shops erhältlich", availAll: "Alle Artikel", availStock: "Irgendwo auf Lager", moreN: "{n} weitere", lessBtn: "Weniger anzeigen", priceUpTo: "Bis {v}", removeAll: "Alle entfernen", origName: "Originalname", ratesNote: "Preise in {c} sind aus CZK zum Kurs der Tschechischen Nationalbank vom {d} umgerechnet.", zoom: "Originalfoto anzeigen", showEmail: "E-Mail-Adresse anzeigen",
     },
   };
   const CAT_NAMES = {
@@ -249,6 +249,11 @@
     document.getElementById("theme").setAttribute("aria-label", t("theme"));
   }
   const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } };
+  // Filters fold away: the whole box (its bar) and each section (its heading). Remembered in the browser.
+  const folded = new Set((() => { try { return JSON.parse(localStorage.getItem("folded") || "[]"); } catch (e) { return []; } })());
+  const foldCls = (key) => (folded.has(key) ? "folded" : "");
+  const filtersOpen = () => { let v = null; try { v = localStorage.getItem("filtersOpen"); } catch (e) { /* private mode */ }
+    return v === null ? innerWidth >= 900 : v === "1"; };
   document.getElementById("cur").addEventListener("change", (e) => {
     cur = e.target.value; store("currency", cur); route();
   });
@@ -530,7 +535,7 @@
     const rangeBox = (n, key, info, [a, b], cls = "") => {
       const lo = info.lo === Infinity ? (isNaN(a) ? 0 : a) : info.lo, hi = info.hi === -Infinity ? (isNaN(b) ? 0 : b) : info.hi;
       const st = stepFor(lo, hi), from = isNaN(a) ? lo : Math.max(lo, Math.min(hi, a)), to = isNaN(b) ? hi : Math.max(lo, Math.min(hi, b));
-      return `<div class="f-sec range-filter ${cls}" data-facet="${n}" data-lo="${lo}" data-hi="${hi}" data-kmin="${key}_min" data-kmax="${key}_max">
+      return `<div class="f-sec range-filter ${cls} ${foldCls(n)}" data-facet="${n}" data-lo="${lo}" data-hi="${hi}" data-kmin="${key}_min" data-kmax="${key}_max">
         <h3>${esc(pName(n))}${unitOf(n) ? ` <span class="muted">(${esc(unitOf(n))})</span>` : ""}</h3>${dualSlider(lo, hi, st, from, to, pName(n))}</div>`;
     };
     const facetBox = (name) => {
@@ -553,7 +558,7 @@
       }).join("");
       const hidden = vals.filter(([v], i) => i >= VISIBLE && !chosen[name].has(v)).length;
       const more = hidden ? `<button type="button" class="more-btn" data-more data-less="${t("lessBtn")}">${t("moreN", { n: hidden })}</button>` : "";
-      return `<div class="f-sec" data-facet="${name}"><h3>${esc(pName(name))}</h3><div class="opts">${rows}</div>${more}</div>`;
+      return `<div class="f-sec ${foldCls(name)}" data-facet="${name}"><h3>${esc(pName(name))}</h3><div class="opts">${rows}</div>${more}</div>`;
     };
     const isChosen = (n) => (isRange(n) ? current.ranges[n].some((v) => !isNaN(v)) : chosen[n].size > 0);
     const sideIds = [...BASIC.filter((n) => FACETS.some((f) => f[0] === n)), ...FACETS.map((f) => f[0]).filter((n) => !BASIC.includes(n) && n !== "shop" && isChosen(n))];
@@ -567,7 +572,7 @@
     const check = (on, over, label) => `<a class="opt ${on ? "on" : ""}" href="${url(over)}"><span class="box"></span><span class="opt-l">${label}</span></a>`;
     const radio = (on, over, label) => `<a class="opt radio ${on ? "on" : ""}" href="${url(over)}"><span class="box"></span><span class="opt-l">${label}</span></a>`;
     const from = isNaN(pmin) ? lo : Math.max(lo, Math.min(hi, pmin)), to = isNaN(pmax) ? hi : Math.max(lo, Math.min(hi, pmax));
-    const priceBox = hi > lo ? `<div class="f-sec price-filter range-filter" data-lo="${lo}" data-hi="${hi}" data-kmin="pmin" data-kmax="pmax">
+    const priceBox = hi > lo ? `<div class="f-sec price-filter range-filter ${foldCls("price")}" data-facet="price" data-lo="${lo}" data-hi="${hi}" data-kmin="pmin" data-kmax="pmax">
         <h3>${t("price")} <span class="muted">(${cur === "CZK" ? "Kč" : cur})</span></h3>${dualSlider(lo, hi, stepFor(lo, hi), from, to, t("price"))}</div>` : "";
 
     // active filters as removable chips, like alza.cz
@@ -590,10 +595,7 @@
       }
     }
 
-    // quick tiles above the results: subcategories with a photo, then price bands
-    const nice = (x) => { const e = 10 ** Math.floor(Math.log10(Math.max(1, x))); return [1, 2, 2.5, 5, 10].map((k) => k * e).find((v) => v >= x); };
-    const sorted = prices.slice().sort((a, b) => a - b), qv = (f) => sorted[Math.floor((sorted.length - 1) * f)] || 0;
-    const bands = sorted.length > 20 ? [...new Set([0.25, 0.5, 0.75].map((f) => nice(qv(f))))] : [];
+    // quick tiles above the results: subcategories
     // fixed per category (chosen at export), so the tiles don't change with filters
     const photoOf = (sub) => safeUrl((m.catImages || {})[sub]) || "";
     // category tiles show the site's own drawing of the category (illustrations.svg)
@@ -628,8 +630,7 @@
     } else if (q && c) {
       subTiles = `<a class="qtile" href="${url({ cat: "", page: "" })}"><span class="qimg qprice">${icon("search", "ic")}</span>${t("allResults")}</a>` + subTiles;
     }
-    const priceTiles = bands.map((v) => `<a class="qtile ${pmax === v && isNaN(pmin) ? "on" : ""}" href="${url({ pmin: "", pmax: v, page: "" })}">
-        <span class="qimg qprice">${icon("layers", "ic")}</span>${t("priceUpTo", { v: fmtCur(v) })}</a>`).join("");
+    const priceTiles = "";  // no "up to X Kč" tiles: the price slider in the filters does that
 
     const steps = [];
     if (c && c !== group) steps.push([catName(c), Object.fromEntries([...path.map((n) => [FACETS.find((f) => f[0] === n)[1], ""]), ["page", ""]])]);
@@ -642,7 +643,7 @@
     const named = c ? [catName(c), ...steps.slice(1).map(([l]) => l)].join(" · ") : t("all");
     const title = q ? `“${esc(q)}”` : esc(named);
     document.title = `${q || named} – CompAirsoft`;
-    const open = innerWidth >= 900 ? "open" : "";
+    const open = filtersOpen() ? "open" : "";
     const crumbs = steps.map(([l, h], i) => `<span>›</span>${i < steps.length - 1 ? `<a href="${url(h)}">${esc(l)}</a>` : `<span>${esc(l)}</span>`}`).join("");
     app.innerHTML = `${group ? `<nav class="crumbs"><a href="/">${t("home")}</a><span>›</span><a href="/?cat=${group}">${esc(catName(group))}</a>${crumbs}</nav>` : ""}
       <div class="layout">
@@ -650,7 +651,7 @@
         ${priceBox}
         <div class="f-sec">${check(minSave >= 10, { save: minSave ? "" : 10, page: "" }, t("onlyDiscount"))}
           ${check(minShops >= 2, { minshops: minShops ? "" : 2, multi: "", page: "" }, t("soldIn2"))}</div>
-        <div class="f-sec"><h3>${t("avail")}</h3><div class="opts">
+        <div class="f-sec ${foldCls("avail")}" data-facet="avail"><h3>${t("avail")}</h3><div class="opts">
           ${radio(!stock, { stock: "", page: "" }, t("availAll"))}${radio(stock, { stock: "1", page: "" }, t("availStock"))}</div></div>
         ${sideIds.map((n) => facetBox(n)).join("")}
         ${paramsBtn}
@@ -809,6 +810,51 @@
       </svg><div class="legend">${lines.map((l) => `<span><svg class="sw" width="14" height="4" aria-hidden="true"><rect width="14" height="4" rx="2" fill="${l.color}"/></svg>${esc(l.s)}</span>`).join("")}</div></div>`;
   }
 
+  // Price alert (alerts/worker.js): a target price while it's in stock somewhere, else "back in stock".
+  function watchBox(p) {
+    if (!SITE.alerts) return "";  // switched on in shops.yaml (settings.price_alerts) once e-mail sending works
+    const kind = p.k ? "price" : "stock";
+    return `<details class="watch"><summary>${icon("bell")} ${t(kind === "price" ? "watch.price" : "watch.stock")}</summary>
+      <form class="watch-form" data-product="${esc(p.id)}" data-kind="${kind}" novalidate>
+        ${kind === "price" ? `<label class="w-row">${t("watch.target")} <span class="w-price"><input type="number" name="target" min="1" step="1" inputmode="numeric" value="${Math.max(1, Math.floor(p.p * 0.9))}" required> Kč</span></label>`
+          : `<p class="w-note">${t("watch.stockText")}</p>`}
+        <label class="w-row">${t("watch.email")} <input type="email" name="email" required autocomplete="email" maxlength="254"></label>
+        <label class="check w-consent"><input type="checkbox" name="consent"> <span>${t("watch.consent")} <a href="/privacy">${t("privacy")}</a></span></label>
+        <button class="btn" type="submit">${icon("bell")} ${t("watch.go")}</button>
+        <p class="w-msg" role="status" aria-live="polite"></p>
+      </form></details>`;
+  }
+  document.addEventListener("click", (e) => {
+    const h = e.target.closest(".filters .f-sec > h3");
+    if (!h) return;
+    const sec = h.parentElement, key = sec.dataset.facet;
+    if (!key) return;
+    sec.classList.toggle("folded");
+    sec.classList.contains("folded") ? folded.add(key) : folded.delete(key);
+    store("folded", JSON.stringify([...folded]));
+  });
+  document.addEventListener("toggle", (e) => {
+    if (e.target.classList && e.target.classList.contains("filters-box")) store("filtersOpen", e.target.open ? "1" : "0");
+  }, true);
+  document.addEventListener("submit", async (e) => {
+    const f = e.target.closest(".watch-form");
+    if (!f) return;
+    e.preventDefault();
+    const msg = f.querySelector(".w-msg"), btn = f.querySelector("button");
+    const say = (key, good) => { msg.textContent = t(key); msg.className = "w-msg " + (good ? "good" : "bad"); };
+    if (!f.consent.checked) return say("watch.needConsent", false);
+    btn.disabled = true;
+    try {
+      const r = await fetch("/api/alerts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+        email: f.email.value.trim(), product: f.dataset.product, kind: f.dataset.kind,
+        target: f.target ? Number(f.target.value) : null, lang, consent: true }) });
+      const res = await r.json().catch(() => ({}));
+      if (res.ok) say(res.confirmed ? "watch.on" : "watch.sent", true);
+      else say(r.status === 429 ? "watch.rate" : "watch.err", false);
+    } catch { say("watch.err", false); }
+    btn.disabled = false;
+  });
+
   async function product() {
     const id = (location.pathname.match(/\/product\/([0-9a-f]+)/) || [])[1] || P().get("id") || "";
     const shard = id ? await json(`/data/p/${id.slice(0, 2)}.json`).catch(() => ({})) : {};
@@ -849,7 +895,7 @@
     const bestShip = inStock.length > 1 && inStock.every(([, o]) => o.d != null)
       ? inStock.reduce((b, x) => (x[1].v + x[1].d < b[1].v + b[1].d ? x : b))[0] : -1;
     const offers = d.o.map((o, i) => {
-      const best = i === 0 && o.k !== 0 && o.a;
+      const best = i === 0 && o.k && o.a;  // offers come in-stock first, cheapest first
       const st = !o.a ? `<span class="stock no">${t("removed")}</span>` : o.k === 1 ? `<span class="stock yes">${t("inStock")}</span>`
         : o.k === 0 ? `<span class="stock no">${t("outOfStock")}</span>` : `<span class="stock">${t("unknown")}</span>`;
       const foreign = o.y && o.y !== cur && o.y !== BASE && o.r != null ? `<small>${o.r.toFixed(2)} ${esc(o.y)}</small>` : "";
@@ -869,7 +915,8 @@
             <div class="pd-price">${p.s > 1 ? `<small>${t("fromP")}</small> ` : ""}${money(p.p)}</div>
             ${p.s > 1 && p.x > p.p ? `<div class="pd-range">${t("upTo", { v: money(p.x) })} · ${t("save")} <b>${money(p.x - p.p)}</b></div>` : ""}
             <div class="stock ${p.k ? "yes" : "no"}">${p.k ? t("inStockAt", { k: p.k, s: p.s }) : t("outEverywhere")}</div></div>
-            <a class="btn btn-big" href="#offers">${live.length === 1 ? t("compareOffer") : t("compareOffers", { n: live.length })}</a></div></div></section>
+            <a class="btn btn-big" href="#offers">${live.length === 1 ? t("compareOffer") : t("compareOffers", { n: live.length })}</a></div>
+          ${watchBox(p)}</div></section>
       <h2 class="sec-title" id="offers">${t("priceCmp")}</h2><div class="offers">${offers}</div>
       ${chart(d.hist)}
       ${row(t("similar"), `/?cat=${p.c}`, d.sim)}`;
@@ -893,35 +940,39 @@
 
   // ---------------------------------------------------------------- privacy
   const PRIVACY = {
-    en: ["Privacy", "Last updated: 26.11.2026",
-      [["What we collect", "Nothing about you personally. CompAirsoft has no user accounts, uses no cookies and runs no analytics, advertising or tracking scripts."],
+    en: ["Privacy", "Last updated: 28.11.2026",
+      [["What we collect", "Nothing about you personally. CompAirsoft has no user accounts, uses no cookies and runs no analytics, advertising or tracking scripts. The one exception is a price alert you set yourself (see below)."],
        ["Stored in your browser", "Your choice of language and dark/light mode is saved in your browser's local storage so the site remembers it. It never leaves your device; you can delete it by clearing the site data in your browser."],
        ["Hosting (Cloudflare)", "The site is delivered by Cloudflare, Inc. To deliver it and protect it against attacks, Cloudflare processes technical data of each request, such as your IP address, browser type and the page requested. Legal basis: legitimate interest in running a secure website (Art. 6(1)(f) GDPR). See Cloudflare's privacy policy: https://www.cloudflare.com/privacypolicy/"],
        ["Product photos and shop links", "Product photos are shown as small copies stored on this website's own hosting. Only when you click a photo to enlarge it is the original loaded from the shop's server; that shop then receives your IP address and browser details (we tell your browser not to send which page you were on). When you click “Go to shop”, the shop's own privacy policy applies."],
+       ["Price alerts", "If you set a price or stock alert on a product page, we store your e-mail address, the product, your target price, your language and a daily-changing hash of your IP address (only to stop abuse) in a database at Cloudflare. We use them only to send the confirmation e-mail and the one alert. The record is deleted as soon as the alert e-mail is sent, when you cancel it with the link in the e-mail, or 7 days after sign-up if you never confirm it. The e-mails are sent through Resend (Resend, Inc., USA). Legal basis: your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time with the cancel link."],
        ["Fonts and icons", "Fonts and icons are served from this website itself; nothing is loaded from Google or other font services."],
        ["Your rights", "Under the GDPR you may ask for access to, correction or deletion of personal data, object to processing, and complain to a data protection authority (in the Czech Republic: Úřad pro ochranu osobních údajů, www.uoou.cz). As we store no personal data ourselves, requests about request logs are best directed to Cloudflare."]],
       "Contact"],
-    cs: ["Ochrana soukromí", "Poslední aktualizace: 26.11.2026",
-      [["Co shromažďujeme", "O vás osobně nic. CompAirsoft nemá uživatelské účty, nepoužívá cookies a nespouští žádné analytické, reklamní ani sledovací skripty."],
+    cs: ["Ochrana soukromí", "Poslední aktualizace: 28.11.2026",
+      [["Co shromažďujeme", "O vás osobně nic. CompAirsoft nemá uživatelské účty, nepoužívá cookies a nespouští žádné analytické, reklamní ani sledovací skripty. Jedinou výjimkou je hlídání ceny, které si sami nastavíte (viz níže)."],
        ["Uloženo ve vašem prohlížeči", "Zvolený jazyk a tmavý/světlý režim se ukládají do místního úložiště vašeho prohlížeče, aby si je web pamatoval. Nikdy neopouštějí vaše zařízení; smažete je vymazáním dat webu v prohlížeči."],
        ["Hosting (Cloudflare)", "Web doručuje společnost Cloudflare, Inc. Aby ho mohla doručit a chránit před útoky, zpracovává technické údaje každého požadavku, např. vaši IP adresu, typ prohlížeče a požadovanou stránku. Právní základ: oprávněný zájem na provozu bezpečného webu (čl. 6 odst. 1 písm. f) GDPR). Zásady ochrany soukromí Cloudflare: https://www.cloudflare.com/privacypolicy/"],
        ["Fotografie produktů a odkazy do obchodů", "Fotografie produktů zobrazujeme jako zmenšené kopie uložené na hostingu tohoto webu. Teprve když fotku kliknutím zvětšíte, načte se originál ze serveru obchodu; ten pak obdrží vaši IP adresu a údaje o prohlížeči (prohlížeči zakazujeme posílat, na které stránce jste byli). Po kliknutí na „Do obchodu“ platí zásady ochrany soukromí daného obchodu."],
+       ["Hlídání ceny", "Když si na stránce produktu nastavíte hlídání ceny nebo dostupnosti, uložíme do databáze u Cloudflare váš e-mail, produkt, cílovou cenu, jazyk a denně se měnící otisk (hash) vaší IP adresy (jen proti zneužití). Použijeme je výhradně k odeslání potvrzovacího e-mailu a jednoho upozornění. Záznam se smaže hned po odeslání upozornění, když hlídání zrušíte odkazem v e-mailu, nebo 7 dní po zadání, pokud ho nepotvrdíte. E-maily odesíláme přes službu Resend (Resend, Inc., USA). Právní základ: váš souhlas (čl. 6 odst. 1 písm. a) GDPR), který můžete kdykoli odvolat odkazem pro zrušení."],
        ["Písma a ikony", "Písma a ikony poskytuje přímo tento web; nic se nenačítá od Googlu ani jiných služeb."],
        ["Vaše práva", "Podle GDPR můžete požádat o přístup k osobním údajům, jejich opravu či výmaz, vznést námitku proti zpracování a podat stížnost u dozorového úřadu (v ČR: Úřad pro ochranu osobních údajů, www.uoou.cz). Protože sami žádné osobní údaje neukládáme, žádosti týkající se záznamů o požadavcích směřujte na Cloudflare."]],
       "Kontakt"],
-    sk: ["Ochrana súkromia", "Posledná aktualizácia: 26.11.2026",
-      [["Čo zhromažďujeme", "O vás osobne nič. CompAirsoft nemá používateľské účty, nepoužíva cookies a nespúšťa žiadne analytické, reklamné ani sledovacie skripty."],
+    sk: ["Ochrana súkromia", "Posledná aktualizácia: 28.11.2026",
+      [["Čo zhromažďujeme", "O vás osobne nič. CompAirsoft nemá používateľské účty, nepoužíva cookies a nespúšťa žiadne analytické, reklamné ani sledovacie skripty. Jedinou výnimkou je stráženie ceny, ktoré si sami nastavíte (pozri nižšie)."],
        ["Uložené vo vašom prehliadači", "Zvolený jazyk a tmavý/svetlý režim sa ukladajú do lokálneho úložiska vášho prehliadača, aby si ich web pamätal. Nikdy neopúšťajú vaše zariadenie; vymažete ich vymazaním údajov webu v prehliadači."],
        ["Hosting (Cloudflare)", "Web doručuje spoločnosť Cloudflare, Inc. Aby ho mohla doručiť a chrániť pred útokmi, spracúva technické údaje každej požiadavky, napr. vašu IP adresu, typ prehliadača a požadovanú stránku. Právny základ: oprávnený záujem na prevádzke bezpečného webu (čl. 6 ods. 1 písm. f) GDPR). Zásady ochrany súkromia Cloudflare: https://www.cloudflare.com/privacypolicy/"],
        ["Fotografie produktov a odkazy do obchodov", "Fotografie produktov zobrazujeme ako zmenšené kópie uložené na hostingu tohto webu. Až keď fotku kliknutím zväčšíte, načíta sa originál zo servera obchodu; ten potom dostane vašu IP adresu a údaje o prehliadači (prehliadaču zakazujeme posielať, na ktorej stránke ste boli). Po kliknutí na „Do obchodu“ platia zásady ochrany súkromia daného obchodu."],
+       ["Stráženie ceny", "Keď si na stránke produktu nastavíte stráženie ceny alebo dostupnosti, uložíme do databázy u Cloudflare váš e-mail, produkt, cieľovú cenu, jazyk a denne sa meniaci odtlačok (hash) vašej IP adresy (len proti zneužitiu). Použijeme ich výhradne na odoslanie potvrdzovacieho e-mailu a jedného upozornenia. Záznam sa zmaže hneď po odoslaní upozornenia, keď stráženie zrušíte odkazom v e-maile, alebo 7 dní po zadaní, ak ho nepotvrdíte. E-maily odosielame cez službu Resend (Resend, Inc., USA). Právny základ: váš súhlas (čl. 6 ods. 1 písm. a) GDPR), ktorý môžete kedykoľvek odvolať odkazom na zrušenie."],
        ["Písma a ikony", "Písma a ikony poskytuje priamo tento web; nič sa nenačítava od Googlu ani iných služieb."],
        ["Vaše práva", "Podľa GDPR môžete požiadať o prístup k osobným údajom, ich opravu či vymazanie, namietať proti spracúvaniu a podať sťažnosť dozornému orgánu (na Slovensku: Úrad na ochranu osobných údajov SR, v ČR: ÚOOÚ). Keďže sami žiadne osobné údaje neukladáme, žiadosti týkajúce sa záznamov o požiadavkách smerujte na Cloudflare."]],
       "Kontakt"],
-    de: ["Datenschutz", "Stand: 26.11.2026",
-      [["Was wir erheben", "Nichts über dich persönlich. CompAirsoft hat keine Benutzerkonten, verwendet keine Cookies und keine Analyse-, Werbe- oder Tracking-Skripte."],
+    de: ["Datenschutz", "Stand: 28.11.2026",
+      [["Was wir erheben", "Nichts über dich persönlich. CompAirsoft hat keine Benutzerkonten, verwendet keine Cookies und keine Analyse-, Werbe- oder Tracking-Skripte. Die einzige Ausnahme ist ein Preisalarm, den du selbst einrichtest (siehe unten)."],
        ["In deinem Browser gespeichert", "Deine Sprache und der Dunkel-/Hellmodus werden im lokalen Speicher deines Browsers gespeichert, damit die Seite sie sich merkt. Sie verlassen nie dein Gerät; du kannst sie löschen, indem du die Websitedaten im Browser löschst."],
        ["Hosting (Cloudflare)", "Die Seite wird von Cloudflare, Inc. ausgeliefert. Um sie auszuliefern und vor Angriffen zu schützen, verarbeitet Cloudflare technische Daten jeder Anfrage, z. B. deine IP-Adresse, den Browsertyp und die aufgerufene Seite. Rechtsgrundlage: berechtigtes Interesse am Betrieb einer sicheren Website (Art. 6 Abs. 1 lit. f DSGVO). Datenschutzerklärung von Cloudflare: https://www.cloudflare.com/privacypolicy/"],
        ["Produktfotos und Shop-Links", "Produktfotos zeigen wir als verkleinerte Kopien, die auf dem Hosting dieser Website liegen. Erst wenn du ein Foto zum Vergrößern anklickst, wird das Original vom Server des Shops geladen; dieser erhält dann deine IP-Adresse und Browserangaben (wir weisen deinen Browser an, nicht mitzuteilen, auf welcher Seite du warst). Nach einem Klick auf „Zum Shop“ gilt die Datenschutzerklärung des jeweiligen Shops."],
+       ["Preisalarm", "Wenn du auf einer Produktseite einen Preis- oder Verfügbarkeitsalarm einrichtest, speichern wir deine E-Mail-Adresse, das Produkt, deinen Wunschpreis, deine Sprache und einen täglich wechselnden Hash deiner IP-Adresse (nur gegen Missbrauch) in einer Datenbank bei Cloudflare. Wir nutzen sie ausschließlich für die Bestätigungs-E-Mail und den einen Alarm. Der Eintrag wird gelöscht, sobald die Alarm-E-Mail verschickt ist, wenn du ihn über den Link in der E-Mail löschst, oder 7 Tage nach der Anmeldung, falls du ihn nie bestätigst. Die E-Mails werden über Resend (Resend, Inc., USA) verschickt. Rechtsgrundlage: deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du jederzeit über den Löschlink widerrufen kannst."],
        ["Schriften und Icons", "Schriften und Icons werden von dieser Website selbst geladen; nichts wird von Google oder anderen Diensten geladen."],
        ["Deine Rechte", "Nach der DSGVO kannst du Auskunft, Berichtigung oder Löschung personenbezogener Daten verlangen, der Verarbeitung widersprechen und dich bei einer Datenschutzbehörde beschweren. Da wir selbst keine personenbezogenen Daten speichern, richte Anfragen zu Anfrageprotokollen am besten an Cloudflare."]],
       "Kontakt"],
@@ -1002,6 +1053,14 @@
     if (!s) { s = document.createElement("script"); s.type = "application/ld+json"; s.id = "ld-page"; document.head.appendChild(s); }
     s.textContent = JSON.stringify(data);
   }
+
+  // The header's height as --hdr-h, for things that stick below it (breadcrumbs, filters)
+  (() => {
+    const top = document.querySelector(".top");
+    const set = () => document.documentElement.style.setProperty("--hdr-h", top.offsetHeight + "px");
+    set();
+    if ("ResizeObserver" in window) new ResizeObserver(set).observe(top);
+  })();
 
   // ---------------------------------------------------------------- phone header
   // On phones the header takes a lot of the screen: scrolling down folds it to the logo row (with
