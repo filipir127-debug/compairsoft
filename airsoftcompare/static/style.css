@@ -745,10 +745,18 @@ h2.sec-title:not(.sec-head .sec-title) { border-bottom: 2px solid var(--ink); pa
     box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
   .filters { top: calc(var(--hdr-h, 120px) + 44px); max-height: calc(100vh - var(--hdr-h, 120px) - 60px); }
 }
-/* Header on camouflage (an original pattern in MultiCam-like colours, static/make_camo.py), darkened
-   so the logo and the white text stay readable; the category bar below stays plain. */
-.top { background: linear-gradient(rgba(30, 33, 19, .55), rgba(30, 33, 19, .55)), url(camo-light.svg) 0 0 / 480px 320px; }
-:root[data-theme="dark"] .top { background: linear-gradient(rgba(8, 9, 7, .35), rgba(8, 9, 7, .35)), url(camo-dark.svg) 0 0 / 480px 320px; }
+/* Header on camouflage: US Woodland in light mode, Black Woodland in dark mode (public-domain M81,
+   redrawn by static/make_camo.py). Light: darkened, with a shadow under the text. Dark: the camo at
+   about 40 %. The logo sits on a plain plate in the category bar's colour so it reads cleanly. */
+.top { background: linear-gradient(rgba(24, 26, 15, .62), rgba(24, 26, 15, .62)), url(camo-light.svg) 0 0 / 640px 400px; }
+.top-nav a, .top-nav .lang, .top-nav .theme-btn, .top-nav select { text-shadow: 0 1px 2px rgba(0,0,0,.95), 0 0 10px rgba(0,0,0,.75); }
+:root[data-theme="dark"] .top { background: linear-gradient(rgba(26, 27, 24, .6), rgba(26, 27, 24, .6)), url(camo-dark.svg) 0 0 / 640px 400px; }
+:root[data-theme="dark"] .top-nav :is(a, .lang, .theme-btn, select) { text-shadow: none; }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .top { background: linear-gradient(rgba(8, 9, 7, .35), rgba(8, 9, 7, .35)), url(camo-dark.svg) 0 0 / 480px 320px; }
+  :root:not([data-theme="light"]) .top { background: linear-gradient(rgba(26, 27, 24, .6), rgba(26, 27, 24, .6)), url(camo-dark.svg) 0 0 / 640px 400px; }
+  :root:not([data-theme="light"]) .top-nav :is(a, .lang, .theme-btn, select) { text-shadow: none; }
 }
+/* the plate runs out to the screen's left edge; on wider screens it fills the header's height */
+.top-inner .logo { background: var(--brand-2); padding: 6px 14px 6px 0;
+  box-shadow: 0 0 0 100vmax var(--brand-2); clip-path: inset(0 0 0 -100vmax); }
+@media (min-width: 641px) { .top-inner .logo { align-self: stretch; padding: 0 22px 0 0; } }
