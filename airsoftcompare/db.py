@@ -55,6 +55,14 @@ CREATE TABLE IF NOT EXISTS products (
     in_stock_count INTEGER
 );
 CREATE INDEX IF NOT EXISTS products_cat ON products(category, min_price);
+-- Crawled pages that hold no product (categories, articles): skipped for a while, and not counted
+-- in the shop's catalogue size.
+CREATE TABLE IF NOT EXISTS nonproduct_pages (
+    shop_id INTEGER NOT NULL,
+    url     TEXT NOT NULL,
+    seen    TEXT NOT NULL,
+    PRIMARY KEY (shop_id, url)
+);
 """
 
 
@@ -66,4 +74,6 @@ def connect(path: str | Path) -> sqlite3.Connection:
     conn.executescript(SCHEMA)
     if "shipping" not in {r[1] for r in conn.execute("PRAGMA table_info(offers)")}:
         conn.execute("ALTER TABLE offers ADD COLUMN shipping REAL")  # cheapest delivery, base currency
+    if "catalog" not in {r[1] for r in conn.execute("PRAGMA table_info(shops)")}:
+        conn.execute("ALTER TABLE shops ADD COLUMN catalog INTEGER")  # product pages the shop lists
     return conn

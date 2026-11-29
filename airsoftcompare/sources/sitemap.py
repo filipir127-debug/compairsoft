@@ -47,8 +47,12 @@ def iter_sitemap(fetcher: Fetcher, url: str, depth: int = 0) -> Iterator[str]:
     if root is None:
         return
     is_index = etree.QName(root).localname == "sitemapindex"
+    # Only <url><loc> (or <sitemap><loc>): Shoptet and others also list every product photo as
+    # <image:image><image:loc>, which are not pages.
+    parent = "sitemap" if is_index else "url"
     locs = [el.text.strip() for el in root.iter(etree.Element)  # elements only: skips entity refs, comments
-            if etree.QName(el).localname == "loc" and el.text]
+            if etree.QName(el).localname == "loc" and el.text
+            and el.getparent() is not None and etree.QName(el.getparent()).localname == parent]
     for loc in locs:
         if is_index:
             yield from iter_sitemap(fetcher, loc, depth + 1)
@@ -233,41 +237,59 @@ def _extract(page: str | bytes, page_url: str, default_currency: str = "CZK") ->
     )
 
 
+_MEDIA = re.compile(r"\.(jpe?g|png|webp|gif|svg|avif|pdf|mp4|zip)(\?|$)", re.I)
+
+
+def _is_page(url: str, host: str) -> bool:
+    """A page of the shop itself, not a photo, a document or another site (a CDN)."""
+    parts = urlsplit(url)
+    return parts.netloc.lower().removeprefix("www.") == host and not _MEDIA.search(parts.path)
+
+
 def crawl(fetcher: Fetcher, shop: dict, default_currency: str = "CZK",
-          skip: Callable[[str], bool] = lambda u: False) -> Iterator[Offer]:
-    """Yield offers found by walking the shop's sitemap(s)."""
+          skip: Callable[[str], bool] = lambda u: False, on_miss: Callable[[str], None] = lambda u: None,
+          on_total: Callable[[int], None] = lambda n: None) -> Iterator[Offer]:
+    """Yield offers found by walking the shop's sitemap(s). on_total gets the number of candidate pages
+    (the whole list is read first); on_miss gets each page that was read but holds no product."""
     sitemaps = shop.get("sitemap_urls") or ([shop["sitemap_url"]] if shop.get("sitemap_url") else None)
     sitemaps = sitemaps or find_sitemaps(fetcher, shop["url"])
     include = re.compile(shop["include"]) if shop.get("include") else None
     exclude = re.compile(shop["exclude"]) if shop.get("exclude") else None
     max_pages = int(shop.get("max_pages", 3000))
 
+    host = urlsplit(shop["url"]).netloc.lower().removeprefix("www.")
     seen: set[str] = set()
-    fetched = 0
+    urls: list[str] = []
     for sm in sitemaps:
         for url in iter_sitemap(fetcher, sm):
-            if url in seen or (include and not include.search(url)) or (exclude and exclude.search(url)):
+            if url in seen or not _is_page(url, host) or (include and not include.search(url)) or (exclude and exclude.search(url)):
                 continue
             seen.add(url)
             if shop.get("url_query"):  # e.g. "___store=en": the shop's English version of the page
                 url += ("&" if "?" in url else "?") + shop["url_query"]
-            if skip(url):
-                continue
-            if fetched >= max_pages:
-                log.info("%s: reached max_pages=%d", shop["name"], max_pages)
-                return
-            if shop.get("deadline") and time.time() > shop["deadline"]:
-                log.info("%s: time budget used up after %d pages; continuing next run", shop["name"], fetched)
-                return
-            fetched += 1
-            r = fetcher.get(url)
-            if r is None:
-                continue
-            offer = extract_product(r.content, r.url, default_currency)
-            if offer:
-                if shop.get("url_query"):
-                    offer.url = url  # keep the language: the canonical address drops it
-                yield offer
+            urls.append(url)
+    on_total(len(urls))
+    fetched = 0
+    for url in urls:
+        if skip(url):
+            continue
+        if fetched >= max_pages:
+            log.info("%s: reached max_pages=%d", shop["name"], max_pages)
+            return
+        if shop.get("deadline") and time.time() > shop["deadline"]:
+            log.info("%s: time budget used up after %d pages; continuing next run", shop["name"], fetched)
+            return
+        fetched += 1
+        r = fetcher.get(url)
+        if r is None:
+            continue
+        offer = extract_product(r.content, r.url, default_currency)
+        if offer:
+            if shop.get("url_query"):
+                offer.url = url  # keep the language: the canonical address drops it
+            yield offer
+        else:
+            on_miss(url)
 
 
 def probe_feed_urls(base_url: str) -> Iterable[str]:

@@ -446,7 +446,7 @@ def export_site(cfg: dict, out: str | Path) -> None:
         "currency": settings["base_currency"],
         "stats": {"products": len(products), "compared": sum(p["shop_count"] > 1 for p in products),
                   "offers": sum(len(v) for v in shops_of.values()), "shops": len(shops)},
-        "shops": [{"id": s["id"], "name": s["name"], "url": safe_url(s["url"]), "type": s["type"], "offers": s["offer_count"],
+        "shops": [{"id": s["id"], "name": s["name"], "url": safe_url(s["url"]), "type": s["type"], "offers": s["offer_count"], "catalog": s.get("catalog"),
                    "cheapest": cheapest[s["id"]], "updated": s["last_update"], "status": s["last_status"]} for s in shops],
         "counts": counts,
         "tr": {lang: {i["id"]: tr[lang][i["t"]] for s in sections for i in s["items"] if i["t"] in tr[lang]} for lang in LANGS},

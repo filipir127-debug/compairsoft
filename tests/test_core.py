@@ -810,3 +810,59 @@ def test_published_css_is_minified_and_versions_the_camo():
     assert "url(camo-light.svg?v=202611291200)" in css and "note" not in css
     assert ".top-nav :is(a,b)>i{width: calc(100% - 2px)}" in css     # the space before :is() keeps its meaning
     assert 'content: "● "' in css
+
+
+def test_sitemap_lists_pages_not_photos_and_reports_misses():
+    """Shoptet sitemaps list every product photo as <image:loc>; those (and CDN or other-site links) are
+    not pages. Pages without a product are reported, and the number of candidate pages comes first."""
+    import airsoftcompare.sources.sitemap as sm
+    xml = (b'<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           b'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'
+           b'<url><loc>https://www.shop.cz/glock-17/</loc><image:image><image:loc>https://cdn.myshoptet.com/x/1.jpg</image:loc></image:image></url>'
+           b'<url><loc>https://www.shop.cz/pistole/</loc></url>'
+           b'<url><loc>https://shop.cz/manual.pdf</loc></url>'
+           b'<url><loc>https://cdn.other.cz/p/</loc></url></urlset>')
+    class F:
+        def __init__(self): self.got = []
+        def get_bytes(self, url, check_robots=True): return xml
+        def get(self, url):
+            self.got.append(url)
+            class R: pass
+            r = R(); r.url = url
+            r.content = (b'<html><head><script type="application/ld+json">{"@type":"Product","name":"Glock 17",'
+                         b'"offers":{"price":"2500","priceCurrency":"CZK"}}</script></head></html>') if "glock" in url else b"<html>category</html>"
+            return r
+    assert list(sm.iter_sitemap(F(), "x")) == ["https://www.shop.cz/glock-17/", "https://www.shop.cz/pistole/",
+                                               "https://shop.cz/manual.pdf", "https://cdn.other.cz/p/"]
+    f, misses, totals = F(), [], []
+    offers = list(sm.crawl(f, {"name": "S", "url": "https://www.shop.cz", "sitemap_url": "x"}, "CZK",
+                           on_miss=misses.append, on_total=totals.append))
+    assert [o.title for o in offers] == ["Glock 17"] and misses == ["https://www.shop.cz/pistole/"] and totals == [2]
+    assert f.got == ["https://www.shop.cz/glock-17/", "https://www.shop.cz/pistole/"]
+
+
+def test_crawled_shop_remembers_nonproduct_pages_and_catalog_size(tmp_path, monkeypatch):
+    from airsoftcompare import db as dbmod, updater
+    from airsoftcompare.sources.common import Offer
+    pages = {"https://s.cz/a/": True, "https://s.cz/b/": True, "https://s.cz/kategorie/": False}
+    calls = []
+    def fake_crawl(fetcher, shop, currency, skip, on_miss, on_total):
+        on_total(len(pages))
+        for u, is_product in pages.items():
+            if skip(u):
+                continue
+            calls.append(u)
+            if is_product:
+                yield Offer(url=u, title="Item " + u[-3], price=100, currency="CZK", in_stock=True, ean=None, brand=None, image=None)
+            else:
+                on_miss(u)
+    monkeypatch.setattr(updater.sitemap, "crawl", fake_crawl)
+    conn = dbmod.connect(str(tmp_path / "a.db"))
+    settings = {"user_agent": "t", "request_delay": 0, "timeout": 5, "respect_robots": False, "base_currency": "CZK",
+                "recrawl_hours": 20, "exchange_rates": {"CZK": 1.0}, "live_rematch": False}
+    shop = {"name": "S", "url": "https://s.cz", "type": "sitemap"}
+    updater.update_shop(conn, shop, settings)
+    assert conn.execute("SELECT offer_count, catalog FROM shops").fetchone()[:] == (2, 2)
+    calls.clear()
+    updater.update_shop(conn, shop, settings)
+    assert calls == []          # products fresh, the category page remembered: nothing read again

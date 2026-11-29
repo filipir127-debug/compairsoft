@@ -65,6 +65,9 @@ def save_offer(conn: sqlite3.Connection, shop_id: int, o: Offer, rates: dict, da
                          (oid, day or date.today().isoformat(), price_base))
 
 
+NONPRODUCT_DAYS = 14   # a page without a product is read again after this long (it may have become one)
+
+
 def update_shop(conn: sqlite3.Connection, shop: dict, settings: dict) -> tuple[int, str]:
     shop_id = _shop_id(conn, shop)
     fetcher = Fetcher(settings["user_agent"], float(shop.get("request_delay", settings["request_delay"])),
@@ -72,6 +75,8 @@ def update_shop(conn: sqlite3.Connection, shop: dict, settings: dict) -> tuple[i
     currency = shop.get("currency", settings["base_currency"])
     started = _now()
     count = 0
+    misses: list[str] = []
+    listed: list[int] = []
     try:
         if shop.get("type") == "feed":
             offers = feed.read_feed(fetcher, shop["feed_url"], currency)
@@ -79,7 +84,11 @@ def update_shop(conn: sqlite3.Connection, shop: dict, settings: dict) -> tuple[i
             cutoff = (datetime.now() - timedelta(hours=settings["recrawl_hours"])).isoformat(timespec="seconds")
             fresh = {r[0] for r in conn.execute(
                 "SELECT url FROM offers WHERE shop_id = ? AND active = 1 AND updated_at > ? AND in_stock IS NOT NULL", (shop_id, cutoff))}
-            offers = sitemap.crawl(fetcher, shop, currency, skip=fresh.__contains__)
+            since = (datetime.now() - timedelta(days=NONPRODUCT_DAYS)).isoformat(timespec="seconds")
+            fresh |= {r[0] for r in conn.execute(
+                "SELECT url FROM nonproduct_pages WHERE shop_id = ? AND seen > ?", (shop_id, since))}
+            offers = sitemap.crawl(fetcher, shop, currency, skip=fresh.__contains__,
+                                   on_miss=misses.append, on_total=listed.append)
         else:
             raise ValueError(f"unknown shop type {shop.get('type')!r} (use 'feed' or 'sitemap')")
 
@@ -101,6 +110,10 @@ def update_shop(conn: sqlite3.Connection, shop: dict, settings: dict) -> tuple[i
                 # Pages not seen for a week are treated as removed.
                 week = (datetime.now() - timedelta(days=7)).isoformat(timespec="seconds")
                 conn.execute("UPDATE offers SET active = 0 WHERE shop_id = ? AND updated_at < ?", (shop_id, week))
+        if misses and (count or len(misses) < 50):  # no product at all: more likely a block page than a catalogue
+            with _write_lock, conn:
+                conn.executemany("INSERT OR REPLACE INTO nonproduct_pages (shop_id, url, seen) VALUES (?,?,?)",
+                                 [(shop_id, m, started) for m in misses])
         status = f"ok: {count} offers read"
         if shop.get("type") == "feed":
             _last_match[0] = 0.0  # a whole catalogue just arrived: match it on the next chance
@@ -112,6 +125,14 @@ def update_shop(conn: sqlite3.Connection, shop: dict, settings: dict) -> tuple[i
         total = conn.execute("SELECT COUNT(*) FROM offers WHERE shop_id = ? AND active = 1", (shop_id,)).fetchone()[0]
         conn.execute("UPDATE shops SET last_update = ?, last_status = ?, offer_count = ? WHERE id = ?",
                      (_now(), status, total, shop_id))
+        # Catalogue size: a feed is the whole catalogue; a crawled shop lists its pages in the sitemap,
+        # minus pages known to hold no product (until the first full pass, a few of those still count).
+        if shop.get("type") == "feed" and status.startswith("ok"):
+            conn.execute("UPDATE shops SET catalog = ? WHERE id = ?", (total, shop_id))
+        elif listed:
+            since = (datetime.now() - timedelta(days=NONPRODUCT_DAYS)).isoformat(timespec="seconds")
+            known = conn.execute("SELECT COUNT(*) FROM nonproduct_pages WHERE shop_id = ? AND seen > ?", (shop_id, since)).fetchone()[0]
+            conn.execute("UPDATE shops SET catalog = ? WHERE id = ?", (max(total, listed[-1] - known), shop_id))
     log.info("%s: %s", shop["name"], status)
     return count, status
 
