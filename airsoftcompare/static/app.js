@@ -15,7 +15,7 @@
       "foot.photos": "Product photos © the shops listed.", "foot.disclaimer": "Prices are read from each shop's public feed or product pages and may be out of date. Always check the shop before buying.",
       updated: "Prices last updated {d}.", all: "All products", "sec.most": "Compared in the most shops", "sec.diff": "Biggest price differences",
       "nf.title": "Page not found", "nf.home": "Back to the homepage", home: "Home",
-      "hero.title": "Find the cheapest airsoft gear", "brief.h1": "One kit. <em>{shops} shops.</em> Lowest price.", "brief.p": "We compare airsoft prices from Czech shops several times a day. No shop pays for its place: the cheapest offer always comes first.", quick: "Popular:", "strip.upd": "Updated {d}", "strip.shops": "{n} shops", "strip.offers": "{n} offers", "sec.deals": "Deals of the week", "hero.text": "We compare <b>{offers}</b> offers from <b>{shops}</b> airsoft shops, so you don't have to open every one.", categories: "Categories",
+      "hero.title": "Find the cheapest airsoft gear", "brief.h1": "<em>{shops} shops.</em> One place.", "brief.h1.one": "<em>1 shop.</em> One place.", quick: "Popular:", "strip.upd": "Updated {d}", "strip.shops": "{n} shops", "strip.shops.one": "1 shop", "strip.offers": "{n} offers", "sec.deals": "Deals of the week", "hero.text": "We compare <b>{offers}</b> offers from <b>{shops}</b> airsoft shops, so you don't have to open every one.", categories: "Categories",
       nprod: "{n} products", nprod1: "1 product", browseAll: "Browse all {n} products", showAll: "Show all ›",
       filters: "Filters", price: "Price", from: "from", to: "to", avail: "Availability", inStockOnly: "In stock only", clear: "Clear filters",
       showMore: "Show more", showLess: "Show less", any: "Any", allOf: "All", results: "Show {n} products",
@@ -26,7 +26,7 @@
       brand: "Brand", category: "Category", upTo: "up to {v}", save: "save", inStockAt: "In stock at {k} of {s} shops", outEverywhere: "Out of stock everywhere",
       removed: "Removed", unknown: "Availability unknown", goShop: "Go to shop", cheapest: "Cheapest",
       "pnf.title": "Product not found", "pnf.text": "It may have been merged with another listing after the last update.", "pnf.link": "Search for it on the homepage",
-      "shops.title": "Shops we compare", nshops: "{n} shops", offersLbl: "offers", cheapestOn: "cheapest on", updatedLbl: "Updated {d}", feed: "feed", crawled: "crawled",
+      "shops.title": "Shops we compare", nshops: "{n} shops", "nshops.one": "1 shop", offersLbl: "offers", cheapestOn: "cheapest on", updatedLbl: "Updated {d}", feed: "feed", crawled: "crawled",
       showProducts: "Show products", failed: "Update failed", upToDate: "Up to date", pending: "Loading…",
       cheapestNote: "“Cheapest on” counts products that this shop sells for the lowest price among the shops that carry it.",
       loadError: "Couldn't load the data. Please refresh the page.",
@@ -44,18 +44,18 @@
       "foot.photos": "Fotky produktů © uvedené obchody.", "foot.disclaimer": "Ceny čteme z veřejných feedů a stránek obchodů a nemusí být aktuální. Před nákupem vždy ověřte cenu v obchodě.",
       updated: "Ceny naposledy aktualizovány {d}.", all: "Všechny produkty", "sec.most": "Porovnáno v nejvíce obchodech", "sec.diff": "Největší rozdíly v cenách",
       "nf.title": "Stránka nenalezena", "nf.home": "Zpět na úvod", home: "Úvod",
-      "hero.title": "Najděte nejlevnější airsoftové vybavení", "brief.h1": "Jedna výbava. <em>{shops} obchodů.</em> Nejnižší cena.", "brief.p": "Porovnáváme ceny airsoftu z českých obchodů několikrát denně. Žádný obchod si nekupuje pořadí, nejlevnější nabídka je vždy první.", quick: "Časté hledání:", "strip.upd": "Aktualizováno {d}", "strip.shops": "{n} obchodů", "strip.offers": "{n} nabídek", "sec.deals": "Slevy týdne", "hero.text": "Porovnáváme <b>{offers}</b> nabídek z <b>{shops}</b> airsoftových obchodů, abyste nemuseli procházet každý zvlášť.", categories: "Kategorie",
+      "hero.title": "Najděte nejlevnější airsoftové vybavení", "brief.h1": "<em>{shops} obchodů.</em> Jedno místo.", "brief.h1.few": "<em>{shops} obchody.</em> Jedno místo.", quick: "Časté hledání:", "strip.upd": "Aktualizováno {d}", "strip.shops": "{n} obchodů", "strip.shops.one": "1 obchod", "strip.shops.few": "{n} obchody", "strip.offers": "{n} nabídek", "sec.deals": "Slevy týdne", "hero.text": "Porovnáváme <b>{offers}</b> nabídek z <b>{shops}</b> airsoftových obchodů, abyste nemuseli procházet každý zvlášť.", categories: "Kategorie",
       nprod: "{n} produktů", nprod1: "1 produkt", nprod2: "{n} produkty", browseAll: "Zobrazit všech {n} produktů", showAll: "Zobrazit vše ›",
       filters: "Filtry", price: "Cena", from: "od", to: "do", avail: "Dostupnost", inStockOnly: "Pouze skladem", clear: "Zrušit filtry",
       showMore: "Zobrazit více", showLess: "Zobrazit méně", any: "Libovolně", allOf: "Vše", results: "Zobrazit {n} produktů",
       "sort.relevance": "Nejvíce porovnávané", "sort.price_asc": "Nejlevnější", "sort.price_desc": "Nejdražší", "sort.savings": "Největší úspora", "sort.name": "Název",
       prev: "‹ Předchozí", next: "Další ›", pageOf: "Strana {p} z {n}", nothing: "Těmto filtrům nic neodpovídá.",
-      "watch.price": "Hlídat cenu", "watch.stock": "Dát vědět, až bude skladem", "watch.target": "Pošlete mi e-mail, až bude stát nejvýš", "watch.stockText": "Jednou vám napíšeme, až ho bude mít některý obchod znovu skladem.", "watch.email": "Váš e-mail", "watch.consent": "Souhlasím s použitím e-mailu jen pro toto hlídání (po odeslání upozornění se smaže).", "watch.go": "Začít hlídat", "watch.sent": "Skoro hotovo: potvrďte hlídání odkazem, který jsme vám právě poslali e-mailem.", "watch.on": "Toto hlídání už běží; cílová cena je upravená.", "watch.err": "Nepovedlo se. Zkontrolujte e-mail a zkuste to znovu.", "watch.rate": "Příliš mnoho hlídání najednou. Zkuste to za hodinu.", "watch.needConsent": "Zaškrtněte prosím souhlas.", shipFree: "Doprava zdarma", shipFrom: "+ doprava od {v}", cheapestShip: "Nejlevnější s dopravou", inStock: "Skladem", inStockOf: "Skladem · {k} z {s} obchodů", outOfStock: "Není skladem", fromP: "od", compareN: "Porovnat {n} obchodů ›", oneShop: "1 obchod",
-      compareOffers: "Porovnat {n} nabídek", compareOffer: "Zobrazit nabídku", priceCmp: "Porovnání cen", priceHist: "Vývoj ceny", similar: "Podobné produkty",
+      "watch.price": "Hlídat cenu", "watch.stock": "Dát vědět, až bude skladem", "watch.target": "Pošlete mi e-mail, až bude stát nejvýš", "watch.stockText": "Jednou vám napíšeme, až ho bude mít některý obchod znovu skladem.", "watch.email": "Váš e-mail", "watch.consent": "Souhlasím s použitím e-mailu jen pro toto hlídání (po odeslání upozornění se smaže).", "watch.go": "Začít hlídat", "watch.sent": "Skoro hotovo: potvrďte hlídání odkazem, který jsme vám právě poslali e-mailem.", "watch.on": "Toto hlídání už běží; cílová cena je upravená.", "watch.err": "Nepovedlo se. Zkontrolujte e-mail a zkuste to znovu.", "watch.rate": "Příliš mnoho hlídání najednou. Zkuste to za hodinu.", "watch.needConsent": "Zaškrtněte prosím souhlas.", shipFree: "Doprava zdarma", shipFrom: "+ doprava od {v}", cheapestShip: "Nejlevnější s dopravou", inStock: "Skladem", inStockOf: "Skladem · {k} z {s} obchodů", outOfStock: "Není skladem", fromP: "od", compareN: "Porovnat {n} obchodů ›", "compareN.few": "Porovnat {n} obchody ›", oneShop: "1 obchod",
+      compareOffers: "Porovnat {n} nabídek", "compareOffers.few": "Porovnat {n} nabídky", compareOffer: "Zobrazit nabídku", priceCmp: "Porovnání cen", priceHist: "Vývoj ceny", similar: "Podobné produkty",
       brand: "Značka", category: "Kategorie", upTo: "až {v}", save: "ušetříte", inStockAt: "Skladem v {k} z {s} obchodů", outEverywhere: "Nikde skladem",
       removed: "Odstraněno", unknown: "Dostupnost neznámá", goShop: "Do obchodu", cheapest: "Nejlevnější",
       "pnf.title": "Produkt nenalezen", "pnf.text": "Po poslední aktualizaci mohl být sloučen s jinou nabídkou.", "pnf.link": "Vyhledejte ho na úvodní stránce",
-      "shops.title": "Obchody, které porovnáváme", nshops: "{n} obchodů", offersLbl: "nabídek", cheapestOn: "nejlevnější u", updatedLbl: "Aktualizováno {d}", feed: "feed", crawled: "procházeno",
+      "shops.title": "Obchody, které porovnáváme", nshops: "{n} obchodů", "nshops.one": "1 obchod", "nshops.few": "{n} obchody", offersLbl: "nabídek", cheapestOn: "nejlevnější u", updatedLbl: "Aktualizováno {d}", feed: "feed", crawled: "procházeno",
       showProducts: "Zobrazit produkty", failed: "Aktualizace selhala", upToDate: "Aktuální", pending: "Načítá se…",
       cheapestNote: "„Nejlevnější u“ udává, u kolika produktů má obchod nejnižší cenu ze všech obchodů, které je prodávají.",
       loadError: "Data se nepodařilo načíst. Obnovte prosím stránku.",
@@ -73,18 +73,18 @@
       "foot.photos": "Fotky produktov © uvedené obchody.", "foot.disclaimer": "Ceny čítame z verejných feedov a stránok obchodov a nemusia byť aktuálne. Pred nákupom vždy overte cenu v obchode.",
       updated: "Ceny naposledy aktualizované {d}.", all: "Všetky produkty", "sec.most": "Porovnané v najviac obchodoch", "sec.diff": "Najväčšie rozdiely v cenách",
       "nf.title": "Stránka sa nenašla", "nf.home": "Späť na úvod", home: "Úvod",
-      "hero.title": "Nájdite najlacnejšie airsoftové vybavenie", "brief.h1": "Jedna výbava. <em>{shops} obchodov.</em> Najnižšia cena.", "brief.p": "Porovnávame ceny airsoftu z českých obchodov niekoľkokrát denne. Žiadny obchod si nekupuje poradie, najlacnejšia ponuka je vždy prvá.", quick: "Časté hľadania:", "strip.upd": "Aktualizované {d}", "strip.shops": "{n} obchodov", "strip.offers": "{n} ponúk", "sec.deals": "Zľavy týždňa", "hero.text": "Porovnávame <b>{offers}</b> ponúk z <b>{shops}</b> airsoftových obchodov, aby ste nemuseli prechádzať každý zvlášť.", categories: "Kategórie",
+      "hero.title": "Nájdite najlacnejšie airsoftové vybavenie", "brief.h1": "<em>{shops} obchodov.</em> Jedno miesto.", "brief.h1.few": "<em>{shops} obchody.</em> Jedno miesto.", quick: "Časté hľadania:", "strip.upd": "Aktualizované {d}", "strip.shops": "{n} obchodov", "strip.shops.one": "1 obchod", "strip.shops.few": "{n} obchody", "strip.offers": "{n} ponúk", "sec.deals": "Zľavy týždňa", "hero.text": "Porovnávame <b>{offers}</b> ponúk z <b>{shops}</b> airsoftových obchodov, aby ste nemuseli prechádzať každý zvlášť.", categories: "Kategórie",
       nprod: "{n} produktov", nprod1: "1 produkt", nprod2: "{n} produkty", browseAll: "Zobraziť všetkých {n} produktov", showAll: "Zobraziť všetko ›",
       filters: "Filtre", price: "Cena", from: "od", to: "do", avail: "Dostupnosť", inStockOnly: "Iba skladom", clear: "Zrušiť filtre",
       showMore: "Zobraziť viac", showLess: "Zobraziť menej", any: "Ľubovoľne", allOf: "Všetko", results: "Zobraziť {n} produktov",
       "sort.relevance": "Najviac porovnávané", "sort.price_asc": "Najlacnejšie", "sort.price_desc": "Najdrahšie", "sort.savings": "Najväčšia úspora", "sort.name": "Názov",
       prev: "‹ Predchádzajúca", next: "Ďalšia ›", pageOf: "Strana {p} z {n}", nothing: "Týmto filtrom nič nezodpovedá.",
-      "watch.price": "Strážiť cenu", "watch.stock": "Dať vedieť, keď bude skladom", "watch.target": "Pošlite mi e-mail, keď bude stáť najviac", "watch.stockText": "Raz vám napíšeme, keď ho bude mať niektorý obchod opäť skladom.", "watch.email": "Váš e-mail", "watch.consent": "Súhlasím s použitím e-mailu len pre toto stráženie (po odoslaní upozornenia sa zmaže).", "watch.go": "Začať strážiť", "watch.sent": "Takmer hotovo: potvrďte stráženie odkazom, ktorý sme vám práve poslali e-mailom.", "watch.on": "Toto stráženie už beží; cieľová cena je upravená.", "watch.err": "Nepodarilo sa. Skontrolujte e-mail a skúste to znova.", "watch.rate": "Príliš veľa stráženia naraz. Skúste to o hodinu.", "watch.needConsent": "Zaškrtnite prosím súhlas.", shipFree: "Doprava zadarmo", shipFrom: "+ doprava od {v}", cheapestShip: "Najlacnejšie s dopravou", inStock: "Skladom", inStockOf: "Skladom · {k} z {s} obchodov", outOfStock: "Nie je skladom", fromP: "od", compareN: "Porovnať {n} obchodov ›", oneShop: "1 obchod",
-      compareOffers: "Porovnať {n} ponúk", compareOffer: "Zobraziť ponuku", priceCmp: "Porovnanie cien", priceHist: "Vývoj ceny", similar: "Podobné produkty",
+      "watch.price": "Strážiť cenu", "watch.stock": "Dať vedieť, keď bude skladom", "watch.target": "Pošlite mi e-mail, keď bude stáť najviac", "watch.stockText": "Raz vám napíšeme, keď ho bude mať niektorý obchod opäť skladom.", "watch.email": "Váš e-mail", "watch.consent": "Súhlasím s použitím e-mailu len pre toto stráženie (po odoslaní upozornenia sa zmaže).", "watch.go": "Začať strážiť", "watch.sent": "Takmer hotovo: potvrďte stráženie odkazom, ktorý sme vám práve poslali e-mailom.", "watch.on": "Toto stráženie už beží; cieľová cena je upravená.", "watch.err": "Nepodarilo sa. Skontrolujte e-mail a skúste to znova.", "watch.rate": "Príliš veľa stráženia naraz. Skúste to o hodinu.", "watch.needConsent": "Zaškrtnite prosím súhlas.", shipFree: "Doprava zadarmo", shipFrom: "+ doprava od {v}", cheapestShip: "Najlacnejšie s dopravou", inStock: "Skladom", inStockOf: "Skladom · {k} z {s} obchodov", outOfStock: "Nie je skladom", fromP: "od", compareN: "Porovnať {n} obchodov ›", "compareN.few": "Porovnať {n} obchody ›", oneShop: "1 obchod",
+      compareOffers: "Porovnať {n} ponúk", "compareOffers.few": "Porovnať {n} ponuky", compareOffer: "Zobraziť ponuku", priceCmp: "Porovnanie cien", priceHist: "Vývoj ceny", similar: "Podobné produkty",
       brand: "Značka", category: "Kategória", upTo: "až {v}", save: "ušetríte", inStockAt: "Skladom v {k} z {s} obchodov", outEverywhere: "Nikde skladom",
       removed: "Odstránené", unknown: "Dostupnosť neznáma", goShop: "Do obchodu", cheapest: "Najlacnejšie",
       "pnf.title": "Produkt sa nenašiel", "pnf.text": "Po poslednej aktualizácii mohol byť zlúčený s inou ponukou.", "pnf.link": "Vyhľadajte ho na úvodnej stránke",
-      "shops.title": "Obchody, ktoré porovnávame", nshops: "{n} obchodov", offersLbl: "ponúk", cheapestOn: "najlacnejšie pri", updatedLbl: "Aktualizované {d}", feed: "feed", crawled: "prechádzané",
+      "shops.title": "Obchody, ktoré porovnávame", nshops: "{n} obchodov", "nshops.one": "1 obchod", "nshops.few": "{n} obchody", offersLbl: "ponúk", cheapestOn: "najlacnejšie pri", updatedLbl: "Aktualizované {d}", feed: "feed", crawled: "prechádzané",
       showProducts: "Zobraziť produkty", failed: "Aktualizácia zlyhala", upToDate: "Aktuálne", pending: "Načítava sa…",
       cheapestNote: "„Najlacnejšie pri“ udáva, pri koľkých produktoch má obchod najnižšiu cenu zo všetkých obchodov, ktoré ich predávajú.",
       loadError: "Dáta sa nepodarilo načítať. Obnovte prosím stránku.",
@@ -102,7 +102,7 @@
       "foot.photos": "Produktfotos © die genannten Shops.", "foot.disclaimer": "Die Preise stammen aus öffentlichen Feeds und Produktseiten der Shops und können veraltet sein. Bitte vor dem Kauf im Shop prüfen.",
       updated: "Preise zuletzt aktualisiert am {d}.", all: "Alle Produkte", "sec.most": "In den meisten Shops verglichen", "sec.diff": "Größte Preisunterschiede",
       "nf.title": "Seite nicht gefunden", "nf.home": "Zur Startseite", home: "Start",
-      "hero.title": "Finde die günstigste Airsoft-Ausrüstung", "brief.h1": "Eine Ausrüstung. <em>{shops} Shops.</em> Bester Preis.", "brief.p": "Wir vergleichen Airsoft-Preise tschechischer Shops mehrmals täglich. Kein Shop kauft sich seinen Platz: das günstigste Angebot steht immer oben.", quick: "Beliebt:", "strip.upd": "Aktualisiert {d}", "strip.shops": "{n} Shops", "strip.offers": "{n} Angebote", "sec.deals": "Angebote der Woche", "hero.text": "Wir vergleichen <b>{offers}</b> Angebote aus <b>{shops}</b> Airsoft-Shops, damit du nicht jeden einzeln öffnen musst.", categories: "Kategorien",
+      "hero.title": "Finde die günstigste Airsoft-Ausrüstung", "brief.h1": "<em>{shops} Shops.</em> Alles an einem Ort.", quick: "Beliebt:", "strip.upd": "Aktualisiert {d}", "strip.shops": "{n} Shops", "strip.shops.one": "1 Shop", "strip.offers": "{n} Angebote", "sec.deals": "Angebote der Woche", "hero.text": "Wir vergleichen <b>{offers}</b> Angebote aus <b>{shops}</b> Airsoft-Shops, damit du nicht jeden einzeln öffnen musst.", categories: "Kategorien",
       nprod: "{n} Produkte", nprod1: "1 Produkt", browseAll: "Alle {n} Produkte anzeigen", showAll: "Alle anzeigen ›",
       filters: "Filter", price: "Preis", from: "von", to: "bis", avail: "Verfügbarkeit", inStockOnly: "Nur auf Lager", clear: "Filter zurücksetzen",
       showMore: "Mehr anzeigen", showLess: "Weniger anzeigen", any: "Beliebig", allOf: "Alle", results: "{n} Produkte anzeigen",
@@ -113,7 +113,7 @@
       brand: "Marke", category: "Kategorie", upTo: "bis {v}", save: "Ersparnis", inStockAt: "Auf Lager in {k} von {s} Shops", outEverywhere: "Überall ausverkauft",
       removed: "Entfernt", unknown: "Verfügbarkeit unbekannt", goShop: "Zum Shop", cheapest: "Günstigster",
       "pnf.title": "Produkt nicht gefunden", "pnf.text": "Es wurde nach dem letzten Update eventuell mit einem anderen Angebot zusammengeführt.", "pnf.link": "Auf der Startseite suchen",
-      "shops.title": "Verglichene Shops", nshops: "{n} Shops", offersLbl: "Angebote", cheapestOn: "am günstigsten bei", updatedLbl: "Aktualisiert {d}", feed: "Feed", crawled: "gecrawlt",
+      "shops.title": "Verglichene Shops", nshops: "{n} Shops", "nshops.one": "1 Shop", offersLbl: "Angebote", cheapestOn: "am günstigsten bei", updatedLbl: "Aktualisiert {d}", feed: "Feed", crawled: "gecrawlt",
       showProducts: "Produkte anzeigen", failed: "Update fehlgeschlagen", upToDate: "Aktuell", pending: "Wird geladen…",
       cheapestNote: "„Am günstigsten bei“ zählt die Produkte, die dieser Shop unter allen Anbietern am günstigsten verkauft.",
       loadError: "Daten konnten nicht geladen werden. Bitte Seite neu laden.",
@@ -182,8 +182,15 @@
     }
   }
   let lang = LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : "en";
+  const plural = {};
   const t = (key, vars) => {
-    let s = (T[lang] && T[lang][key]) ?? T.en[key] ?? key;
+    const n = vars && (vars.n ?? vars.shops);
+    let s;
+    if (typeof n === "number" && T[lang]) {
+      plural[lang] ??= new Intl.PluralRules(lang);
+      s = T[lang][`${key}.${plural[lang].select(n)}`];
+    }
+    s ??= (T[lang] && T[lang][key]) ?? T.en[key] ?? key;
     if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, v);
     return s;
   };
@@ -338,7 +345,7 @@
     const titles = { "Deals of the week": t("sec.deals"), "Compared in the most shops": t("sec.most"), "Biggest price differences": t("sec.diff") };
     const quick = QUICK.map((q) => `<a href="${url({ q })}">${esc(q)}</a>`).join("");
     app.innerHTML = `
-      <section class="brief"><div><h1>${t("brief.h1", { shops: m.stats.shops })}</h1><p data-nosnippet>${t("brief.p")}</p></div>
+      <section class="brief"><div><h1>${t("brief.h1", { shops: m.stats.shops })}</h1><p data-nosnippet>${t("foot.about").replace("\n", "<br>")}</p></div>
         <div class="quick"><span class="lab">${t("quick")}</span>${quick}</div></section>
       <div class="hero-cats"><div class="sec-head"><h2 class="sec-title">${t("categories")}</h2></div><section class="crates">${tiles}</section></div>
       ${m.sections.map((s) => row(titles[s.title] || s.title, s.more, s.items)).join("")}

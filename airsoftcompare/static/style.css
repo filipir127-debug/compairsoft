@@ -539,7 +539,7 @@ a:hover { text-decoration: none; }
 .brief h1 em { font-style: normal; color: var(--brand); background: linear-gradient(transparent 62%, var(--khaki) 62%); }
 :root[data-theme="dark"] .brief h1 em { color: var(--khaki); background: linear-gradient(transparent 62%, #3a4026 62%); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brief h1 em { color: var(--khaki); background: linear-gradient(transparent 62%, #3a4026 62%); } }
-.brief p { margin: 0; font-size: 16.5px; max-width: 580px; }
+.brief p { margin: 0; font-size: 16.5px; max-width: 680px; }
 .brief p b { font-weight: 700; }
 .quick { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: center; }
 .quick .lab { font: 500 12px var(--f-mono); color: var(--muted); }
