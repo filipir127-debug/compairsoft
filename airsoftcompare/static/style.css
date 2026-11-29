@@ -760,3 +760,24 @@ h2.sec-title:not(.sec-head .sec-title) { border-bottom: 2px solid var(--ink); pa
    header's height. The negative margin keeps the logo where it was. */
 .top-inner .logo { background: var(--brand-2); padding: 6px 10px; margin-left: -10px; }
 @media (min-width: 641px) { .top-inner .logo { align-self: stretch; padding: 0 20px; margin-left: -20px; } }
+/* Saved products: a bookmark on each card's photo and on the product page; count in the header */
+.save-btn { position: absolute; top: 8px; right: 8px; z-index: 2; width: 34px; height: 34px; display: grid; place-items: center;
+  background: var(--panel); color: var(--ink); border: 1.5px solid var(--ink); cursor: pointer; padding: 0; }
+.save-btn .ic { width: 17px; height: 17px; }
+.save-btn:hover { background: var(--soft); }
+.save-btn.on { background: var(--cta); color: var(--cta-ink); }
+.save-btn.on .ic { fill: currentColor; }
+.save-btn:focus-visible { outline: 2px solid var(--cta); outline-offset: 2px; }
+.save-btn.big { position: static; width: auto; height: auto; gap: 8px; padding: 12px 18px; font: 700 15px var(--f-head);
+  letter-spacing: .08em; text-transform: uppercase; display: inline-flex; align-items: center; border-width: 2px; }
+.pd-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+.nav-saved { position: relative; }
+.saved-n { min-width: 18px; height: 18px; padding: 0 5px; display: inline-grid; place-items: center; background: var(--cta); color: var(--cta-ink);
+  font: 700 11px var(--f-mono); text-shadow: none; }
+.saved-n[hidden] { display: none; }
+.saved-note { margin: -4px 0 14px; font-size: 14px; }
+@media (max-width: 640px) {
+  .save-btn { top: 6px; right: 6px; width: 32px; height: 32px; }
+  .pd-actions { width: 100%; } .pd-actions .btn-big { flex: 1; width: auto; }
+  .saved-n { position: absolute; top: 0; right: -2px; min-width: 16px; height: 16px; font-size: 10px; }
+}

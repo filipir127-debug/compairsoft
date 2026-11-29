@@ -10,7 +10,7 @@
   // ---------------------------------------------------------------- translations
   const T = {
     en: {
-      "search.ph": "Search guns, magazines, red dots…", "search.btn": "Search", "nav.shops": "Shops", loading: "Loading…",
+      "nav.saved": "Saved", "save.add": "Save", "save.remove": "Remove from saved", "save.saved": "Saved", "saved.title": "Saved products", "saved.empty": "Nothing saved yet. Click the bookmark on any product and you'll find it here with its current price.", "saved.note": "Saved only in this browser. Prices are updated several times a day.", "saved.gone": "Some saved products are no longer listed and were removed.", "search.ph": "Search guns, magazines, red dots…", "search.btn": "Search", "nav.shops": "Shops", loading: "Loading…",
       "foot.about": "Tired of going to each individual site to check where prices are better? Now you don't have to!\nEverything at one place.", "foot.browse": "Browse", "foot.know": "Good to know",
       "foot.photos": "Product photos © the shops listed.", "foot.disclaimer": "Prices are read from each shop's public feed or product pages and may be out of date. Always check the shop before buying.",
       updated: "Prices last updated {d}.", all: "All products", "sec.most": "Compared in the most shops", "sec.diff": "Biggest price differences",
@@ -39,7 +39,7 @@
       "theme": "Dark / light mode", lang: "Language", privacy: "Privacy", about: "About & contact", deals: "Deals of the week", cheapestPicks: "Cheapest picks", onlyDiscount: "Discounted 10 % or more", soldIn2: "Sold in 2+ shops", availAll: "All products", availStock: "In stock anywhere", moreN: "{n} more", lessBtn: "Show less", priceUpTo: "Up to {v}", removeAll: "Clear all", origName: "Original name", ratesNote: "Prices in {c} are converted from CZK at the Czech National Bank rate of {d}.", zoom: "Show the original photo", showEmail: "Show email address",
     },
     cs: {
-      "search.ph": "Hledat zbraně, zásobníky, kolimátory…", "search.btn": "Hledat", "nav.shops": "Obchody", loading: "Načítání…",
+      "nav.saved": "Uložené", "save.add": "Uložit", "save.remove": "Odebrat z uložených", "save.saved": "Uloženo", "saved.title": "Uložené produkty", "saved.empty": "Zatím nemáte nic uloženo. U produktu klikněte na záložku a najdete ho tady i s aktuální cenou.", "saved.note": "Uloženo jen v tomto prohlížeči. Ceny se aktualizují několikrát denně.", "saved.gone": "Některé uložené produkty už nejsou v nabídce, a tak byly odebrány.", "search.ph": "Hledat zbraně, zásobníky, kolimátory…", "search.btn": "Hledat", "nav.shops": "Obchody", loading: "Načítání…",
       "foot.about": "Už vás nebaví procházet každý obchod zvlášť, abyste zjistili, kde je to levnější? Teď už nemusíte!\nVšechno na jednom místě.", "foot.browse": "Procházet", "foot.know": "Dobré vědět",
       "foot.photos": "Fotky produktů © uvedené obchody.", "foot.disclaimer": "Ceny čteme z veřejných feedů a stránek obchodů a nemusí být aktuální. Před nákupem vždy ověřte cenu v obchodě.",
       updated: "Ceny naposledy aktualizovány {d}.", all: "Všechny produkty", "sec.most": "Porovnáno v nejvíce obchodech", "sec.diff": "Největší rozdíly v cenách",
@@ -68,12 +68,12 @@
       "theme": "Tmavý / světlý režim", lang: "Jazyk", privacy: "Ochrana soukromí", about: "O nás a kontakt", deals: "Slevy týdne", cheapestPicks: "Nejlevnější", onlyDiscount: "Se slevou 10 % a více", soldIn2: "Prodáváno ve 2+ obchodech", availAll: "Všechno zboží", availStock: "Skladem kdekoliv", moreN: "Dalších {n}", lessBtn: "Zobrazit méně", priceUpTo: "Do {v}", removeAll: "Zrušit vše", origName: "Původní název", ratesNote: "Ceny v {c} jsou přepočtené z Kč kurzem ČNB ze dne {d}.", zoom: "Zobrazit původní fotku", showEmail: "Zobrazit e-mail",
     },
     sk: {
-      "search.ph": "Hľadať zbrane, zásobníky, kolimátory…", "search.btn": "Hľadať", "nav.shops": "Obchody", loading: "Načítava sa…",
+      "nav.saved": "Uložené", "save.add": "Uložiť", "save.remove": "Odobrať z uložených", "save.saved": "Uložené", "saved.title": "Uložené produkty", "saved.empty": "Zatiaľ nemáte nič uložené. Pri produkte kliknite na záložku a nájdete ho tu aj s aktuálnou cenou.", "saved.note": "Uložené len v tomto prehliadači. Ceny sa aktualizujú niekoľkokrát denne.", "saved.gone": "Niektoré uložené produkty už nie sú v ponuke, a tak boli odobrané.", "search.ph": "Hľadať zbrane, zásobníky, kolimátory…", "search.btn": "Hľadať", "nav.shops": "Obchody", loading: "Načítava sa…",
       "foot.about": "Už vás nebaví prechádzať každý obchod zvlášť, aby ste zistili, kde je to lacnejšie? Teraz už nemusíte!\nVšetko na jednom mieste.", "foot.browse": "Prehliadať", "foot.know": "Dobré vedieť",
       "foot.photos": "Fotky produktov © uvedené obchody.", "foot.disclaimer": "Ceny čítame z verejných feedov a stránok obchodov a nemusia byť aktuálne. Pred nákupom vždy overte cenu v obchode.",
       updated: "Ceny naposledy aktualizované {d}.", all: "Všetky produkty", "sec.most": "Porovnané v najviac obchodoch", "sec.diff": "Najväčšie rozdiely v cenách",
       "nf.title": "Stránka sa nenašla", "nf.home": "Späť na úvod", home: "Úvod",
-      "hero.title": "Nájdite najlacnejšie airsoftové vybavenie", "brief.h1": "<em>{shops} obchodov.</em> Jedno miesto.", "brief.h1.few": "<em>{shops} obchody.</em> Jedno miesto.", quick: "Časté hľadania:", "strip.upd": "Aktualizované {d}", "strip.shops": "{n} obchodov", "strip.shops.one": "1 obchod", "strip.shops.few": "{n} obchody", "strip.offers": "{n} ponúk", "sec.deals": "Zľavy týždňa", "hero.text": "Porovnávame <b>{offers}</b> ponúk z <b>{shops}</b> airsoftových obchodov, aby ste nemuseli prechádzať každý zvlášť.", categories: "Kategórie",
+      "hero.title": "Nájdite najlacnejšie airsoftové vybavenie", "brief.h1": "<em>{shops} obchodov.</em> Jedno miesto.", "brief.h1.few": "<em>{shops} obchody.</em> Jedno miesto.", quick: "Často vyhľadávané:", "strip.upd": "Aktualizované {d}", "strip.shops": "{n} obchodov", "strip.shops.one": "1 obchod", "strip.shops.few": "{n} obchody", "strip.offers": "{n} ponúk", "sec.deals": "Zľavy týždňa", "hero.text": "Porovnávame <b>{offers}</b> ponúk z <b>{shops}</b> airsoftových obchodov, aby ste nemuseli prechádzať každý zvlášť.", categories: "Kategórie",
       nprod: "{n} produktov", nprod1: "1 produkt", nprod2: "{n} produkty", browseAll: "Zobraziť všetkých {n} produktov", showAll: "Zobraziť všetko ›",
       filters: "Filtre", price: "Cena", from: "od", to: "do", avail: "Dostupnosť", inStockOnly: "Iba skladom", clear: "Zrušiť filtre",
       showMore: "Zobraziť viac", showLess: "Zobraziť menej", any: "Ľubovoľne", allOf: "Všetko", results: "Zobraziť {n} produktov",
@@ -97,7 +97,7 @@
       "theme": "Tmavý / svetlý režim", lang: "Jazyk", privacy: "Ochrana súkromia", about: "O nás a kontakt", deals: "Zľavy týždňa", cheapestPicks: "Najlacnejšie", onlyDiscount: "So zľavou 10 % a viac", soldIn2: "Predávané v 2+ obchodoch", availAll: "Všetok tovar", availStock: "Skladom kdekoľvek", moreN: "Ďalších {n}", lessBtn: "Zobraziť menej", priceUpTo: "Do {v}", removeAll: "Zrušiť všetko", origName: "Pôvodný názov", ratesNote: "Ceny v {c} sú prepočítané z Kč kurzom ČNB zo dňa {d}.", zoom: "Zobraziť pôvodnú fotku", showEmail: "Zobraziť e-mail",
     },
     de: {
-      "search.ph": "Waffen, Magazine, Red Dots suchen…", "search.btn": "Suchen", "nav.shops": "Shops", loading: "Wird geladen…",
+      "nav.saved": "Merkliste", "save.add": "Merken", "save.remove": "Von der Merkliste entfernen", "save.saved": "Gemerkt", "saved.title": "Merkliste", "saved.empty": "Noch nichts gemerkt. Klicke bei einem Produkt auf das Lesezeichen, dann findest du es hier mit aktuellem Preis.", "saved.note": "Nur in diesem Browser gespeichert. Die Preise werden mehrmals täglich aktualisiert.", "saved.gone": "Einige gemerkte Produkte gibt es nicht mehr; sie wurden entfernt.", "search.ph": "Waffen, Magazine, Red Dots suchen…", "search.btn": "Suchen", "nav.shops": "Shops", loading: "Wird geladen…",
       "foot.about": "Keine Lust mehr, jeden Shop einzeln zu besuchen, um zu sehen, wo es günstiger ist? Das musst du jetzt nicht mehr!\nAlles an einem Ort.", "foot.browse": "Stöbern", "foot.know": "Gut zu wissen",
       "foot.photos": "Produktfotos © die genannten Shops.", "foot.disclaimer": "Die Preise stammen aus öffentlichen Feeds und Produktseiten der Shops und können veraltet sein. Bitte vor dem Kauf im Shop prüfen.",
       updated: "Preise zuletzt aktualisiert am {d}.", all: "Alle Produkte", "sec.most": "In den meisten Shops verglichen", "sec.diff": "Größte Preisunterschiede",
@@ -256,6 +256,43 @@
     document.getElementById("theme").setAttribute("aria-label", t("theme"));
   }
   const store = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } };
+  // Saved products ("bookmarks"): kept in this browser only, newest first, as a small copy of the product
+  // card so the list draws without loading the big product files; prices are refreshed from data/q.
+  const SAVED_MAX = 200;
+  let saved = (() => { try { const v = JSON.parse(localStorage.getItem("saved") || "[]"); return Array.isArray(v) ? v.filter((x) => x && /^[0-9a-f]{12}$/.test(x.id)) : []; } catch (e) { return []; } })();
+  const CARDS = new Map();  // id -> card data seen on this page, copied when the product is saved
+  const isSaved = (id) => saved.some((x) => x.id === id);
+  const snap = (p) => ({ id: p.id, t: p.t, c: p.c, p: p.p, x: p.x, s: p.s, k: p.k, i: p.i, b: p.b });
+  function showSavedCount() {
+    const el = document.getElementById("saved-n");
+    if (el) { el.textContent = saved.length; el.hidden = !saved.length; }
+  }
+  function writeSaved() { store("saved", JSON.stringify(saved)); showSavedCount(); }
+  const saveBtn = (id, big = false) => {
+    const on = isSaved(id), label = t(on ? "save.remove" : "save.add");
+    return `<button type="button" class="save-btn${big ? " big" : ""}${on ? " on" : ""}" data-save="${id}" aria-pressed="${on}" aria-label="${esc(label)}" title="${esc(label)}">${icon("bookmark")}${big ? `<span>${t(on ? "save.saved" : "save.add")}</span>` : ""}</button>`;
+  };
+  function markSaveButtons(id) {
+    const on = isSaved(id), label = t(on ? "save.remove" : "save.add");
+    document.querySelectorAll(`[data-save="${id}"]`).forEach((b) => {
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.setAttribute("aria-label", label); b.title = label;
+      const span = b.querySelector("span"); if (span) span.textContent = t(on ? "save.saved" : "save.add");
+    });
+  }
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-save]");
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();  // the button sits on a card link
+    const id = b.dataset.save;
+    if (isSaved(id)) saved = saved.filter((x) => x.id !== id);
+    else if (CARDS.has(id)) saved = [snap(CARDS.get(id)), ...saved].slice(0, SAVED_MAX);
+    writeSaved(); markSaveButtons(id);
+  }, true);
+  addEventListener("storage", (e) => {  // another tab changed the list
+    if (e.key !== "saved") return;
+    try { saved = JSON.parse(e.newValue || "[]"); } catch (err) { saved = []; }
+    showSavedCount(); document.querySelectorAll("[data-save]").forEach((b) => markSaveButtons(b.dataset.save));
+  });
   // Filters fold away: the whole box (its bar) and each section (its heading). Remembered in the browser.
   const folded = new Set((() => { try { return JSON.parse(localStorage.getItem("folded") || "[]"); } catch (e) { return []; } })());
   const foldCls = (key) => (folded.has(key) ? "folded" : "");
@@ -277,12 +314,13 @@
   // i: position in its row or grid. The first few are on screen at once, so they load straight
   // away (and the very first with high priority); the rest wait until they are scrolled to.
   function card(p, i = 99) {
+    CARDS.set(p.id, p);
     // a deal shows its drop against the earlier / next-cheapest price ("w"), others the spread between shops
     const ref = p.w > p.p ? p.w : p.s > 1 ? p.x : 0;
     const save = ref > p.p ? `<span class="badge-save">−${Math.round((1 - p.p / ref) * 100)} %</span>` : "";
     const stock = p.k ? `<span class="stock yes">${p.s > 1 ? `${p.k}/${p.s} ${t("inStock").toLowerCase()}` : t("inStock")}</span>` : `<span class="stock no">${t("outOfStock")}</span>`;
     return `<a class="card" href="/product/${p.id}">
-      <div class="thumb">${groupIcon(p.c)}${safeUrl(p.i) ? `<img src="${esc(safeUrl(p.i))}" alt="" ${i < 5 ? `loading="eager"${i === 0 ? ' fetchpriority="high"' : ""}` : 'loading="lazy"'} referrerpolicy="no-referrer">` : ""}${save}</div>
+      <div class="thumb">${groupIcon(p.c)}${safeUrl(p.i) ? `<img src="${esc(safeUrl(p.i))}" alt="" ${i < 5 ? `loading="eager"${i === 0 ? ' fetchpriority="high"' : ""}` : 'loading="lazy"'} referrerpolicy="no-referrer">` : ""}${save}${saveBtn(p.id)}</div>
       <div class="card-body">
         <div class="card-meta"><span class="card-brand">${esc(p.b || "")}</span>${stock}</div><div class="name">${esc(nameOf(p))}</div>
         <div class="price-row"><div class="price">${p.s > 1 ? `<small>${t("fromP")}</small> ` : ""}${money(p.p)}</div>${p.w > p.p ? `<s class="was">${money(p.w)}</s>` : ""}</div>
@@ -871,6 +909,7 @@
       return;
     }
     const p = d.p, g = GROUP_OF[p.c] || "misc";
+    CARDS.set(id, { ...p, id });
     const tr = (TR_LANGS.includes(lang) && d.tr && d.tr[lang]) || null;
     if (tr) d.sim.forEach((q, i) => { if (tr.sim[i]) TR[q.id] = tr.sim[i]; });
     const title = (tr && tr.t) || p.t;
@@ -922,11 +961,36 @@
             <div class="pd-price">${p.s > 1 ? `<small>${t("fromP")}</small> ` : ""}${money(p.p)}</div>
             ${p.s > 1 && p.x > p.p ? `<div class="pd-range">${t("upTo", { v: money(p.x) })} · ${t("save")} <b>${money(p.x - p.p)}</b></div>` : ""}
             <div class="stock ${p.k ? "yes" : "no"}">${p.k ? t("inStockAt", { k: p.k, s: p.s }) : t("outEverywhere")}</div></div>
-            <a class="btn btn-big" href="#offers">${live.length === 1 ? t("compareOffer") : t("compareOffers", { n: live.length })}</a></div>
+            <div class="pd-actions"><a class="btn btn-big" href="#offers">${live.length === 1 ? t("compareOffer") : t("compareOffers", { n: live.length })}</a>${saveBtn(id, true)}</div></div>
           ${watchBox(p)}</div></section>
       <h2 class="sec-title" id="offers">${t("priceCmp")}</h2><div class="offers">${offers}</div>
       ${chart(d.hist)}
       ${row(t("similar"), `/?cat=${p.c}`, d.sim)}`;
+  }
+
+  // ---------------------------------------------------------------- saved products
+  async function savedPage() {
+    markGroup(null);
+    document.title = `${t("saved.title")} – CompAirsoft`;
+    setCanonical("/");
+    if (!document.getElementById("robots-saved")) {  // a personal list: nothing for search engines
+      const m = document.createElement("meta"); m.name = "robots"; m.content = "noindex"; m.id = "robots-saved"; document.head.appendChild(m);
+    }
+    const head = `<nav class="crumbs"><a href="/">${t("home")}</a><span>›</span><span>${t("saved.title")}</span></nav>
+      <div class="results-head"><h1>${t("saved.title")}</h1>${saved.length ? `<span class="muted">${nprod(saved.length)}</span>` : ""}</div>`;
+    if (!saved.length) { app.innerHTML = `${head}<div class="empty">${t("saved.empty")}</div>`; return; }
+    // today's cheapest in-stock price per product (null: out of stock everywhere); a missing id was merged or delisted
+    const shards = {};
+    await Promise.all([...new Set(saved.map((x) => x.id.slice(0, 2)))].map(async (sh) => { shards[sh] = await json(`/data/q/${sh}.json`).catch(() => null); }));
+    const gone = saved.filter((x) => shards[x.id.slice(0, 2)] && !shards[x.id.slice(0, 2)][x.id]);
+    if (gone.length) { saved = saved.filter((x) => !gone.includes(x)); writeSaved(); }
+    const items = saved.map((x) => {
+      const q = (shards[x.id.slice(0, 2)] || {})[x.id];
+      if (!q) return x;
+      return q[0] == null ? { ...x, k: 0 } : { ...x, p: q[0], k: Math.max(x.k || 0, 1) };
+    });
+    app.innerHTML = `${head}<p class="muted saved-note">${t("saved.note")}</p>${gone.length ? `<p class="saved-note">${t("saved.gone")}</p>` : ""}
+      <div class="grid">${items.map(card).join("")}</div>`;
   }
 
   // ---------------------------------------------------------------- shops
@@ -949,7 +1013,7 @@
   const PRIVACY = {
     en: ["Privacy", "Last updated: 28.11.2026",
       [["What we collect", "Nothing about you personally. CompAirsoft has no user accounts, uses no cookies and runs no analytics, advertising or tracking scripts. The one exception is a price alert you set yourself (see below)."],
-       ["Stored in your browser", "Your choice of language and dark/light mode is saved in your browser's local storage so the site remembers it. It never leaves your device; you can delete it by clearing the site data in your browser."],
+       ["Stored in your browser", "Your choice of language and dark/light mode, and the products you save, are kept in your browser's local storage so the site remembers it. It never leaves your device; you can delete it by clearing the site data in your browser."],
        ["Hosting (Cloudflare)", "The site is delivered by Cloudflare, Inc. To deliver it and protect it against attacks, Cloudflare processes technical data of each request, such as your IP address, browser type and the page requested. Legal basis: legitimate interest in running a secure website (Art. 6(1)(f) GDPR). See Cloudflare's privacy policy: https://www.cloudflare.com/privacypolicy/"],
        ["Product photos and shop links", "Product photos are shown as small copies stored on this website's own hosting. Only when you click a photo to enlarge it is the original loaded from the shop's server; that shop then receives your IP address and browser details (we tell your browser not to send which page you were on). When you click “Go to shop”, the shop's own privacy policy applies."],
        ["Price alerts", "If you set a price or stock alert on a product page, we store your e-mail address, the product, your target price, your language and a daily-changing hash of your IP address (only to stop abuse) in a database at Cloudflare. We use them only to send the confirmation e-mail and the one alert. The record is deleted as soon as the alert e-mail is sent, when you cancel it with the link in the e-mail, or 7 days after sign-up if you never confirm it. The e-mails are sent through Resend (Resend, Inc., USA). Legal basis: your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time with the cancel link."],
@@ -958,7 +1022,7 @@
       "Contact"],
     cs: ["Ochrana soukromí", "Poslední aktualizace: 28.11.2026",
       [["Co shromažďujeme", "O vás osobně nic. CompAirsoft nemá uživatelské účty, nepoužívá cookies a nespouští žádné analytické, reklamní ani sledovací skripty. Jedinou výjimkou je hlídání ceny, které si sami nastavíte (viz níže)."],
-       ["Uloženo ve vašem prohlížeči", "Zvolený jazyk a tmavý/světlý režim se ukládají do místního úložiště vašeho prohlížeče, aby si je web pamatoval. Nikdy neopouštějí vaše zařízení; smažete je vymazáním dat webu v prohlížeči."],
+       ["Uloženo ve vašem prohlížeči", "Zvolený jazyk, tmavý/světlý režim a uložené produkty se ukládají do místního úložiště vašeho prohlížeče, aby si je web pamatoval. Nikdy neopouštějí vaše zařízení; smažete je vymazáním dat webu v prohlížeči."],
        ["Hosting (Cloudflare)", "Web doručuje společnost Cloudflare, Inc. Aby ho mohla doručit a chránit před útoky, zpracovává technické údaje každého požadavku, např. vaši IP adresu, typ prohlížeče a požadovanou stránku. Právní základ: oprávněný zájem na provozu bezpečného webu (čl. 6 odst. 1 písm. f) GDPR). Zásady ochrany soukromí Cloudflare: https://www.cloudflare.com/privacypolicy/"],
        ["Fotografie produktů a odkazy do obchodů", "Fotografie produktů zobrazujeme jako zmenšené kopie uložené na hostingu tohoto webu. Teprve když fotku kliknutím zvětšíte, načte se originál ze serveru obchodu; ten pak obdrží vaši IP adresu a údaje o prohlížeči (prohlížeči zakazujeme posílat, na které stránce jste byli). Po kliknutí na „Do obchodu“ platí zásady ochrany soukromí daného obchodu."],
        ["Hlídání ceny", "Když si na stránce produktu nastavíte hlídání ceny nebo dostupnosti, uložíme do databáze u Cloudflare váš e-mail, produkt, cílovou cenu, jazyk a denně se měnící otisk (hash) vaší IP adresy (jen proti zneužití). Použijeme je výhradně k odeslání potvrzovacího e-mailu a jednoho upozornění. Záznam se smaže hned po odeslání upozornění, když hlídání zrušíte odkazem v e-mailu, nebo 7 dní po zadání, pokud ho nepotvrdíte. E-maily odesíláme přes službu Resend (Resend, Inc., USA). Právní základ: váš souhlas (čl. 6 odst. 1 písm. a) GDPR), který můžete kdykoli odvolat odkazem pro zrušení."],
@@ -967,7 +1031,7 @@
       "Kontakt"],
     sk: ["Ochrana súkromia", "Posledná aktualizácia: 28.11.2026",
       [["Čo zhromažďujeme", "O vás osobne nič. CompAirsoft nemá používateľské účty, nepoužíva cookies a nespúšťa žiadne analytické, reklamné ani sledovacie skripty. Jedinou výnimkou je stráženie ceny, ktoré si sami nastavíte (pozri nižšie)."],
-       ["Uložené vo vašom prehliadači", "Zvolený jazyk a tmavý/svetlý režim sa ukladajú do lokálneho úložiska vášho prehliadača, aby si ich web pamätal. Nikdy neopúšťajú vaše zariadenie; vymažete ich vymazaním údajov webu v prehliadači."],
+       ["Uložené vo vašom prehliadači", "Zvolený jazyk, tmavý/svetlý režim a uložené produkty sa ukladajú do lokálneho úložiska vášho prehliadača, aby si ich web pamätal. Nikdy neopúšťajú vaše zariadenie; vymažete ich vymazaním údajov webu v prehliadači."],
        ["Hosting (Cloudflare)", "Web doručuje spoločnosť Cloudflare, Inc. Aby ho mohla doručiť a chrániť pred útokmi, spracúva technické údaje každej požiadavky, napr. vašu IP adresu, typ prehliadača a požadovanú stránku. Právny základ: oprávnený záujem na prevádzke bezpečného webu (čl. 6 ods. 1 písm. f) GDPR). Zásady ochrany súkromia Cloudflare: https://www.cloudflare.com/privacypolicy/"],
        ["Fotografie produktov a odkazy do obchodov", "Fotografie produktov zobrazujeme ako zmenšené kópie uložené na hostingu tohto webu. Až keď fotku kliknutím zväčšíte, načíta sa originál zo servera obchodu; ten potom dostane vašu IP adresu a údaje o prehliadači (prehliadaču zakazujeme posielať, na ktorej stránke ste boli). Po kliknutí na „Do obchodu“ platia zásady ochrany súkromia daného obchodu."],
        ["Stráženie ceny", "Keď si na stránke produktu nastavíte stráženie ceny alebo dostupnosti, uložíme do databázy u Cloudflare váš e-mail, produkt, cieľovú cenu, jazyk a denne sa meniaci odtlačok (hash) vašej IP adresy (len proti zneužitiu). Použijeme ich výhradne na odoslanie potvrdzovacieho e-mailu a jedného upozornenia. Záznam sa zmaže hneď po odoslaní upozornenia, keď stráženie zrušíte odkazom v e-maile, alebo 7 dní po zadaní, ak ho nepotvrdíte. E-maily odosielame cez službu Resend (Resend, Inc., USA). Právny základ: váš súhlas (čl. 6 ods. 1 písm. a) GDPR), ktorý môžete kedykoľvek odvolať odkazom na zrušenie."],
@@ -976,7 +1040,7 @@
       "Kontakt"],
     de: ["Datenschutz", "Stand: 28.11.2026",
       [["Was wir erheben", "Nichts über dich persönlich. CompAirsoft hat keine Benutzerkonten, verwendet keine Cookies und keine Analyse-, Werbe- oder Tracking-Skripte. Die einzige Ausnahme ist ein Preisalarm, den du selbst einrichtest (siehe unten)."],
-       ["In deinem Browser gespeichert", "Deine Sprache und der Dunkel-/Hellmodus werden im lokalen Speicher deines Browsers gespeichert, damit die Seite sie sich merkt. Sie verlassen nie dein Gerät; du kannst sie löschen, indem du die Websitedaten im Browser löschst."],
+       ["In deinem Browser gespeichert", "Deine Sprache, der Dunkel-/Hellmodus und deine Merkliste werden im lokalen Speicher deines Browsers gespeichert, damit die Seite sie sich merkt. Sie verlassen nie dein Gerät; du kannst sie löschen, indem du die Websitedaten im Browser löschst."],
        ["Hosting (Cloudflare)", "Die Seite wird von Cloudflare, Inc. ausgeliefert. Um sie auszuliefern und vor Angriffen zu schützen, verarbeitet Cloudflare technische Daten jeder Anfrage, z. B. deine IP-Adresse, den Browsertyp und die aufgerufene Seite. Rechtsgrundlage: berechtigtes Interesse am Betrieb einer sicheren Website (Art. 6 Abs. 1 lit. f DSGVO). Datenschutzerklärung von Cloudflare: https://www.cloudflare.com/privacypolicy/"],
        ["Produktfotos und Shop-Links", "Produktfotos zeigen wir als verkleinerte Kopien, die auf dem Hosting dieser Website liegen. Erst wenn du ein Foto zum Vergrößern anklickst, wird das Original vom Server des Shops geladen; dieser erhält dann deine IP-Adresse und Browserangaben (wir weisen deinen Browser an, nicht mitzuteilen, auf welcher Seite du warst). Nach einem Klick auf „Zum Shop“ gilt die Datenschutzerklärung des jeweiligen Shops."],
        ["Preisalarm", "Wenn du auf einer Produktseite einen Preis- oder Verfügbarkeitsalarm einrichtest, speichern wir deine E-Mail-Adresse, das Produkt, deinen Wunschpreis, deine Sprache und einen täglich wechselnden Hash deiner IP-Adresse (nur gegen Missbrauch) in einer Datenbank bei Cloudflare. Wir nutzen sie ausschließlich für die Bestätigungs-E-Mail und den einen Alarm. Der Eintrag wird gelöscht, sobald die Alarm-E-Mail verschickt ist, wenn du ihn über den Link in der E-Mail löschst, oder 7 Tage nach der Anmeldung, falls du ihn nie bestätigst. Die E-Mails werden über Resend (Resend, Inc., USA) verschickt. Rechtsgrundlage: deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du jederzeit über den Löschlink widerrufen kannst."],
@@ -1121,6 +1185,8 @@
       if (page === "about") return aboutPage(m);
       if (page === "deals" || page === "guide") return;  // Czech promo pages: rendered on the server
       const p = P();
+      if (p.get("saved")) return await savedPage();
+      document.getElementById("robots-saved")?.remove();
       const filtered = ["q", "cat", "shop", "stock", "multi", "minshops", "save", "pmin", "pmax", "all", "brand", ...paramKeys()].some((k) => p.get(k))
         || (p.get("sort") || "relevance") !== "relevance" || +p.get("page") > 1;
       return filtered ? await listing(m) : home(m);
@@ -1175,5 +1241,6 @@
   });
   document.addEventListener("error", (e) => { if (e.target.tagName === "IMG") e.target.remove(); }, true);
   applyShell();
+  showSavedCount();
   route();
 })();
