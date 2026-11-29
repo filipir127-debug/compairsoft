@@ -15,7 +15,8 @@
 // compairsoft-alerts > Settings > Variables and Secrets), never in this file.
 
 export const SITE = "https://www.compairsoft.eu";
-const FROM = "CompAirsoft <alerty@compairsoft.eu>";
+const FROM = "CompAirsoft <alerty@compairsoft.eu>";   // send-only name; replies go to REPLY_TO
+const REPLY_TO = "contact@compairsoft.eu";
 const LANGS = ["cs", "sk", "en", "de"];
 const PER_RUN_SHARDS = 20;   // the free plan allows 50 subrequests per run: price files + e-mails
 const PER_RUN_MAILS = 25;
@@ -104,7 +105,7 @@ export async function sendMail(env, to, subject, html, stopHref) {
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: FROM, to: [to], subject, html, text: plain(html.replace(/<\/p>/g, "\n\n")).replace(/\n{3,}/g, "\n\n").trim(),
+    body: JSON.stringify({ from: FROM, reply_to: REPLY_TO, to: [to], subject, html, text: plain(html.replace(/<\/p>/g, "\n\n")).replace(/\n{3,}/g, "\n\n").trim(),
       headers: stopHref ? { "List-Unsubscribe": `<${stopHref}>` } : {} }),
   });
   return r.ok;

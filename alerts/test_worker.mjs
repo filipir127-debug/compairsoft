@@ -44,6 +44,7 @@ expect((await post({ email: "a@b.cz", product: "ab0000000001", kind: "price", ta
 let r = await post({ email: "Jan@Example.CZ", product: "ab0000000001", kind: "price", target: 2000, lang: "cs", consent: true });
 expect(r.status === 200 && (await r.json()).confirm, "price alert created");
 expect(mails.length === 1 && mails[0].to[0] === "jan@example.cz" && mails[0].html.includes("Glock 17 &lt;Gen5&gt; CO2") && mails[0].html.includes("2 000 Kč"), "confirmation e-mail, name escaped");
+expect(mails[0].reply_to === "contact@compairsoft.eu", "replies go to the contact address");
 const token = mails[0].html.match(/confirm\?t=([0-9a-f]{48})/)[1];
 
 // unconfirmed: the hourly check sends nothing even when the price is reached
