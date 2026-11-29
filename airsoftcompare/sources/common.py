@@ -145,11 +145,24 @@ class Fetcher:
         self._robots: dict[str, robotparser.RobotFileParser | None] = {}
         self._lock = threading.Lock()
 
-    def _wait(self, host: str) -> None:
+    def crawl_delay(self, url: str) -> float:
+        """The shop's own Crawl-delay from robots.txt when it asks for more than our default."""
+        if not self.respect_robots:
+            return self.delay
+        parts = urlsplit(url)
+        rp = self._robots.get(f"{parts.scheme}://{parts.netloc}")
+        try:
+            asked = rp.crawl_delay(self.session.headers["User-Agent"]) if rp else None
+        except (TypeError, ValueError):
+            asked = None
+        return max(self.delay, min(float(asked or 0), 60.0))   # capped: a huge value would stall the crawl
+
+    def _wait(self, host: str, delay: float | None = None) -> None:
+        delay = self.delay if delay is None else delay
         with self._lock:
             last = self._last.get(host, 0.0)
-            wait = last + self.delay - time.monotonic()
-            self._last[host] = max(time.monotonic(), last + self.delay)
+            wait = last + delay - time.monotonic()
+            self._last[host] = max(time.monotonic(), last + delay)
         if wait > 0:
             time.sleep(wait)
 
@@ -215,7 +228,7 @@ class Fetcher:
         if check_robots and not self.allowed(url):
             log.info("robots.txt disallows %s", url)
             return None
-        self._wait(urlsplit(url).netloc)
+        self._wait(urlsplit(url).netloc, self.crawl_delay(url))
         return self._fetch(url, MAX_DOWNLOAD_BYTES)
 
     def get_bytes(self, url: str, check_robots: bool = True) -> bytes | None:

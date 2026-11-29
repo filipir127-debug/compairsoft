@@ -755,3 +755,18 @@ def test_page_shell_is_czech_for_search_engines():
     assert ">Zásobníky, kuličky a plyn</span>" in html and ">Hledat</button>" in html
     for english in ("Search guns", ">Shops<", "Find the cheapest", "Good to know", "Categories<"):
         assert english not in html, english
+
+
+def test_crawler_obeys_robots_crawl_delay():
+    """Colosus and Catus ask for Crawl-delay: 5; the crawler must wait that long between their pages."""
+    from urllib import robotparser
+    from airsoftcompare.sources.common import Fetcher
+    f = Fetcher("AirsoftCompare/0.1", delay=1.5)
+    rp = robotparser.RobotFileParser(); rp.parse(["User-agent: *", "Crawl-delay: 5", "Disallow: /cart"])
+    f._robots["https://shop.example"] = rp
+    assert f.crawl_delay("https://shop.example/p/1") == 5
+    assert f.crawl_delay("https://other.example/p/1") == 1.5          # no robots.txt read yet: our default
+    rp2 = robotparser.RobotFileParser(); rp2.parse(["User-agent: *", "Crawl-delay: 3600"])
+    f._robots["https://slow.example"] = rp2
+    assert f.crawl_delay("https://slow.example/") == 60               # capped
+    assert Fetcher("x", delay=1.5, respect_robots=False).crawl_delay("https://shop.example/") == 1.5
