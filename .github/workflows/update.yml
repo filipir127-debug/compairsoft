@@ -47,7 +47,15 @@ jobs:
                       or (now - ((.run_started_at // .created_at) | fromdateiso8601)) < 14400
                       or (now - (.updated_at | fromdateiso8601)) < 3600)] | length')
           echo "other recent or running updates: $n"
-          if [ "$n" = "0" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
+          # A push that waited behind a running update can be replaced in the queue by this scheduled run
+          # (GitHub keeps one pending run): then its commit was never published, so run anyway.
+          lost=$(gh api "repos/${{ github.repository }}/actions/workflows/update.yml/runs?per_page=30" --jq '
+            [.workflow_runs[] | select(.head_sha == "${{ github.sha }}" and .id != ${{ github.run_id }})] as $r
+            | ([$r[] | select(.event == "push" and .conclusion == "cancelled")] | length) as $lost
+            | ([$r[] | select(.event != "schedule" and (.status != "completed" or .conclusion == "success"))] | length) as $done
+            | if $lost > 0 and $done == 0 then 1 else 0 end')
+          echo "pushed commit never published: $lost"
+          if [ "$n" = "0" ] || [ "$lost" = "1" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
 
   update:
     needs: gate
