@@ -14,6 +14,7 @@ import re
 import shutil
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
+from html import escape
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
@@ -240,6 +241,33 @@ def _category_images(products: list[dict]) -> dict[str, str]:
     return {c: _image(p["image"]) for c, p in best.items()}
 
 
+def app_czech() -> tuple[dict[str, str], dict[str, str]]:
+    """The app's own Czech texts (T.cs) and Czech category names (CAT_NAMES), read from static/app.js so
+    the pre-rendered pages and the app never disagree."""
+    js = (HERE / "static" / "app.js").read_text(encoding="utf-8")
+    block = js[js.index("\n    cs: {"):js.index("\n    sk: {")]
+    words = {k1 or k2: json.loads(f'"{v}"') for k1, k2, v in
+             re.findall(r'(?:"([^"]+)"|\b([A-Za-z_]\w*))\s*:\s*"((?:[^"\\]|\\.)*)"', block)}
+    names_block = js[js.index("const CAT_NAMES = {"):]
+    names_block = names_block[:names_block.index("\n  };")]
+    names = {k: json.loads(f"[{v}]")[1] for k, v in re.findall(r'\b(\w+): \[((?:"(?:[^"\\]|\\.)*",?\s*){4})\]', names_block)}
+    return words, names
+
+
+def czech_shell(html: str, words: dict[str, str], names: dict[str, str]) -> str:
+    """Fill the page shell's data-i18n texts with Czech, the language search engines should see; the
+    browser still switches to the visitor's own language (static/init.js)."""
+    def text(m: re.Match) -> str:
+        key = m.group(3)
+        cs = names.get(key[2:]) if key.startswith("g.") else words.get(key)
+        return m.group(1) + escape(cs, quote=False) + m.group(5) if cs and "<" not in cs else m.group(0)
+    html = re.sub(r'(<(\w+)\b[^>]*\bdata-i18n="([^"]+)"[^>]*>)([^<]*)(</\2>)', text, html)
+    def ph(m: re.Match) -> str:
+        cs = words.get(m.group(2))
+        return re.sub(r'placeholder="[^"]*"', f'placeholder="{escape(cs)}"', m.group(0)) if cs else m.group(0)
+    return re.sub(r'(<input\b[^>]*\bdata-i18n-ph=")([^"]+)("[^>]*>)', ph, html)
+
+
 def _scramble(email: str) -> str:
     """Keep the address out of the page source in plain text, so address-harvesting bots miss it."""
     import base64
@@ -442,8 +470,11 @@ def export_site(cfg: dict, out: str | Path) -> None:
                                   "currency": settings["base_currency"], "contact": _scramble(settings.get("contact_email") or ""),
                                   "site": site_url, "alerts": bool(settings.get("price_alerts"))},
                                  ensure_ascii=False).replace("</", "<\\/")}
+    cs_words, cs_names = app_czech()
+    site["CS_NAMES"] = cs_names
     for page in ("index", "product", "shops", "privacy", "about", "404"):
-        (out / f"{page}.html").write_text(env.get_template(f"{page}.html").render(page=page, **site), encoding="utf-8")
+        html = env.get_template(f"{page}.html").render(page=page, **site)
+        (out / f"{page}.html").write_text(czech_shell(html, cs_words, cs_names), encoding="utf-8")
     thumbs = thumbs_dir(settings)
     image_of = {p["id"]: p["image"] for p in products}
     def thumb_of(pid: str) -> Path | None:

@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="{% block lang %}en{% endblock %}" data-v="{{ version }}">
+<html lang="{% block lang %}cs{% endblock %}" data-v="{{ version }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}CompAirsoft{% endblock %}</title>
-  <meta name="description" content="{% block description %}We compare prices of airsoft guns, magazines, BBs, optics, clothing and more across Czech airsoft shops in one place.{% endblock %}">
+  <meta name="description" content="{% block description %}Porovnáváme ceny airsoftových zbraní, zásobníků, kuliček, optiky, oblečení a dalšího vybavení v českých airsoftových obchodech na jednom místě.{% endblock %}">
   <meta name="seznam-wmt" content="dJGgsrPJ3txSUBbKZbMPWaRdmJTFlQQL">
   <script src="/static/init.js?v={{ version }}"></script>
   {% block canonical %}{% endblock %}
   <meta property="og:site_name" content="CompAirsoft">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="{% block og_title %}CompAirsoft – compare airsoft prices across Czech shops{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}CompAirsoft – porovnání cen airsoftu v českých obchodech{% endblock %}">
   <meta property="og:description" content="{{ self.description() }}">
   {% block og_url %}{% endblock %}
   {% block og_image %}<meta property="og:image" content="{{ site_url }}/og-image.png">{% endblock %}
@@ -34,28 +34,28 @@
 <div class="strip" data-nosnippet><div class="wrap"><span class="live" id="strip-upd">&nbsp;</span><span id="strip-shops"></span><span id="strip-offers" class="hide-s"></span></div></div>
 <header class="top">
   <div class="wrap top-inner">
-    <a class="logo" href="/"><span class="logo-mark"><svg class="ic"><use href="/static/icons.svg?v={{ version }}#i-crosshair"/></svg></span><span class="logo-words"><span class="logo-text">Comp<b>airsoft</b></span><span class="logo-tag" id="slogan" aria-hidden="true">Compare? Airsoft? <i>Comp<b>airsoft</b>.</i></span></span></a>
+    <a class="logo" href="/"><span class="logo-mark"><svg class="ic"><use href="/static/icons.svg?v={{ version }}#i-crosshair"/></svg></span><span class="logo-words"><span class="logo-text">Comp<b>airsoft</b></span><span class="logo-tag" id="slogan" aria-hidden="true">Porovnat? Airsoft? <i>Comp<b>airsoft</b>.</i></span></span></a>
     <form class="search" action="/" method="get" role="search">
       <svg class="search-ico ic"><use href="/static/icons.svg?v={{ version }}#i-search"/></svg>
-      <input type="search" name="q" data-i18n-ph="search.ph" placeholder="Search guns, magazines, red dots…" autocomplete="off" aria-label="Search">
+      <input type="search" name="q" data-i18n-ph="search.ph" placeholder="Search guns, magazines, red dots…" autocomplete="off" aria-label="Hledat">
       <button type="submit" data-i18n="search.btn">Search</button>
     </form>
     <nav class="top-nav">
       <a href="/shops" class="nav-shops"><svg class="ic"><use href="/static/icons.svg?v={{ version }}#i-store"/></svg><span data-i18n="nav.shops">Shops</span></a>
-      <label class="lang" title="Language"><svg class="ic"><use href="/static/icons.svg?v={{ version }}#i-globe"/></svg>
-        <select id="lang" aria-label="Language">
+      <label class="lang" title="Jazyk"><svg class="ic"><use href="/static/icons.svg?v={{ version }}#i-globe"/></svg>
+        <select id="lang" aria-label="Jazyk">
           <option value="cs">CZ</option><option value="sk">SK</option><option value="en">EN</option><option value="de">DE</option>
         </select></label>
-      <label class="lang cur" title="Currency">
-        <select id="cur" aria-label="Currency">
+      <label class="lang cur" title="Měna">
+        <select id="cur" aria-label="Měna">
           <option value="CZK">CZK Kč</option><option value="EUR">EUR €</option><option value="USD">USD $</option><option value="GBP">GBP £</option><option value="PLN">PLN zł</option>
         </select></label>
-      <button class="theme-btn" id="theme" type="button" aria-label="Dark / light mode">
+      <button class="theme-btn" id="theme" type="button" aria-label="Tmavý / světlý režim">
         <svg class="ic ic-moon"><use href="/static/icons.svg?v={{ version }}#i-moon"/></svg><svg class="ic ic-sun"><use href="/static/icons.svg?v={{ version }}#i-sun"/></svg>
       </button>
     </nav>
   </div>
-  <nav class="catbar" aria-label="Categories">
+  <nav class="catbar" aria-label="Kategorie">
     <div class="wrap catbar-inner">
       {% for g, (label, icon, subs) in GROUPS.items() %}
         <a href="/?cat={{ g }}" data-group="{{ g }}"><svg class="ic"><use href="/static/icons.svg?v={{ version }}#i-{{ ICONS[g] }}"/></svg><span data-i18n="g.{{ g }}">{{ label }}</span></a>
@@ -79,7 +79,7 @@ Everything at one place.</p>
       <h2 class="foot-h" data-i18n="foot.know">Good to know</h2>
       <p data-i18n="foot.disclaimer">Prices are read from each shop's public feed or product pages and may be out of date. Always check the shop before buying.</p>
       <p class="small" id="updated" data-nosnippet></p>
-      <p class="small credits">Product photos © the shops listed.</p>
+      <p class="small credits" data-i18n="foot.photos">Product photos © the shops listed.</p>
     </div>
   </div>
 </footer>

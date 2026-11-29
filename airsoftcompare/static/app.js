@@ -12,7 +12,7 @@
     en: {
       "search.ph": "Search guns, magazines, red dots…", "search.btn": "Search", "nav.shops": "Shops", loading: "Loading…",
       "foot.about": "Tired of going to each individual site to check where prices are better? Now you don't have to!\nEverything at one place.", "foot.browse": "Browse", "foot.know": "Good to know",
-      "foot.disclaimer": "Prices are read from each shop's public feed or product pages and may be out of date. Always check the shop before buying.",
+      "foot.photos": "Product photos © the shops listed.", "foot.disclaimer": "Prices are read from each shop's public feed or product pages and may be out of date. Always check the shop before buying.",
       updated: "Prices last updated {d}.", all: "All products", "sec.most": "Compared in the most shops", "sec.diff": "Biggest price differences",
       "nf.title": "Page not found", "nf.home": "Back to the homepage", home: "Home",
       "hero.title": "Find the cheapest airsoft gear", "brief.h1": "One kit. <em>{shops} shops.</em> Lowest price.", "brief.p": "We compare airsoft prices from Czech shops several times a day. No shop pays for its place: the cheapest offer always comes first.", quick: "Popular:", "strip.upd": "Updated {d}", "strip.shops": "{n} shops", "strip.offers": "{n} offers", "sec.deals": "Deals of the week", "hero.text": "We compare <b>{offers}</b> offers from <b>{shops}</b> airsoft shops, so you don't have to open every one.", categories: "Categories",
@@ -41,7 +41,7 @@
     cs: {
       "search.ph": "Hledat zbraně, zásobníky, kolimátory…", "search.btn": "Hledat", "nav.shops": "Obchody", loading: "Načítání…",
       "foot.about": "Už vás nebaví procházet každý obchod zvlášť, abyste zjistili, kde je to levnější? Teď už nemusíte!\nVšechno na jednom místě.", "foot.browse": "Procházet", "foot.know": "Dobré vědět",
-      "foot.disclaimer": "Ceny čteme z veřejných feedů a stránek obchodů a nemusí být aktuální. Před nákupem vždy ověřte cenu v obchodě.",
+      "foot.photos": "Fotky produktů © uvedené obchody.", "foot.disclaimer": "Ceny čteme z veřejných feedů a stránek obchodů a nemusí být aktuální. Před nákupem vždy ověřte cenu v obchodě.",
       updated: "Ceny naposledy aktualizovány {d}.", all: "Všechny produkty", "sec.most": "Porovnáno v nejvíce obchodech", "sec.diff": "Největší rozdíly v cenách",
       "nf.title": "Stránka nenalezena", "nf.home": "Zpět na úvod", home: "Úvod",
       "hero.title": "Najděte nejlevnější airsoftové vybavení", "brief.h1": "Jedna výbava. <em>{shops} obchodů.</em> Nejnižší cena.", "brief.p": "Porovnáváme ceny airsoftu z českých obchodů několikrát denně. Žádný obchod si nekupuje pořadí, nejlevnější nabídka je vždy první.", quick: "Časté hledání:", "strip.upd": "Aktualizováno {d}", "strip.shops": "{n} obchodů", "strip.offers": "{n} nabídek", "sec.deals": "Slevy týdne", "hero.text": "Porovnáváme <b>{offers}</b> nabídek z <b>{shops}</b> airsoftových obchodů, abyste nemuseli procházet každý zvlášť.", categories: "Kategorie",
@@ -70,7 +70,7 @@
     sk: {
       "search.ph": "Hľadať zbrane, zásobníky, kolimátory…", "search.btn": "Hľadať", "nav.shops": "Obchody", loading: "Načítava sa…",
       "foot.about": "Už vás nebaví prechádzať každý obchod zvlášť, aby ste zistili, kde je to lacnejšie? Teraz už nemusíte!\nVšetko na jednom mieste.", "foot.browse": "Prehliadať", "foot.know": "Dobré vedieť",
-      "foot.disclaimer": "Ceny čítame z verejných feedov a stránok obchodov a nemusia byť aktuálne. Pred nákupom vždy overte cenu v obchode.",
+      "foot.photos": "Fotky produktov © uvedené obchody.", "foot.disclaimer": "Ceny čítame z verejných feedov a stránok obchodov a nemusia byť aktuálne. Pred nákupom vždy overte cenu v obchode.",
       updated: "Ceny naposledy aktualizované {d}.", all: "Všetky produkty", "sec.most": "Porovnané v najviac obchodoch", "sec.diff": "Najväčšie rozdiely v cenách",
       "nf.title": "Stránka sa nenašla", "nf.home": "Späť na úvod", home: "Úvod",
       "hero.title": "Nájdite najlacnejšie airsoftové vybavenie", "brief.h1": "Jedna výbava. <em>{shops} obchodov.</em> Najnižšia cena.", "brief.p": "Porovnávame ceny airsoftu z českých obchodov niekoľkokrát denne. Žiadny obchod si nekupuje poradie, najlacnejšia ponuka je vždy prvá.", quick: "Časté hľadania:", "strip.upd": "Aktualizované {d}", "strip.shops": "{n} obchodov", "strip.offers": "{n} ponúk", "sec.deals": "Zľavy týždňa", "hero.text": "Porovnávame <b>{offers}</b> ponúk z <b>{shops}</b> airsoftových obchodov, aby ste nemuseli prechádzať každý zvlášť.", categories: "Kategórie",
@@ -99,7 +99,7 @@
     de: {
       "search.ph": "Waffen, Magazine, Red Dots suchen…", "search.btn": "Suchen", "nav.shops": "Shops", loading: "Wird geladen…",
       "foot.about": "Keine Lust mehr, jeden Shop einzeln zu besuchen, um zu sehen, wo es günstiger ist? Das musst du jetzt nicht mehr!\nAlles an einem Ort.", "foot.browse": "Stöbern", "foot.know": "Gut zu wissen",
-      "foot.disclaimer": "Die Preise stammen aus öffentlichen Feeds und Produktseiten der Shops und können veraltet sein. Bitte vor dem Kauf im Shop prüfen.",
+      "foot.photos": "Produktfotos © die genannten Shops.", "foot.disclaimer": "Die Preise stammen aus öffentlichen Feeds und Produktseiten der Shops und können veraltet sein. Bitte vor dem Kauf im Shop prüfen.",
       updated: "Preise zuletzt aktualisiert am {d}.", all: "Alle Produkte", "sec.most": "In den meisten Shops verglichen", "sec.diff": "Größte Preisunterschiede",
       "nf.title": "Seite nicht gefunden", "nf.home": "Zur Startseite", home: "Start",
       "hero.title": "Finde die günstigste Airsoft-Ausrüstung", "brief.h1": "Eine Ausrüstung. <em>{shops} Shops.</em> Bester Preis.", "brief.p": "Wir vergleichen Airsoft-Preise tschechischer Shops mehrmals täglich. Kein Shop kauft sich seinen Platz: das günstigste Angebot steht immer oben.", quick: "Beliebt:", "strip.upd": "Aktualisiert {d}", "strip.shops": "{n} Shops", "strip.offers": "{n} Angebote", "sec.deals": "Angebote der Woche", "hero.text": "Wir vergleichen <b>{offers}</b> Angebote aus <b>{shops}</b> Airsoft-Shops, damit du nicht jeden einzeln öffnen musst.", categories: "Kategorien",

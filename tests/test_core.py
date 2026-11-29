@@ -736,3 +736,22 @@ def test_offers_in_stock_first_then_unknown_then_sold_out(tmp_path):
     export_site({"settings": {"database": str(dbfile), "base_currency": "CZK"}, "shops": shops}, tmp_path / "dist")
     shard = next(v for f in (tmp_path / "dist/data/p").glob("*.json") for v in json.loads(f.read_text()).values())
     assert [o["s"] for o in shard["o"]] == ["In stock", "In stock dear", "Unknown", "Sold out"]
+
+
+def test_page_shell_is_czech_for_search_engines():
+    """Seznam rated the homepage "not in Czech": the pre-rendered shell must carry the app's Czech texts."""
+    from jinja2 import Environment, FileSystemLoader
+    from airsoftcompare import export
+    from airsoftcompare.categories import CATEGORIES, GROUP_OF, GROUPS
+    words, names = export.app_czech()
+    assert words["search.btn"] == "Hledat" and words["nav.shops"] == "Obchody"
+    assert names["ammo"] == "Zásobníky, kuličky a plyn" and len(names) >= len(GROUPS)
+    env = Environment(loader=FileSystemLoader(export.HERE / "site"), autoescape=True)
+    html = env.get_template("index.html").render(
+        page="index", site_url="https://x", image_hosts=[], shop_names=["A"], jsonld_home="{}", jsonld_org="{}",
+        CATEGORIES=CATEGORIES, GROUPS=GROUPS, GROUP_OF=GROUP_OF, version="1", ICONS=export.GROUP_ICONS, config="{}", CS_NAMES=names)
+    html = export.czech_shell(html, words, names)
+    assert '<html lang="cs"' in html and 'placeholder="Hledat zbraně' in html
+    assert ">Zásobníky, kuličky a plyn</span>" in html and ">Hledat</button>" in html
+    for english in ("Search guns", ">Shops<", "Find the cheapest", "Good to know", "Categories<"):
+        assert english not in html, english
