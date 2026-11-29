@@ -31,12 +31,12 @@ def blob(r: float, stretch: float, rnd: random.Random, wobble: float = 0.35) -> 
         rr = r * rnd.uniform(1 - wobble, 1 + wobble * 0.6)
         x, y = rr * math.cos(a) * stretch, rr * math.sin(a)
         pts.append((x * math.cos(turn) - y * math.sin(turn), x * math.sin(turn) + y * math.cos(turn)))
-    d = f"M{pts[0][0]:.1f} {pts[0][1]:.1f}"
+    d = f"M{pts[0][0]:.0f} {pts[0][1]:.0f}"
     for i in range(n):
         p0, p1, p2, p3 = pts[i - 1], pts[i], pts[(i + 1) % n], pts[(i + 2) % n]
         c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
         c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
-        d += f"C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {p2[0]:.1f} {p2[1]:.1f}"
+        d += f"C{c1[0]:.0f} {c1[1]:.0f} {c2[0]:.0f} {c2[1]:.0f} {p2[0]:.0f} {p2[1]:.0f}"
     return d + "Z"
 
 
@@ -73,7 +73,7 @@ def tile(seed: int) -> list[tuple[int, list[str]]]:
                     for dy in (-H, 0, H):
                         x, y = cx + ox + dx, cy + oy + dy
                         if -reach < x < W + reach and -reach < y < H + reach:
-                            paths.append(f'<path transform="translate({x:.1f} {y:.1f})" d="{shape}"/>')
+                            paths.append(f'<path transform="translate({x:.0f} {y:.0f})" d="{shape}"/>')
         layers.append((layer, paths))
     return layers
 

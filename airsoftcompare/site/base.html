@@ -27,6 +27,9 @@
   <link rel="preload" href="/static/fonts/saira-stencil-one-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/static/style.css?v={{ version }}">
   <link rel="preload" href="/data/meta.json?v={{ version }}" as="fetch" crossorigin>
+  {#- the header's camouflage is the largest thing on screen: fetch it before the stylesheet asks -#}
+  <link rel="preload" href="/static/camo-light.svg?v={{ version }}" as="image" fetchpriority="high" media="(prefers-color-scheme: light)">
+  <link rel="preload" href="/static/camo-dark.svg?v={{ version }}" as="image" fetchpriority="high" media="(prefers-color-scheme: dark)">
   {% for host in image_hosts %}<link rel="preconnect" href="{{ host }}">
   {% endfor %}
 </head>

@@ -268,6 +268,17 @@ def czech_shell(html: str, words: dict[str, str], names: dict[str, str]) -> str:
     return re.sub(r'(<input\b[^>]*\bdata-i18n-ph=")([^"]+)("[^>]*>)', ph, html)
 
 
+def site_css(css: str, version: str) -> str:
+    """style.css as published: the camo pictures it names get the build version (they are cached for a
+    year, so a new drawing needs a new address), and comments and spacing are dropped (only around
+    { } ; , > where it never changes the meaning; spaces inside values and before :is() etc. stay)."""
+    css = re.sub(r"url\((camo-(?:light|dark)\.svg)\)", rf"url(\1?v={version})", css)
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"\s+", " ", css)
+    css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
+    return css.replace(";}", "}").strip() + "\n"
+
+
 def _scramble(email: str) -> str:
     """Keep the address out of the page source in plain text, so address-harvesting bots miss it."""
     import base64
@@ -482,8 +493,9 @@ def export_site(cfg: dict, out: str | Path) -> None:
         f = thumbs / thumb_name(url) if url else None
         return f if f and f.exists() else None
     promo_paths = export_promo(env, out, site, products, offers, history, shop_name, cards, thumb_of)
-    for asset in ("style.css", "app.js", "init.js", "LICENSE-Lucide.txt", "camo-light.svg", "camo-dark.svg"):
+    for asset in ("app.js", "init.js", "LICENSE-Lucide.txt", "camo-light.svg", "camo-dark.svg"):
         shutil.copy(HERE / "static" / asset, out / "static" / asset)
+    (out / "static" / "style.css").write_text(site_css((HERE / "static" / "style.css").read_text(encoding="utf-8"), version), encoding="utf-8")
     for sprite in ("icons.svg", "illustrations.svg"):  # referenced as /static/<file>?v=…#id
         shutil.copy(HERE / "site" / sprite, out / "static" / sprite)
     shutil.copytree(HERE / "static" / "fonts", out / "static" / "fonts")
@@ -542,9 +554,10 @@ def export_site(cfg: dict, out: str | Path) -> None:
         "  Strict-Transport-Security: max-age=31536000; includeSubDomains\n"
         "  Cross-Origin-Opener-Policy: same-origin\n"
         f"  Content-Security-Policy: {CSP}\n"
-        # HTML pages: "no-transform" stops Cloudflare from inserting its JavaScript Detections script,
-        # an inline script the CSP above would block (a console error on every page).
-        + "".join(f"{path}\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n"
+        # HTML pages: always revalidated. Cloudflare's JavaScript Detections, Rocket Loader and Email
+        # Obfuscation are switched off for the zone (they insert inline scripts the CSP above blocks), so
+        # HTML may be compressed; it used to carry "no-transform", which also stopped compression.
+        + "".join(f"{path}\n  Cache-Control: public, max-age=0, must-revalidate\n"
                   for path in ("/", "/index.html", "/product", "/product/*", "/shops", "/privacy", "/about", "/404.html",
                                "/slevy", "/nejlevnejsi", "/nejlevnejsi/", "/nejlevnejsi/*"))
         + "/data/*\n  Cache-Control: public, max-age=600\n"

@@ -383,8 +383,9 @@ def test_every_category_has_filter_definitions():
     assert len(urls) == len(set(urls)) and not reserved & set(urls)
 
 
-def test_html_pages_are_not_rewritten_by_cloudflare(tmp_path):
-    """Cloudflare injects an inline script into HTML unless told "no-transform"; our CSP would block it."""
+def test_html_pages_are_revalidated_and_compressible(tmp_path):
+    """HTML is always revalidated, and no longer "no-transform": that also stopped Cloudflare compressing it
+    (the script-inserting features it guarded against are switched off for the zone)."""
     from airsoftcompare import db as dbmod
     from airsoftcompare.export import export_site
     from airsoftcompare.matching import rebuild_products
@@ -400,8 +401,8 @@ def test_html_pages_are_not_rewritten_by_cloudflare(tmp_path):
     rules = (tmp_path / "dist/_headers").read_text()
     for path in ("/", "/product/*", "/shops", "/privacy"):
         block = rules.split(f"\n{path}\n", 1)[1].split("\n/", 1)[0]
-        assert "no-transform" in block, path
-    assert "no-transform" not in rules.split("\n/data/*\n", 1)[1]
+        assert "must-revalidate" in block and "no-transform" not in block, path
+    assert "no-transform" not in rules
 
 
 def test_pages_carry_what_search_engines_and_ai_crawlers_read(tmp_path):
@@ -541,7 +542,7 @@ def test_export_writes_promo_pages_and_pictures(tmp_path):
     assert Image.open(out / "slevy.png").size == (1080, 1350) and Image.open(out / "slevy-og.png").size == (1200, 630)
     sitemap = (out / "sitemap-1.xml").read_text()
     assert "https://www.example.cz/slevy<" in sitemap and "https://www.example.cz/nejlevnejsi/bb-kulicky-0-25g<" in sitemap
-    assert "no-transform" in (out / "_headers").read_text().split("\n/nejlevnejsi/*\n", 1)[1].split("\n/", 1)[0]
+    assert "must-revalidate" in (out / "_headers").read_text().split("\n/nejlevnejsi/*\n", 1)[1].split("\n/", 1)[0]
 
 
 def test_seznam_ownership_tag_on_the_homepage(tmp_path):
@@ -800,3 +801,12 @@ def test_shops_without_photo_permission_lose_their_photos(tmp_path):
     assert images["Hi-Capa 5.1 Gold Match"] is None
     assert not (thumbs / thumb_name("https://n/img1.jpg")).exists() and not (thumbs / thumb_name("https://n/img2.jpg")).exists()
     assert (thumbs / thumb_name("https://a/img1.jpg")).exists()
+
+
+def test_published_css_is_minified_and_versions_the_camo():
+    from airsoftcompare.export import site_css
+    css = site_css("/* note */\n.top { background: url(camo-light.svg) 0 0 / 640px 400px; }\n"
+                   ".top-nav :is(a, b) > i { width: calc(100% - 2px); }\n.x::before { content: \"● \"; }\n", "202611291200")
+    assert "url(camo-light.svg?v=202611291200)" in css and "note" not in css
+    assert ".top-nav :is(a,b)>i{width: calc(100% - 2px)}" in css     # the space before :is() keeps its meaning
+    assert 'content: "● "' in css
