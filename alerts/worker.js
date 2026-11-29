@@ -32,7 +32,7 @@ const T = {
     priceText: "<b>{name}</b> je teď skladem od <b>{price}</b> (hlídali jste {target}).", stockText: "<b>{name}</b> je zase skladem, od <b>{price}</b>.",
     offersBtn: "Zobrazit nabídky", doneNote: "Hlídání bylo jednorázové a tímto končí. Ceny jsou z obchodů a mohou se rychle změnit.",
     stop: "Zrušit hlídání", confirmed: "Hlídání je zapnuté. Jakmile cena klesne, pošleme vám e-mail.", stopped: "Hlídání je zrušené.",
-    invalid: "Odkaz je neplatný nebo už vypršel.", back: "Zpět na produkt",
+    invalid: "Odkaz je neplatný nebo už vypršel.", closeOr: "Toto okno můžete zavřít, nebo se {link}.", toProduct: "vrátit k produktu", toHome: "vrátit na úvodní stránku",
   },
   sk: {
     confirmSubject: "Potvrďte stráženie: {name}",
@@ -43,7 +43,7 @@ const T = {
     priceText: "<b>{name}</b> je teraz skladom od <b>{price}</b> (strážili ste {target}).", stockText: "<b>{name}</b> je opäť skladom, od <b>{price}</b>.",
     offersBtn: "Zobraziť ponuky", doneNote: "Stráženie bolo jednorazové a týmto končí. Ceny sú z obchodov a môžu sa rýchlo zmeniť.",
     stop: "Zrušiť stráženie", confirmed: "Stráženie je zapnuté. Hneď ako cena klesne, pošleme vám e-mail.", stopped: "Stráženie je zrušené.",
-    invalid: "Odkaz je neplatný alebo už vypršal.", back: "Späť na produkt",
+    invalid: "Odkaz je neplatný alebo už vypršal.", closeOr: "Toto okno môžete zavrieť, alebo sa {link}.", toProduct: "vrátiť k produktu", toHome: "vrátiť na úvodnú stránku",
   },
   en: {
     confirmSubject: "Confirm your alert: {name}",
@@ -54,7 +54,7 @@ const T = {
     priceText: "<b>{name}</b> is now in stock from <b>{price}</b> (you watched for {target}).", stockText: "<b>{name}</b> is back in stock, from <b>{price}</b>.",
     offersBtn: "See the offers", doneNote: "This was a one-time alert and it has now ended. Prices come from the shops and can change quickly.",
     stop: "Cancel alert", confirmed: "Your alert is on. We'll e-mail you as soon as the price drops.", stopped: "Your alert is cancelled.",
-    invalid: "This link is not valid or has expired.", back: "Back to the product",
+    invalid: "This link is not valid or has expired.", closeOr: "You can close this window or {link}.", toProduct: "go back to the product", toHome: "go to the homepage",
   },
   de: {
     confirmSubject: "Preisalarm bestätigen: {name}",
@@ -65,7 +65,7 @@ const T = {
     priceText: "<b>{name}</b> ist jetzt ab <b>{price}</b> auf Lager (dein Wunschpreis: {target}).", stockText: "<b>{name}</b> ist wieder auf Lager, ab <b>{price}</b>.",
     offersBtn: "Angebote ansehen", doneNote: "Der Alarm war einmalig und endet hiermit. Die Preise stammen von den Shops und können sich schnell ändern.",
     stop: "Alarm löschen", confirmed: "Dein Alarm ist aktiv. Sobald der Preis sinkt, schreiben wir dir.", stopped: "Dein Alarm ist gelöscht.",
-    invalid: "Dieser Link ist ungültig oder abgelaufen.", back: "Zurück zum Produkt",
+    invalid: "Dieser Link ist ungültig oder abgelaufen.", closeOr: "Du kannst dieses Fenster schließen oder {link}.", toProduct: "zurück zum Produkt gehen", toHome: "zur Startseite gehen",
   },
 };
 
@@ -164,7 +164,7 @@ function page(lang, text, product) {
 <body style="margin:0;background:#e9e4d4;font-family:Arial,Helvetica,sans-serif;color:#17190f"><div style="max-width:560px;margin:40px auto;padding:0 16px">
 <div style="background:#424829;color:#f4f1e6;padding:14px 18px;font:bold 20px Arial,sans-serif;letter-spacing:.04em">COMP<span style="color:#ff9a4d">AIRSOFT</span></div>
 <div style="background:#f4f1e6;border:1.5px solid #17190f;border-top:0;padding:20px 18px;font-size:16px"><p style="margin:0 0 14px">${esc(text)}</p>
-<a href="${esc(product ? `${SITE}/product/${product}` : SITE)}" style="color:#46561c;font-weight:bold">${esc(product ? t.back : "compairsoft.eu")}</a></div></div></body></html>`,
+<p style="margin:0">${fill(esc(t.closeOr), { link: `<a href="${esc(product ? `${SITE}/product/${product}` : SITE)}" style="color:#46561c;font-weight:bold">${esc(product ? t.toProduct : t.toHome)}</a>` })}</p></div></div></body></html>`,
     { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }
 

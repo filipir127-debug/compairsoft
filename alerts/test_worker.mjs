@@ -53,7 +53,9 @@ await checkAlerts(env);
 expect(mails.length === 1, "unconfirmed alerts are not checked");
 
 r = await get(`/api/alerts/confirm?t=${token}`);
-expect(r.status === 200 && (await r.text()).includes("Hlídání je zapnuté"), "confirm link works");
+const page1 = await r.text();
+expect(r.status === 200 && page1.includes("Hlídání je zapnuté"), "confirm link works");
+expect(page1.includes("Toto okno můžete zavřít, nebo se <a href=\"https://www.compairsoft.eu/product/ab0000000001\"") && page1.includes(">vrátit k produktu</a>."), "close-or-back line links to the product");
 expect((await (await get("/api/alerts/confirm?t=" + "0".repeat(48))).text()).includes("neplatný"), "unknown token is refused");
 
 // price above target: nothing; at or below: one e-mail, then the alert is gone
