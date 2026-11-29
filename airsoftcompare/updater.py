@@ -162,6 +162,33 @@ def _hide_unlisted_shops(conn: sqlite3.Connection, shops: list[dict]) -> None:
         log.info("Hid %d offers of shops no longer in the config.", n)
 
 
+def _drop_unlicensed_photos(conn: sqlite3.Connection, shops: list[dict], settings: dict) -> None:
+    """Shops with `photos: false` (their terms forbid using their pictures without written permission):
+    their offers keep no photo, so a product shows another shop's photo or the category picture, and
+    cached copies of their photos are deleted so they are no longer published."""
+    names = [s["name"] for s in shops if s.get("photos") is False]
+    if not names:
+        return
+    from .images import thumb_name, thumbs_dir
+    marks = ",".join("?" * len(names))
+    with _write_lock, conn:
+        urls = [r[0] for r in conn.execute(
+            f"SELECT DISTINCT image FROM offers WHERE image IS NOT NULL AND shop_id IN (SELECT id FROM shops WHERE name IN ({marks}))", names)]
+        conn.execute(f"UPDATE offers SET image = NULL WHERE shop_id IN (SELECT id FROM shops WHERE name IN ({marks}))", names)
+    if not urls:
+        return
+    still = {r[0] for r in conn.execute("SELECT DISTINCT image FROM offers WHERE image IS NOT NULL")}
+    folder, gone = thumbs_dir(settings), 0
+    for url in urls:
+        if url in still:
+            continue
+        f = folder / thumb_name(url)
+        if f.exists():
+            f.unlink()
+            gone += 1
+    log.info("Photos of %s not used (photos: false); %d offers cleared, %d cached copies deleted.", ", ".join(names), len(urls), gone)
+
+
 def update_all(cfg: dict, only: list[str] | None = None, max_minutes: float | None = None,
                batch: bool = False) -> None:
     """batch=True (scheduled jobs): match products once at the end instead of while crawling."""
@@ -173,6 +200,7 @@ def update_all(cfg: dict, only: list[str] | None = None, max_minutes: float | No
     if not shops:
         log.warning("No enabled shops in config.")
     _hide_unlisted_shops(conn, cfg["shops"])
+    _drop_unlicensed_photos(conn, cfg["shops"], settings)
     if max_minutes is not None:
         deadline = time.time() + max_minutes * 60
         shops = [{**s, "deadline": deadline} for s in shops]
@@ -181,4 +209,5 @@ def update_all(cfg: dict, only: list[str] | None = None, max_minutes: float | No
         _rematch(conn, settings)
     with ThreadPoolExecutor(max_workers=max(1, int(settings["parallel_shops"]))) as pool:
         list(pool.map(lambda s: update_shop(conn, s, settings), shops))
+    _drop_unlicensed_photos(conn, cfg["shops"], settings)   # the crawl just stored their photos again
     _rematch(conn, settings)

@@ -770,3 +770,33 @@ def test_crawler_obeys_robots_crawl_delay():
     f._robots["https://slow.example"] = rp2
     assert f.crawl_delay("https://slow.example/") == 60               # capped
     assert Fetcher("x", delay=1.5, respect_robots=False).crawl_delay("https://shop.example/") == 1.5
+
+
+def test_shops_without_photo_permission_lose_their_photos(tmp_path):
+    """photos: false (Army Airsoft, Colosus, Novritsch): a product shows another shop's photo or none,
+    and the cached copy of the hidden shop's photo is deleted so it is no longer published."""
+    from airsoftcompare import db as dbmod, updater
+    from airsoftcompare.images import thumb_name
+    from airsoftcompare.matching import rebuild_products
+    settings = {"database": str(tmp_path / "a.db")}
+    conn = dbmod.connect(settings["database"])
+    for name in ("Allowed", "NoPhotos"):
+        conn.execute("INSERT INTO shops(name) VALUES (?)", (name,))
+    ids = {r["name"]: r["id"] for r in conn.execute("SELECT id, name FROM shops")}
+    rows = [(ids["NoPhotos"], "https://n/1", "Glock 17 Gen5 GBB", "https://n/img1.jpg"),
+            (ids["Allowed"], "https://a/1", "Glock 17 Gen5 GBB", "https://a/img1.jpg"),
+            (ids["NoPhotos"], "https://n/2", "Hi-Capa 5.1 Gold Match", "https://n/img2.jpg")]
+    for shop_id, url, title, img in rows:
+        conn.execute("INSERT INTO offers(shop_id, url, title, norm_title, price, currency, price_base, in_stock, image, category, active)"
+                     " VALUES (?,?,?,?,1000,'CZK',1000,1,?,'pistols',1)", (shop_id, url, title, title.lower(), img))
+    conn.commit()
+    thumbs = tmp_path / "thumbs"; thumbs.mkdir()
+    for img in ("https://n/img1.jpg", "https://n/img2.jpg", "https://a/img1.jpg"):
+        (thumbs / thumb_name(img)).write_bytes(b"x")
+    updater._drop_unlicensed_photos(conn, [{"name": "Allowed"}, {"name": "NoPhotos", "photos": False}], settings)
+    rebuild_products(conn, 90)
+    images = {r["title"]: r["image"] for r in conn.execute("SELECT title, image FROM products")}
+    assert images["Glock 17 Gen5 GBB"] == "https://a/img1.jpg"
+    assert images["Hi-Capa 5.1 Gold Match"] is None
+    assert not (thumbs / thumb_name("https://n/img1.jpg")).exists() and not (thumbs / thumb_name("https://n/img2.jpg")).exists()
+    assert (thumbs / thumb_name("https://a/img1.jpg")).exists()

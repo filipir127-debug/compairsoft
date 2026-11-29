@@ -75,6 +75,7 @@ shops:
     shipping: {from: 64}   # GLS výdejní místo; free-shipping limit not known yet; checked 28.11.2026
 
   - name: Army Airsoft
+    photos: false   # terms: no use of their pictures without written permission (asked)
     url: https://www.army-airsoft.cz
     type: sitemap
     exclude: '/(znacka|blog|clanky|kontakt|kosik|obchodni-podminky)/'
@@ -97,6 +98,7 @@ shops:
     shipping: {from: 93}   # DPD výdejní místo; checked 28.11.2026
 
   - name: Colosus                 # also sells bows, knives, swords – those land in "Other"
+    photos: false   # terms: no use of their pictures without written permission (asked)
     url: https://www.colosus.cz
     type: sitemap
     exclude: 'obchodni-podminky|/zeta/'
@@ -111,6 +113,7 @@ shops:
     shipping: {from: 164}   # Zásilkovna / DPD výdejní místo; checked 28.11.2026
 
   - name: Novritsch EU
+    photos: false   # terms: no use of their pictures without written permission (asked)
     url: https://eu.novritsch.com
     type: sitemap
     include: '/product/'
