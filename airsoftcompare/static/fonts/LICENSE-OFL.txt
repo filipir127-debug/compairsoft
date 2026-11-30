@@ -1,7 +1,10 @@
 ===== Barlow
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
-Modified for CompAirsoft (barlow-400/500/600/700-latin.woff2): the dots of i and j are raised and slightly
-smaller, so i does not read as l at small sizes. Everything else is unchanged.
+Modified for CompAirsoft (barlow-400/500/600/700.woff2): the dots of i and j are raised and slightly
+smaller, so i does not read as l at small sizes.
+All fonts here (Barlow, Barlow Condensed, Saira Stencil One, JetBrains Mono) are cut down to basic Latin
+plus Latin Extended-A, with Google Fonts' latin and latin-ext files merged into one file per weight
+(JetBrains Mono, a variable font, keeps a separate -ext file). Glyph shapes are otherwise unchanged.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

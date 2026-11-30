@@ -247,10 +247,12 @@ def boot_scripts(init_js: str, version: str, adsense: str | None, analytics: str
     """The inline <head> and end-of-<body> scripts used with AdSense: the head one is static/init.js
     (theme and language before the first paint) plus the AdSense loader, the body one loads the app."""
     head = init_js.strip()
-    if adsense:
-        head += ("\n(function () { var s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous';\n"
-                 f"  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={adsense}';\n"
-                 "  document.head.appendChild(s); })();")
+    if adsense:  # Google's ad script waits until the page has loaded, so it doesn't compete with our own
+        #          files for the network and the main thread (app.js queues the ad slots until then)
+        head += ("\n(function () { function ads() { var s = document.createElement('script'); s.async = true;\n"
+                 f"  s.crossOrigin = 'anonymous'; s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={adsense}';\n"
+                 "  document.head.appendChild(s); }\n"
+                 "  addEventListener('load', function () { setTimeout(ads, 0); }, { once: true }); })();")
     if analytics:  # Cloudflare Web Analytics: under 'strict-dynamic' only a script our code loads may run
         head += ("\n(function () { var s = document.createElement('script'); s.defer = true;\n"
                  "  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';\n"
@@ -318,6 +320,23 @@ def czech_shell(html: str, words: dict[str, str], names: dict[str, str]) -> str:
         cs = words.get(m.group(2))
         return re.sub(r'placeholder="[^"]*"', f'placeholder="{escape(cs)}"', m.group(0)) if cs else m.group(0)
     return re.sub(r'(<input\b[^>]*\bdata-i18n-ph=")([^"]+)("[^>]*>)', ph, html)
+
+
+def minify_js(js: str) -> str:
+    """A cautious shrink of the app's script: indentation, blank lines and whole-line // comments go.
+    Lines are never joined, and lines inside a multi-line `template` are kept as they are. If the
+    backticks don't pair up (something this simple reader can't follow), the script is left unchanged."""
+    out, inside = [], False
+    for line in js.split("\n"):
+        if inside:
+            out.append(line)
+        else:
+            t = line.strip()
+            if t and not t.startswith("//"):
+                out.append(t)
+        if line.replace("\\`", "").count("`") % 2:
+            inside = not inside
+    return js if inside else "\n".join(out) + "\n"
 
 
 def site_css(css: str, version: str) -> str:
@@ -570,8 +589,9 @@ def export_site(cfg: dict, out: str | Path) -> None:
         f = thumbs / thumb_name(url) if url else None
         return f if f and f.exists() else None
     promo_paths = export_promo(env, out, site, products, offers, history, shop_name, cards, thumb_of)
-    for asset in ("app.js", "init.js", "LICENSE-Lucide.txt", "camo-light.svg", "camo-dark.svg"):
+    for asset in ("init.js", "LICENSE-Lucide.txt", "camo-light.svg", "camo-dark.svg"):
         shutil.copy(HERE / "static" / asset, out / "static" / asset)
+    (out / "static" / "app.js").write_text(minify_js((HERE / "static" / "app.js").read_text(encoding="utf-8")), encoding="utf-8")
     (out / "static" / "style.css").write_text(site_css((HERE / "static" / "style.css").read_text(encoding="utf-8"), version), encoding="utf-8")
     for sprite in ("icons.svg", "illustrations.svg"):  # referenced as /static/<file>?v=…#id
         shutil.copy(HERE / "site" / sprite, out / "static" / sprite)

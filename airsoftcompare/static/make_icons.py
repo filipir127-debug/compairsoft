@@ -26,8 +26,7 @@ FAVICON = (f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect w
            f"{CROSSHAIR.replace(chr(34), chr(39))}</g></svg>")
 
 FONT_FACES = "".join(
-    f'@font-face{{font-family:"{fam}";font-weight:{w};src:url(/static/fonts/{file}-latin.woff2)}}'
-    f'@font-face{{font-family:"{fam}";font-weight:{w};src:url(/static/fonts/{file}-latin-ext.woff2);unicode-range:U+0100-024F}}'
+    f'@font-face{{font-family:"{fam}";font-weight:{w};src:url(/static/fonts/{file}.woff2)}}'
     for fam, w, file in [("Barlow", 500, "barlow-500"), ("Barlow Condensed", 800, "barlow-condensed-800"),
                          ("Saira Stencil One", 400, "saira-stencil-one-400"), ("JetBrains Mono", 500, "jetbrains-mono-var")])
 

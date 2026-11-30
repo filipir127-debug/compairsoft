@@ -810,8 +810,8 @@ def test_published_css_is_minified_and_versions_the_camo():
     assert "url(camo-light.svg?v=202611291200)" in css and "note" not in css
     assert ".top-nav :is(a,b)>i{width: calc(100% - 2px)}" in css     # the space before :is() keeps its meaning
     assert 'content: "● "' in css
-    css2 = site_css('@font-face { src: url("/static/fonts/barlow-400-latin.woff2") format("woff2"); }', "7")
-    assert 'url("/static/fonts/barlow-400-latin.woff2?v=7")' in css2
+    css2 = site_css('@font-face { src: url("/static/fonts/barlow-400.woff2") format("woff2"); }', "7")
+    assert 'url("/static/fonts/barlow-400.woff2?v=7")' in css2
 
 
 def test_sitemap_lists_pages_not_photos_and_reports_misses():
@@ -1049,3 +1049,17 @@ def test_cloudflare_analytics_loads_from_the_boot_script():
     head, _ = boot_scripts("/*init*/", "1", "ca-pub-1234567890", "e474e7a9ee6043febb95372dfc016a75")
     assert "static.cloudflareinsights.com/beacon.min.js" in head and '"token": "e474e7a9ee6043febb95372dfc016a75"' in head
     assert "cloudflareinsights" not in boot_scripts("/*init*/", "1", "ca-pub-1234567890")[0]
+
+
+def test_ad_script_waits_for_page_load():
+    from airsoftcompare.export import boot_scripts
+    head, _ = boot_scripts("/*init*/", "1", "ca-pub-1234567890")
+    load_at = head.index("addEventListener('load'")
+    assert head.index("function ads()") < head.index("adsbygoogle.js") < load_at
+
+
+def test_minify_js_keeps_templates_and_code_lines():
+    from airsoftcompare.export import minify_js
+    js = "  // note\n\n  const a = 1;  // stays\n  const h = `<div>\n    // not a comment\n\n  </div>`;\n    f(a);\n"
+    assert minify_js(js) == "const a = 1;  // stays\nconst h = `<div>\n    // not a comment\n\n  </div>`;\nf(a);\n"
+    assert minify_js("const s = `open\n  x\n") == "const s = `open\n  x\n"   # unpaired backtick: left as is
