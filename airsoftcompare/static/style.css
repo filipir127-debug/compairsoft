@@ -781,3 +781,10 @@ h2.sec-title:not(.sec-head .sec-title) { border-bottom: 2px solid var(--ink); pa
   .pd-actions { width: 100%; } .pd-actions .btn-big { flex: 1; width: auto; }
   .saved-n { position: absolute; top: 0; right: -2px; min-width: 16px; height: 16px; font-size: 10px; }
 }
+/* Ad spots (Google AdSense): labelled, full width in the product grid; an empty spot collapses */
+.ad { margin: 18px 0; }
+.grid > .ad { grid-column: 1 / -1; margin: 4px 0; }
+.ad .adsbygoogle { display: block; }
+.ad-label { display: block; font: 500 10.5px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.ad:has(ins[data-ad-status="unfilled"]) { display: none; }
+.ad:not(:has(ins[data-ad-status="filled"])) .ad-label { visibility: hidden; }

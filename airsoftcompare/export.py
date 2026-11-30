@@ -510,7 +510,8 @@ def export_site(cfg: dict, out: str | Path) -> None:
             "config": json.dumps({"cats": CATEGORIES, "groups": GROUPS, "groupOf": GROUP_OF, "icons": GROUP_ICONS,
                                   "currency": settings["base_currency"], "contact": _scramble(settings.get("contact_email") or ""),
                                   "site": site_url, "alerts": bool(settings.get("price_alerts")),
-                                  "ads": bool(settings.get("adsense_client"))},
+                                  "ads": bool(settings.get("adsense_client")), "adClient": settings.get("adsense_client") or "",
+                                  "adSlots": {k: str(v) for k, v in (settings.get("adsense_slots") or {}).items()}},
                                  ensure_ascii=False).replace("</", "<\\/")}
     cs_words, cs_names = app_czech()
     site["CS_NAMES"] = cs_names

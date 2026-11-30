@@ -10,7 +10,7 @@
   // ---------------------------------------------------------------- translations
   const T = {
     en: {
-      "cookies": "Cookie settings", "offersOf": "offers out of {total}", "offersOf.one": "offer out of {total}", "nav.saved": "Saved", "save.add": "Save", "save.remove": "Remove from saved", "save.saved": "Saved", "saved.title": "Saved products", "saved.empty": "Nothing saved yet. Click the bookmark on any product and you'll find it here with its current price.", "saved.note": "Saved only in this browser. Prices are updated several times a day.", "saved.gone": "Some saved products are no longer listed and were removed.", "search.ph": "Search guns, magazines, red dots…", "search.btn": "Search", "nav.shops": "Shops", loading: "Loading…",
+      "ad": "Advertisement", "cookies": "Cookie settings", "offersOf": "offers out of {total}", "offersOf.one": "offer out of {total}", "nav.saved": "Saved", "save.add": "Save", "save.remove": "Remove from saved", "save.saved": "Saved", "saved.title": "Saved products", "saved.empty": "Nothing saved yet. Click the bookmark on any product and you'll find it here with its current price.", "saved.note": "Saved only in this browser. Prices are updated several times a day.", "saved.gone": "Some saved products are no longer listed and were removed.", "search.ph": "Search guns, magazines, red dots…", "search.btn": "Search", "nav.shops": "Shops", loading: "Loading…",
       "foot.about": "Tired of going to each individual site to check where prices are better? Now you don't have to!\nEverything at one place.", "foot.browse": "Browse", "foot.know": "Good to know",
       "foot.photos": "Product photos © the shops listed.", "foot.disclaimer": "Prices are read from each shop's public feed or product pages and may be out of date. Always check the shop before buying.",
       updated: "Prices last updated {d}.", all: "All products", "sec.most": "Compared in the most shops", "sec.diff": "Biggest price differences",
@@ -39,7 +39,7 @@
       "theme": "Dark / light mode", lang: "Language", privacy: "Privacy", about: "About & contact", deals: "Deals of the week", cheapestPicks: "Cheapest picks", onlyDiscount: "Discounted 10 % or more", soldIn2: "Sold in 2+ shops", availAll: "All products", availStock: "In stock anywhere", moreN: "{n} more", lessBtn: "Show less", priceUpTo: "Up to {v}", removeAll: "Clear all", origName: "Original name", ratesNote: "Prices in {c} are converted from CZK at the Czech National Bank rate of {d}.", zoom: "Show the original photo", showEmail: "Show email address",
     },
     cs: {
-      "cookies": "Nastavení cookies", "offersOf": "nabídek z {total}", "offersOf.one": "nabídka z {total}", "offersOf.few": "nabídky z {total}", "nav.saved": "Uložené", "save.add": "Uložit", "save.remove": "Odebrat z uložených", "save.saved": "Uloženo", "saved.title": "Uložené produkty", "saved.empty": "Zatím nemáte nic uloženo. U produktu klikněte na záložku a najdete ho tady i s aktuální cenou.", "saved.note": "Uloženo jen v tomto prohlížeči. Ceny se aktualizují několikrát denně.", "saved.gone": "Některé uložené produkty už nejsou v nabídce, a tak byly odebrány.", "search.ph": "Hledat zbraně, zásobníky, kolimátory…", "search.btn": "Hledat", "nav.shops": "Obchody", loading: "Načítání…",
+      "ad": "Reklama", "cookies": "Nastavení cookies", "offersOf": "nabídek z {total}", "offersOf.one": "nabídka z {total}", "offersOf.few": "nabídky z {total}", "nav.saved": "Uložené", "save.add": "Uložit", "save.remove": "Odebrat z uložených", "save.saved": "Uloženo", "saved.title": "Uložené produkty", "saved.empty": "Zatím nemáte nic uloženo. U produktu klikněte na záložku a najdete ho tady i s aktuální cenou.", "saved.note": "Uloženo jen v tomto prohlížeči. Ceny se aktualizují několikrát denně.", "saved.gone": "Některé uložené produkty už nejsou v nabídce, a tak byly odebrány.", "search.ph": "Hledat zbraně, zásobníky, kolimátory…", "search.btn": "Hledat", "nav.shops": "Obchody", loading: "Načítání…",
       "foot.about": "Už vás nebaví procházet každý obchod zvlášť, abyste zjistili, kde je to levnější? Teď už nemusíte!\nVšechno na jednom místě.", "foot.browse": "Procházet", "foot.know": "Dobré vědět",
       "foot.photos": "Fotky produktů © uvedené obchody.", "foot.disclaimer": "Ceny čteme z veřejných feedů a stránek obchodů a nemusí být aktuální. Před nákupem vždy ověřte cenu v obchodě.",
       updated: "Ceny naposledy aktualizovány {d}.", all: "Všechny produkty", "sec.most": "Porovnáno v nejvíce obchodech", "sec.diff": "Největší rozdíly v cenách",
@@ -68,7 +68,7 @@
       "theme": "Tmavý / světlý režim", lang: "Jazyk", privacy: "Ochrana soukromí", about: "O nás a kontakt", deals: "Slevy týdne", cheapestPicks: "Nejlevnější", onlyDiscount: "Se slevou 10 % a více", soldIn2: "Prodáváno ve 2+ obchodech", availAll: "Všechno zboží", availStock: "Skladem kdekoliv", moreN: "Dalších {n}", lessBtn: "Zobrazit méně", priceUpTo: "Do {v}", removeAll: "Zrušit vše", origName: "Původní název", ratesNote: "Ceny v {c} jsou přepočtené z Kč kurzem ČNB ze dne {d}.", zoom: "Zobrazit původní fotku", showEmail: "Zobrazit e-mail",
     },
     sk: {
-      "cookies": "Nastavenia cookies", "offersOf": "ponúk z {total}", "offersOf.one": "ponuka z {total}", "offersOf.few": "ponuky z {total}", "nav.saved": "Uložené", "save.add": "Uložiť", "save.remove": "Odobrať z uložených", "save.saved": "Uložené", "saved.title": "Uložené produkty", "saved.empty": "Zatiaľ nemáte nič uložené. Pri produkte kliknite na záložku a nájdete ho tu aj s aktuálnou cenou.", "saved.note": "Uložené len v tomto prehliadači. Ceny sa aktualizujú niekoľkokrát denne.", "saved.gone": "Niektoré uložené produkty už nie sú v ponuke, a tak boli odobrané.", "search.ph": "Hľadať zbrane, zásobníky, kolimátory…", "search.btn": "Hľadať", "nav.shops": "Obchody", loading: "Načítava sa…",
+      "ad": "Reklama", "cookies": "Nastavenia cookies", "offersOf": "ponúk z {total}", "offersOf.one": "ponuka z {total}", "offersOf.few": "ponuky z {total}", "nav.saved": "Uložené", "save.add": "Uložiť", "save.remove": "Odobrať z uložených", "save.saved": "Uložené", "saved.title": "Uložené produkty", "saved.empty": "Zatiaľ nemáte nič uložené. Pri produkte kliknite na záložku a nájdete ho tu aj s aktuálnou cenou.", "saved.note": "Uložené len v tomto prehliadači. Ceny sa aktualizujú niekoľkokrát denne.", "saved.gone": "Niektoré uložené produkty už nie sú v ponuke, a tak boli odobrané.", "search.ph": "Hľadať zbrane, zásobníky, kolimátory…", "search.btn": "Hľadať", "nav.shops": "Obchody", loading: "Načítava sa…",
       "foot.about": "Už vás nebaví prechádzať každý obchod zvlášť, aby ste zistili, kde je to lacnejšie? Teraz už nemusíte!\nVšetko na jednom mieste.", "foot.browse": "Prehliadať", "foot.know": "Dobré vedieť",
       "foot.photos": "Fotky produktov © uvedené obchody.", "foot.disclaimer": "Ceny čítame z verejných feedov a stránok obchodov a nemusia byť aktuálne. Pred nákupom vždy overte cenu v obchode.",
       updated: "Ceny naposledy aktualizované {d}.", all: "Všetky produkty", "sec.most": "Porovnané v najviac obchodoch", "sec.diff": "Najväčšie rozdiely v cenách",
@@ -97,7 +97,7 @@
       "theme": "Tmavý / svetlý režim", lang: "Jazyk", privacy: "Ochrana súkromia", about: "O nás a kontakt", deals: "Zľavy týždňa", cheapestPicks: "Najlacnejšie", onlyDiscount: "So zľavou 10 % a viac", soldIn2: "Predávané v 2+ obchodoch", availAll: "Všetok tovar", availStock: "Skladom kdekoľvek", moreN: "Ďalších {n}", lessBtn: "Zobraziť menej", priceUpTo: "Do {v}", removeAll: "Zrušiť všetko", origName: "Pôvodný názov", ratesNote: "Ceny v {c} sú prepočítané z Kč kurzom ČNB zo dňa {d}.", zoom: "Zobraziť pôvodnú fotku", showEmail: "Zobraziť e-mail",
     },
     de: {
-      "cookies": "Cookie-Einstellungen", "offersOf": "Angebote von {total}", "offersOf.one": "Angebot von {total}", "nav.saved": "Merkliste", "save.add": "Merken", "save.remove": "Von der Merkliste entfernen", "save.saved": "Gemerkt", "saved.title": "Merkliste", "saved.empty": "Noch nichts gemerkt. Klicke bei einem Produkt auf das Lesezeichen, dann findest du es hier mit aktuellem Preis.", "saved.note": "Nur in diesem Browser gespeichert. Die Preise werden mehrmals täglich aktualisiert.", "saved.gone": "Einige gemerkte Produkte gibt es nicht mehr; sie wurden entfernt.", "search.ph": "Waffen, Magazine, Red Dots suchen…", "search.btn": "Suchen", "nav.shops": "Shops", loading: "Wird geladen…",
+      "ad": "Anzeige", "cookies": "Cookie-Einstellungen", "offersOf": "Angebote von {total}", "offersOf.one": "Angebot von {total}", "nav.saved": "Merkliste", "save.add": "Merken", "save.remove": "Von der Merkliste entfernen", "save.saved": "Gemerkt", "saved.title": "Merkliste", "saved.empty": "Noch nichts gemerkt. Klicke bei einem Produkt auf das Lesezeichen, dann findest du es hier mit aktuellem Preis.", "saved.note": "Nur in diesem Browser gespeichert. Die Preise werden mehrmals täglich aktualisiert.", "saved.gone": "Einige gemerkte Produkte gibt es nicht mehr; sie wurden entfernt.", "search.ph": "Waffen, Magazine, Red Dots suchen…", "search.btn": "Suchen", "nav.shops": "Shops", loading: "Wird geladen…",
       "foot.about": "Keine Lust mehr, jeden Shop einzeln zu besuchen, um zu sehen, wo es günstiger ist? Das musst du jetzt nicht mehr!\nAlles an einem Ort.", "foot.browse": "Stöbern", "foot.know": "Gut zu wissen",
       "foot.photos": "Produktfotos © die genannten Shops.", "foot.disclaimer": "Die Preise stammen aus öffentlichen Feeds und Produktseiten der Shops und können veraltet sein. Bitte vor dem Kauf im Shop prüfen.",
       updated: "Preise zuletzt aktualisiert am {d}.", all: "Alle Produkte", "sec.most": "In den meisten Shops verglichen", "sec.diff": "Größte Preisunterschiede",
@@ -288,6 +288,16 @@
     else if (CARDS.has(id)) saved = [snap(CARDS.get(id)), ...saved].slice(0, SAVED_MAX);
     writeSaved(); markSaveButtons(id);
   }, true);
+  // Ads (Google AdSense): one spot between product rows on lists, one under the price comparison. A spot
+  // Google leaves empty (no ad, or no consent yet decided) collapses through CSS.
+  const AD_SLOTS = SITE.adSlots || {};
+  const adBox = (where) => (SITE.ads && /^\d{6,15}$/.test(AD_SLOTS[where] || "")) ? `<div class="ad ad-${where}"><span class="ad-label">${t("ad")}</span>
+      <ins class="adsbygoogle" data-ad-client="${esc(SITE.adClient)}" data-ad-slot="${AD_SLOTS[where]}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>` : "";
+  function fillAds() {
+    document.querySelectorAll("ins.adsbygoogle:not([data-adsbygoogle-status])").forEach(() => {
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) { /* blocked or not loaded */ }
+    });
+  }
   document.addEventListener("click", (e) => {  // "Cookie settings": Google's consent dialog, to change or withdraw consent
     if (!e.target.closest("[data-consent]")) return;
     e.preventDefault();
@@ -714,12 +724,13 @@
         ${chips.length ? `<div class="chips">${chips.map(([l, over]) => `<a class="chip" href="${url(over)}">${l} ${icon("x")}</a>`).join("")}<a class="chip-clear" href="${catHref(c)}">${t("removeAll")}</a></div>` : ""}
         <div class="count">${nprod(total)}</div>
         <nav class="sort-tabs">${["relevance", "price_asc", "price_desc", "savings", "name"].map((k) => `<a href="${url({ sort: k, page: "" })}" class="${sort === k ? "on" : ""}">${t("sort." + k)}</a>`).join("")}</nav>
-        ${total ? `<div class="grid">${shown.map(card).join("")}</div>` : `<div class="empty">${t("nothing")}</div>`}
+        ${total ? `<div class="grid">${shown.map((x, i) => card(x, i) + (i === 11 && shown.length > 12 ? adBox("list") : "")).join("")}</div>` : `<div class="empty">${t("nothing")}</div>`}
         ${pages > 1 ? `<nav class="pager" aria-label="${t("pageOf", { p: page, n: pages })}">${page > 1 ? `<a class="pg-step" href="${url({ page: page - 1 })}">${t("prev")}</a>` : ""}
           ${pageNumbers(page, pages).map((n) => n === 0 ? `<span class="pg-gap">…</span>` : n === page ? `<span class="pg on" aria-current="page">${n}</span>`
             : `<a class="pg" href="${url({ page: n === 1 ? "" : n })}">${n}</a>`).join("")}
           ${page < pages ? `<a class="pg-step" href="${url({ page: page + 1 })}">${t("next")}</a>` : ""}</nav>` : ""}
       </section></div>`;
+    fillAds();
     rangeSliders(app);
   }
 
@@ -971,8 +982,10 @@
             <div class="pd-actions"><a class="btn btn-big" href="#offers">${live.length === 1 ? t("compareOffer") : t("compareOffers", { n: live.length })}</a>${saveBtn(id, true)}</div></div>
           ${watchBox(p)}</div></section>
       <h2 class="sec-title" id="offers">${t("priceCmp")}</h2><div class="offers">${offers}</div>
+      ${adBox("product")}
       ${chart(d.hist)}
       ${row(t("similar"), `/?cat=${p.c}`, d.sim)}`;
+    fillAds();
   }
 
   // ---------------------------------------------------------------- saved products
