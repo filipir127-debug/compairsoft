@@ -657,8 +657,9 @@ def export_site(cfg: dict, out: str | Path) -> None:
         # Obfuscation are switched off for the zone (they insert inline scripts the CSP above blocks), so
         # HTML may be compressed; it used to carry "no-transform", which also stopped compression.
         # The photo servers are connected to early: one Link header (also sent as Early Hints) on pages only,
-        # not <link> tags as well, which made browsers see each one twice.
-        + "".join(f"{path}\n  Cache-Control: public, max-age=0, must-revalidate\n{preconnect}"
+        # not <link> tags as well, which made browsers see each one twice. Not on /index.html: the home page
+        # matches "/" too, and Pages would send the header once per matching rule.
+        + "".join(f"{path}\n  Cache-Control: public, max-age=0, must-revalidate\n{'' if path == '/index.html' else preconnect}"
                   for path in ("/", "/index.html", "/product", "/product/*", "/shops", "/privacy", "/about", "/404.html",
                                "/slevy", "/nejlevnejsi", "/nejlevnejsi/", "/nejlevnejsi/*"))
         + "/data/*\n  Cache-Control: public, max-age=600\n"
