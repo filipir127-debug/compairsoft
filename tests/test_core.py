@@ -195,12 +195,12 @@ def test_parse_cnb_rates():
     ("Airsoftová pistole CZ 75 SP-01 Shadow - CO2, GNB, ASG", "pistols"),
     ("Airsoft sniper MB4405D + optika a dvojnožka - černá - WELL", "snipers"),
     ("G&G Airsoftová zbraň CM16 SRL, Sportline, elektronická spoušť", "guns"),
-    ("Fleece čepice Pískova - MFH Maskáče", "clothing"),
+    ("Fleece čepice Pískova - MFH Maskáče", "hats"),
     ("Zásobníková Molle sumka pro 2x pistole - VZ.95, MFH", "pouches"),
     ("Ocelová kuličková ložiska 7mm, AirsoftPro", "parts"),
     ("Pouzdro Blackhawk SERPA CQC pro Glock 17", "holsters"),
     ("Pouzdro na pušku Gamo 130cm černo-zelené", "pouches"),
-    ("Boty Sniper Pro s YKK zipem - Coyote", "clothing"),
+    ("Boty Sniper Pro s YKK zipem - Coyote", "boots"),
     ("Taktické rukavice Fast Fit® - Coyote Brown, Mechanix", "gloves"),
     ("PMR M24-S, set, Midland", "comms"),
     ("SSG96 Trigger Box", "parts"),
@@ -928,3 +928,19 @@ def test_adsense_strict_csp_matches_the_inline_scripts(tmp_path):
             assert "'sha256-%s'" % base64.b64encode(hashlib.sha256(code.encode()).digest()).decode() in csp, page
         assert "data-consent" in html
     assert "'strict-dynamic'" in csp and "script-src 'self'" not in csp
+
+
+@pytest.mark.parametrize("title,expected", [
+    ("Čepice BDU ripstop Černá - Mil-tec", "hats"), ("Boonie hat with velcro", "hats"),
+    ("Kukla Balaclava - černá", "balaclavas"), ("Šátek SHEMAG palestina černo/bílá", "scarves"), ("Nákrčník termo", "scarves"),
+    ("Tričko Tactical TopCool Lite - olivové", "shirts"), ("Combat shirt Gen3 Multicam", "shirts"),
+    ("Nášivka na suchý zip 3D Zombie", "patches"), ("Odznak Český lev - zlatý", "patches"),
+    ("Mikina s kapucí - černá", "hoodies"), ("Fleece bunda Combat - VZ.95", "jackets"), ("MFH US NAVY Pea Coat", "jackets"),
+    ("Hejkal Ghillie oblek - woodland", "ghillie"), ("Taktické boty Lowa ZEPHYR MK2 GTX", "boots"), ("Tenisky NEXO Low", "boots"),
+    ("Kalhoty s nášivkami", "trousers"), ("Kraťasy Urban Tactical Shorts", "shorts"),
+    ("Ponožky bavlněné do kanad", "clothing"), ("Nákoleníky Černé - Mil-tec", "clothing"), ("Bojová uniforma Multicam", "clothing"),
+    ("Begadi Picatinny Rear & Front Sight Bundle", "other"), ("Replacement cap for Begadi ECO grenade dummy", "grenades"),
+])
+def test_clothing_subcategories(title, expected):
+    from airsoftcompare.categories import categorize
+    assert categorize(title) == expected

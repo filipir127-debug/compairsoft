@@ -273,6 +273,8 @@ CATEGORY_PARAMS: dict[str, list[str]] = {
     "helmets": ["helmpart*", "htype*", "size"],
     "gloves": ["size*", "fingers*", "knuckle"],
     "clothing": ["ctype*", "size*", "shoe"],
+    "hats": ["size*"], "balaclavas": ["size"], "scarves": [], "shirts": ["size*"], "patches": [], "hoodies": ["size*"],
+    "jackets": ["size*"], "ghillie": ["size*"], "boots": ["shoe*"], "trousers": ["size*"], "shorts": ["size*"],
     "comms": ["commtype*", "rconn*", "bluetooth", "earpro"],
     "food": ["foodtype*", "grams*", "veg"],
     "melee": ["meleetype*", "folding"],
@@ -285,7 +287,7 @@ CATEGORY_PARAMS: dict[str, list[str]] = {
 GROUP_BASIC: dict[str, list[str]] = {
     "weapons": ["power", "platform", "mps"], "ammo": ["cap", "bbw", "gtype"], "sights": ["otype", "ltype", "zoom"],
     "upgrades": ["ptype", "fits", "chem"], "gear": ["vtype", "pouchtype", "molle"], "protection": ["masktype", "lens", "helmpart"],
-    "apparel": ["ctype", "size"], "radios": ["commtype", "rconn"], "food": ["foodtype"], "misc": ["meleetype", "bowtype", "targettype"],
+    "apparel": ["size", "shoe"], "radios": ["commtype", "rconn"], "food": ["foodtype"], "misc": ["meleetype", "bowtype", "targettype"],
 }
 COMMON = ["color"]  # brand and shop are added by the browser from the product data itself
 
@@ -516,7 +518,8 @@ def extract(title: str, category: str, price: float | None = None) -> tuple[list
                                   ("3", r"\b(tribod\w*|3-?bod\w*|3-?point|three ?point)\b")]))
         flag("bungee", r"\b(bungee|pruzn\w*|elasti\w*)\b")
         flag("padded", r"\b(polstr\w*|padded|vycpav\w*)\b")
-    if category in ("vests", "helmets", "gloves", "clothing"):
+    if category in ("vests", "helmets", "gloves", "clothing", "hats", "balaclavas", "shirts", "hoodies", "jackets",
+                    "ghillie", "trousers", "shorts"):
         if m := re.search(SIZE_RX, t):
             s = m.group(1) or m.group(2)
             tag("size", _SIZE_FIX.get(s, s))
@@ -530,8 +533,8 @@ def extract(title: str, category: str, price: float | None = None) -> tuple[list
             ("balaclava", r"\b(kukl\w*|balaclava\w*)\b"), ("headwear", r"\b(cepic\w*|ksiltovk\w*|klobouk\w*|cap|hat|baret\w*|brigadyrk\w*|cepice)\b"),
             ("underwear", r"\b(spodk\w*|boxerk\w*|spodn\w* pradl\w*|underwear)\b"), ("socks", r"\b(ponozk\w*|socks?)\b"),
             ("scarf", r"\b(satek|satk\w*|shemag\w*|sal\b|nakrcnik\w*)\b")]))
-        if "ctype:boots" in tags:
-            num("shoe", r"(?:varianta:?\s*(?:eu\s*)?|vel\.?\s*|eu\s*|velikost\s*)(3[4-9]|4[0-9]|50)(?:[.,]5)?\b", 34, 50)
+    if category == "boots" or (category == "clothing" and "ctype:boots" in tags):
+        num("shoe", r"(?:varianta:?\s*(?:eu\s*)?|vel\.?\s*|eu\s*|velikost\s*)(3[4-9]|4[0-9]|50)(?:[.,]5)?\b", 34, 50)
     if category == "masks":
         tag("masktype", _first(t, [("accessory", r"\b(obal\w*|pouzdr\w*|nahradn\w*|popruh\w*|montaz\w*|mount|ventilator\w*|fan\b|klips\w*)\b"),
                                    ("full", r"\b(full ?face|celoobliceje\w*|celoobl\w*|celkov\w*)\b"),

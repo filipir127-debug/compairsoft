@@ -243,7 +243,7 @@ def _sha256(text: str) -> str:
     return base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode()
 
 TILE_SUBCATEGORY = {"weapons": "guns", "ammo": "magazines", "sights": "optics", "upgrades": "parts",
-                    "gear": "vests", "protection": "helmets", "apparel": "clothing",
+                    "gear": "vests", "protection": "helmets", "apparel": "jackets",
                     "radios": "comms", "food": "food", "misc": "grenades"}
 
 

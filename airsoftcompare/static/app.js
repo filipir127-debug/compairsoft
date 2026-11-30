@@ -141,7 +141,13 @@
     vests: ["Vests & plate carriers", "Vesty a nosiče plátů", "Vesty a nosiče plátov", "Westen & Plattenträger"], pouches: ["Pouches & bags", "Sumky a tašky", "Sumky a tašky", "Taschen & Rucksäcke"],
     holsters: ["Holsters", "Pouzdra", "Puzdrá", "Holster"], slings: ["Slings", "Popruhy", "Popruhy", "Tragegurte"],
     masks: ["Masks", "Masky", "Masky", "Masken"], eyewear: ["Goggles & glasses", "Brýle", "Okuliare", "Schutzbrillen"], helmets: ["Helmets", "Helmy", "Prilby", "Helme"], gloves: ["Gloves", "Rukavice", "Rukavice", "Handschuhe"],
-    clothing: ["Clothing & boots", "Oblečení a obuv", "Oblečenie a obuv", "Kleidung & Schuhe"],
+    hats: ["Hats & caps", "Čepice a kšiltovky", "Čiapky a šiltovky", "Mützen & Caps"], balaclavas: ["Balaclavas", "Kukly", "Kukly", "Sturmhauben"],
+    scarves: ["Scarves", "Šátky a nákrčníky", "Šatky a nákrčníky", "Tücher & Schals"], shirts: ["Shirts", "Trička a košile", "Tričká a košele", "Shirts & Hemden"],
+    patches: ["Patches", "Nášivky", "Nášivky", "Patches"], hoodies: ["Hoodies", "Mikiny", "Mikiny", "Hoodies & Pullover"],
+    jackets: ["Jackets", "Bundy", "Bundy", "Jacken"], ghillie: ["Ghillie suits", "Hejkalové obleky", "Ghillie obleky", "Ghillie-Anzüge"],
+    boots: ["Boots", "Boty", "Topánky", "Stiefel & Schuhe"], trousers: ["Trousers", "Kalhoty", "Nohavice", "Hosen"],
+    shorts: ["Shorts", "Kraťasy", "Kraťasy", "Shorts"],
+    clothing: ["Others", "Ostatní", "Ostatné", "Sonstiges"],
     comms: ["Radios & headsets", "Vysílačky a headsety", "Vysielačky a headsety", "Funk & Headsets"], grenades: ["Pyro & grenade launchers", "Pyro a granátomety", "Pyro a granátomety", "Pyro & Granatwerfer"],
     food: ["Food", "Jídlo", "Jedlo", "Essen"],
     airguns: ["Airguns", "Vzduchové zbraně", "Vzduchové zbrane", "Luftdruckwaffen"], melee: ["Melee", "Chladné zbraně", "Chladné zbrane", "Nahkampfwaffen"],
@@ -377,6 +383,8 @@
     vests: "gear", pouches: "sub-pouches", holsters: "sub-holsters", slings: "sub-slings",
     masks: "protection-mask", eyewear: "protection-goggles", helmets: "protection", gloves: "protection-glove",
     clothing: "apparel", comms: "radios", food: "food",
+    hats: "sub-hats", balaclavas: "sub-balaclavas", scarves: "sub-scarves", shirts: "sub-shirts", patches: "sub-patches", hoodies: "sub-hoodies",
+    jackets: "sub-jackets", ghillie: "sub-ghillie", boots: "sub-boots", trousers: "sub-trousers", shorts: "sub-shorts",
     melee: "sub-melee", bows: "sub-bows", targets: "sub-targets", magnets: "sub-magnets", books: "sub-books", cables: "sub-cables", other: "misc",
   };
   const ILLU_PICK = Object.fromEntries(Object.entries(ILLU).map(([g, l]) => [g, l[Math.floor(Math.random() * l.length)]]));

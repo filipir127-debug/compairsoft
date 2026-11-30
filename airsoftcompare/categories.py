@@ -40,7 +40,7 @@ RULES: list[tuple[str, str, str, str]] = [
                           r"samoohrev\w*|emergency water|baleni vody)\b"),
     ("parts", "Parts & upgrades", "⚙️", r"\b(hop-?up\w*|gumic\w*|telo|tela|zapadk\w*|miridl\w*|iron ?sight\w*|pist|pistu|pistem|pisty|pazb\w*|predpazb\w*|rukojet\w*|grip\w*|krytk\w*|spoust\w*|dorazec\w*|vack\w*|adapter\w*|podavac\w*|natahovac\w*|ramink\w*|upgrade\w*|ris|rail\w*|lista|listy|lisht\w*|montaz\w*|mount\w*|kabelaz\w*|wiring|stock|handguard|tlumic\w*|suppressor\w*|silencer\w*|flash ?hider\w*|kompenzator\w*|bipod\w*|dvojnoz\w*|udrzb\w*|cistic\w*|cisteni|sprej\w*|olej\w*|silikon\w*|lube|valec\w*|valc\w*|cylinder\w*|dil|dilu|dily|dilem|nahradn\w*|kulis\w*|prepinac\w*|selector\w*|lozisk\w*|bearing\w*|bushing\w*|gearbox\w*|mechabox\w*|piest\w*|piston\w*|pruzin\w*|spring\w*|hlav\w*|barrel\w*|motor\w*|mosfet\w*|gumick\w*|bucking\w*|nozzle\w*|tryska|trysk[yau]\w*|cylind\w*|ozuben\w*|gears?|valve\w*|ventil\w*|tappet\w*|trigger\w*|nub|o-?ring\w*|o-?krouz\w*|krouz\w*|tesnen\w*|gate|hpa engine|polarstar|zaver\w*|zachyt\w*|patk[ay]\w*|usti|klapk\w*|trn|buffer ?tube|cover|magwell|svetlovodn\w*|srouby|sroub\w*|charging handle|handle\w*|musk[ay]|cep|cepy|udernik\w*|licnic\w*)\b"),
     ("grenades", "Pyro & grenade launchers", "💥", r"\b(granat\w*|grenade\w*|min[ay]|pyro\w*|dymovnic\w*|smoke)\b"),
-    ("clothing", "Clothing & boots", "👕", r"\b(nasivk\w*|patch\w*|velcro|morale|kalhot\w*|bluz\w*|uniform\w*|kosil\w*|combat ?(shirt|pants)|pants|jacket\w*|bund\w*|cepic\w*|cap|boot\w*|boty|obuv\w*|ghillie|kuklic\w*|kukl[ay]|balaclava|nakolen\w*|naloketn\w*|knee ?pads?|chranic\w* (kolen|loktu)|mikin\w*|hoodie|satek|satk[ayu]|shemag\w*|klobouk\w*|ksiltovk\w*|trick[oa]|triko|t-?shirt|shirt|spodk\w*|ponozk\w*|kombinez\w*|natelnik\w*|brigadyrk\w*|hejkal\w*|oblek\w*)\b"),
+    ("clothing", "Clothing & boots", "👕", r"\b(nasivk\w*|patch\w*|velcro|morale|kalhot\w*|bluz\w*|uniform\w*|kosil\w*|combat ?(shirt|pants)|pants|jacket\w*|bund(?!l)\w*|cepic\w*|(?<!replacement )(?<!end )(?<!dust )(?<!lens )cap|boot\w*|boty|obuv\w*|ghillie|kuklic\w*|kukl[ay]|balaclava|nakolen\w*|naloketn\w*|knee ?pads?|chranic\w* (kolen|loktu)|mikin\w*|hoodie|satek|satk[ayu]|shemag\w*|klobouk\w*|ksiltovk\w*|trick[oa]|triko|t-?shirt|shirt|spodk\w*|ponozk\w*|kombinez\w*|natelnik\w*|brigadyrk\w*|hejkal\w*|oblek\w*)\b"),
     ("pistols", "Pistols", "🔫", r"\b(pistol\w*|revolver\w*)\b"),
     ("snipers", "Snipers", "🎯", r"\b(sniper\w*|odstrelov\w*|bolt ?action)\b"),
     ("shotguns", "Shotguns", "💨", r"\b(brokovnic\w*|shotgun\w*)\b"),
@@ -78,6 +78,34 @@ WEAK: list[tuple[str, str]] = [
 
 CATEGORIES = {slug: (label, icon) for slug, label, icon, _ in RULES if slug != "other"}
 CATEGORIES["smgs"] = ("SMGs", "🔫")  # split off "guns" after matching, see _SMG
+
+# Clothing is matched as one category ("clothing" above), then split by what the name calls it.
+# The head of the name decides: in Czech the first such word, in English the last ("Fleece jacket").
+CLOTHING_TYPES: list[tuple[str, str, str, str]] = [
+    ("hats", "Hats & caps", "🧢", r"\b(cepic\w*|cepice|ksiltovk\w*|siltovk\w*|klobouk\w*|kulich\w*|ciapk\w*|baret\w*|brigadyrk\w*|"
+                                  r"(?<!replacement )(?<!end )(?<!dust )(?<!lens )caps?|hat|hats|beanie\w*|boonie\w*|mutze\w*|muetze\w*|kappe)\b"),
+    ("balaclavas", "Balaclavas", "🥷", r"\b(kukl\w*|balaclava\w*|sturmhaube\w*)\b"),
+    ("scarves", "Scarves", "🧣", r"\b(satek|satk\w*|shemag\w*|nakrcnik\w*|nakrcnik|scarf\w*|scarves|bandan\w*|snood|neck ?gaiter\w*|"
+                                 r"halstuch\w*|schal|tube ?scarf)\b"),
+    ("shirts", "Shirts", "👕", r"\b(trick\w*|triko|t-?shirt\w*|shirt\w*|kosil\w*|bluz\w*|polo|polokosil\w*|natelnik\w*|tilk[oa]|tank ?top|ubacs|hemd\w*)\b"),
+    ("patches", "Patches", "🎖️", r"\b(nasivk\w*|patch\w*|velcro|morale|odznak\w*|krevni skupin\w*|aufnaher\w*|abzeichen)\b"),
+    ("hoodies", "Hoodies", "🧥", r"\b(mikin\w*|hoodie\w*|hoody|sweatshirt\w*|pullover\w*|svetr\w*|sveter\w*|kapuzen\w*)\b"),
+    ("jackets", "Jackets", "🧥", r"\b(bund(?!l)\w*|jacket\w*|jacke\w*|parka\w*|softshell\w*|vetrovk\w*|kabat\w*|coat|smock\w*|anorak\w*)\b"),
+    ("ghillie", "Ghillie suits", "🌿", r"\b(ghillie|hejkal\w*|maskovac\w* oblek\w*|tarnanzug\w*)\b"),
+    ("boots", "Boots", "🥾", r"\b(boty|bot|botama|obuv\w*|boot\w*|kanad\w*|stiefel\w*|schuh\w*|shoes?|sneaker\w*|tenisk\w*|zabk[ay]|polobotk\w*|topank\w*|cizm\w*)\b"),
+    ("trousers", "Trousers", "👖", r"\b(kalhot\w*|nohavic\w*|pants|trousers?|jeans|riflov\w*)\b"),
+    ("shorts", "Shorts", "🩳", r"\b(shorts?|kratas\w*|sortk\w*|kratk\w* kalhot\w*|kratk\w* nohavic\w*|bermud\w*)\b"),
+    # not a subcategory of its own: these stay in "other clothing" even when the rest names boots etc.
+    ("clothing", "Other clothing", "👕", r"\b(ponozk\w*|socks?|spodk\w*|boxerk\w*|uniform\w*|kombinez\w*|nakolen\w*|naloket\w*|kolenn\w*|loketn\w*|"
+                                         r"knee ?pads?|elbow ?pads?|chranic\w* (kolen|loktu))\b"),
+]
+for _slug, _label, _icon, _ in CLOTHING_TYPES:
+    if _slug != "clothing":
+        CATEGORIES[_slug] = (_label, _icon)
+# Every word of a clothing type also makes a product clothing in the first place ("Kraťasy …").
+RULES = [(slug, label, icon, rx if slug != "clothing" else "|".join([rx, *(r for _, _, _, r in CLOTHING_TYPES)]))
+         for slug, label, icon, rx in RULES]
+CATEGORIES["clothing"] = ("Other clothing", "👕")  # what is clothing but none of the above (knee pads, uniforms, socks…)
 CATEGORIES["other"] = ("Other", "🧩")
 
 # Top-level groups shown in the menu; each opens into its subcategories.
@@ -88,7 +116,7 @@ GROUPS: dict[str, tuple[str, str, list[str]]] = {
     "upgrades": ("Parts & accessories", "⚙️", ["parts", "batteries", "chargers"]),
     "gear": ("Tactical gear", "🦺", ["vests", "pouches", "holsters", "slings"]),
     "protection": ("Protection", "🥽", ["masks", "eyewear", "helmets", "gloves"]),
-    "apparel": ("Clothing & boots", "👕", ["clothing"]),
+    "apparel": ("Clothing & boots", "👕", [*(slug for slug, _, _, _ in CLOTHING_TYPES if slug != "clothing"), "clothing"]),
     "radios": ("Radios & headsets", "📻", ["comms"]),
     "food": ("Food", "🥫", ["food"]),
     "misc": ("Other", "🧩", ["melee", "bows", "targets", "magnets", "books", "cables", "other"]),
@@ -96,6 +124,7 @@ GROUPS: dict[str, tuple[str, str, list[str]]] = {
 GROUP_OF = {sub: g for g, (_, _, subs) in GROUPS.items() for sub in subs}
 
 _COMPILED = [(slug, re.compile(rx)) for slug, _, _, rx in RULES]
+_CLOTHING = [(slug, re.compile(rx)) for slug, _, _, rx in CLOTHING_TYPES]
 _WEAK = [(slug, re.compile(rx)) for slug, rx in WEAK]
 GUN_TYPES = {"guns", "smgs", "pistols", "snipers", "shotguns"}
 # Where the head of a name ends: a preposition, a dash, a plus, a comma or a bracket.
@@ -214,7 +243,22 @@ def categorize(title: str, shop_category: str | None = None) -> str:
             found = shop_says
     if found == "guns" and _is_smg(_norm(title)):
         found = "smgs"
+    if found == "clothing":
+        found = clothing_type(title)
     return found or "other"
+
+
+def clothing_type(title: str) -> str:
+    """Which kind of clothing a name is: the head of the name first ("Kalhoty s nášivkami" are
+    trousers), then the whole name; "clothing" (other clothing) when it names none of them."""
+    t = _norm(title)
+    czech = bool(_CZECH.search(title.lower()))
+    cut = _HEAD_END.search(t, 1)
+    for part in ((t[:cut.start() + 1] + " ") if cut else t, t):
+        hits = sorted((m.start(), slug) for slug, rx in _CLOTHING for m in rx.finditer(part))
+        if hits:
+            return (hits[0] if czech else hits[-1])[1]
+    return "clothing"
 
 
 def _is_smg(t: str) -> bool:
