@@ -649,7 +649,7 @@ def export_site(cfg: dict, out: str | Path) -> None:
         # read by other sites' scripts (the photos come from our own image projects, loaded as <img>).
         "/*\n  ! Access-Control-Allow-Origin\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: DENY\n"
         "  Referrer-Policy: strict-origin-when-cross-origin\n"
-        "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()\n"
+        "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n"
         "  Strict-Transport-Security: max-age=31536000; includeSubDomains\n"
         "  Cross-Origin-Opener-Policy: same-origin\n"
         f"  Content-Security-Policy: {page_csp}\n"
