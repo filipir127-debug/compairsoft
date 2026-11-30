@@ -810,6 +810,8 @@ def test_published_css_is_minified_and_versions_the_camo():
     assert "url(camo-light.svg?v=202611291200)" in css and "note" not in css
     assert ".top-nav :is(a,b)>i{width: calc(100% - 2px)}" in css     # the space before :is() keeps its meaning
     assert 'content: "● "' in css
+    css2 = site_css('@font-face { src: url("/static/fonts/barlow-400-latin.woff2") format("woff2"); }', "7")
+    assert 'url("/static/fonts/barlow-400-latin.woff2?v=7")' in css2
 
 
 def test_sitemap_lists_pages_not_photos_and_reports_misses():

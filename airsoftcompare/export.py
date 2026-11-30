@@ -303,6 +303,7 @@ def site_css(css: str, version: str) -> str:
     year, so a new drawing needs a new address), and comments and spacing are dropped (only around
     { } ; , > where it never changes the meaning; spaces inside values and before :is() etc. stay)."""
     css = re.sub(r"url\((camo-(?:light|dark)\.svg)\)", rf"url(\1?v={version})", css)
+    css = re.sub(r'url\("(/static/fonts/[\w.-]+\.woff2)"\)', rf'url("\1?v={version}")', css)  # fonts are cached for a year too
     css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     css = re.sub(r"\s+", " ", css)
     css = re.sub(r"\s*([{};,>])\s*", r"\1", css)
