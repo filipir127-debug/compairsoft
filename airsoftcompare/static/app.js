@@ -274,7 +274,8 @@
   // Saved products ("bookmarks"): kept in this browser only, newest first, as a small copy of the product
   // card so the list draws without loading the big product files; prices are refreshed from data/q.
   const SAVED_MAX = 200;
-  let saved = (() => { try { const v = JSON.parse(localStorage.getItem("saved") || "[]"); return Array.isArray(v) ? v.filter((x) => x && /^[0-9a-f]{12}$/.test(x.id)) : []; } catch (e) { return []; } })();
+  let saved = (() => { try { const v = JSON.parse(localStorage.getItem("saved") || "[]"); return Array.isArray(v) ? v.filter((x) => x && /^[0-9a-f]{12}$/.test(x.id))
+    .map((x) => ({ ...x, ...Object.fromEntries(["p", "w", "x", "s", "k"].map((f) => [f, Number(x[f]) || 0])) })) : []; } catch (e) { return []; } })();
   const CARDS = new Map();  // id -> card data seen on this page, copied when the product is saved
   const isSaved = (id) => saved.some((x) => x.id === id);
   const snap = (p) => ({ id: p.id, t: p.t, c: p.c, p: p.p, x: p.x, s: p.s, k: p.k, i: p.i, b: p.b });
@@ -951,7 +952,8 @@
   });
 
   async function product() {
-    const id = (location.pathname.match(/\/product\/([0-9a-f]+)/) || [])[1] || P().get("id") || "";
+    let id = (location.pathname.match(/\/product\/([0-9a-f]+)/) || [])[1] || P().get("id") || "";
+    if (!/^[0-9a-f]{12}$/.test(id)) id = "";  // product ids are 12 hex digits; anything else is "not found"
     const shard = id ? await json(`/data/p/${id.slice(0, 3)}.json`).catch(() => ({})) : {};
     const d = shard[id];
     if (!d) {

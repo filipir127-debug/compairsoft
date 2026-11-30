@@ -2,7 +2,7 @@
 // SQLite standing in for D1 and fake site / Resend responses.
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
-import worker, { checkAlerts, SITE } from "./worker.js";
+import worker, { checkAlerts, createAlert, SITE } from "./worker.js";
 
 const sqlite = new DatabaseSync(":memory:");
 sqlite.exec(readFileSync(new URL("./schema.sql", import.meta.url), "utf8"));
@@ -31,6 +31,8 @@ let ok = true;
 const expect = (cond, msg) => { if (!cond) { ok = false; console.error("FAIL", msg); } else console.log("ok  ", msg); };
 const post = (body, headers = {}) => worker.fetch(new Request(`${SITE}/api/alerts`, {
   method: "POST", body: JSON.stringify(body), headers: { Origin: SITE, "CF-Connecting-IP": "1.2.3.4", ...headers } }), env);
+const createAlertAt = (body, now) => createAlert(new Request(`${SITE}/api/alerts`, {
+  method: "POST", body: JSON.stringify(body), headers: { Origin: SITE, "CF-Connecting-IP": "8.8.8.8" } }), env, now);
 const get = (path) => worker.fetch(new Request(`${SITE}${path}`), env);
 
 // validation
@@ -80,13 +82,27 @@ expect(mails.length === 4 && mails[3].subject.startsWith("Back in stock"), "stoc
 // cancel link deletes
 r = await post({ email: "petr@example.cz", product: "ab0000000001", kind: "price", target: 500, lang: "cs", consent: true });
 const t3 = mails.at(-1).html.match(/stop\?t=([0-9a-f]{48})/)[1];
-expect((await (await get(`/api/alerts/stop?t=${t3}`)).text()).includes("zrušené") && sqlite.prepare("SELECT COUNT(*) AS n FROM alerts").get().n === 0, "cancel link deletes the alert");
+expect(mails.at(-1).headers["List-Unsubscribe-Post"] === "List-Unsubscribe=One-Click", "one-click unsubscribe header");
+const opened = await (await get(`/api/alerts/stop?t=${t3}`)).text();
+expect(opened.includes('method="post"') && sqlite.prepare("SELECT COUNT(*) AS n FROM alerts").get().n === 1, "opening the cancel link (or a mail scanner) only shows a button");
+const clicked = await worker.fetch(new Request(`${SITE}/api/alerts/stop?t=${t3}`, { method: "POST" }), env);
+expect((await clicked.text()).includes("zrušené") && sqlite.prepare("SELECT COUNT(*) AS n FROM alerts").get().n === 0, "the button (POST) deletes the alert");
 
 // rate limit per address: 5 unconfirmed a day
 for (let i = 0; i < 5; i++) await post({ email: "spam@example.cz", product: "ab0000000001", kind: i % 2 ? "stock" : "price", target: 100 + i, consent: true, lang: "cs" }, { "CF-Connecting-IP": `9.9.9.${i}` });
 const before = mails.length;
-for (let i = 0; i < 3; i++) await post({ email: "victim@example.cz", product: "ab0000000001", kind: "price", target: 100, consent: true }, { "CF-Connecting-IP": "5.5.5.5" });
-expect(mails.length - before <= 3, "one address can't be flooded with confirmations");
+for (let i = 0; i < 30; i++) await post({ email: "victim@example.cz", product: "ab0000000001", kind: "price", target: 100, consent: true }, { "CF-Connecting-IP": `5.5.${i}.5` });
+expect(mails.length - before === 1, "the same alert asked for again (even from many addresses) sends one confirmation a day");
+const day2 = Date.now() + 86400e3 + 60e3;
+const again = await createAlertAt({ email: "victim@example.cz", product: "ab0000000001", kind: "price", target: 100, consent: true }, day2);
+expect(again.status === 200 && mails.length - before === 2, "a day later it can be sent again");
+
+// all visitors together: confirmation e-mails capped per day
+sqlite.exec("DELETE FROM alerts");
+const capBefore = mails.length;
+let last;
+for (let i = 0; i < 65; i++) last = await post({ email: `u${i}@example.cz`, product: "ab0000000001", kind: "stock", consent: true }, { "CF-Connecting-IP": `7.7.${i}.7` });
+expect(mails.length - capBefore === 60 && last.status === 429, "at most 60 confirmation e-mails a day in total");
 
 console.log(ok ? "all alert checks passed" : "SOME CHECKS FAILED");
 process.exit(ok ? 0 : 1);

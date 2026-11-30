@@ -20,6 +20,7 @@ const REPLY_TO = "contact@compairsoft.eu";
 const LANGS = ["cs", "sk", "en", "de"];
 const PER_RUN_SHARDS = 20;   // the free plan allows 50 subrequests per run: price files + e-mails
 const PER_RUN_MAILS = 25;
+const MAX_PENDING_PER_DAY = 60;  // confirmation e-mails a day, all visitors together (Resend's free plan: 100)
 const EMAIL_RX = /^[^\s@<>"',;]{1,64}@[^\s@<>"',;]{1,190}\.[a-z]{2,24}$/i;
 
 const T = {
@@ -106,7 +107,7 @@ export async function sendMail(env, to, subject, html, stopHref) {
     method: "POST",
     headers: { Authorization: `Bearer ${env.RESEND_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({ from: FROM, reply_to: REPLY_TO, to: [to], subject, html, text: plain(html.replace(/<\/p>/g, "\n\n")).replace(/\n{3,}/g, "\n\n").trim(),
-      headers: stopHref ? { "List-Unsubscribe": `<${stopHref}>` } : {} }),
+      headers: stopHref ? { "List-Unsubscribe": `<${stopHref}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : {} }),
   });
   return r.ok;
 }
@@ -139,12 +140,21 @@ export async function createAlert(req, env, now = Date.now()) {
     .bind(new Date(now - 86400e3).toISOString(), email).first();
   if (mine.n >= 30 || (mine.pending || 0) >= 5) return json({ ok: false, error: "rate" }, 429);
 
-  const existing = await db.prepare("SELECT id, confirmed, token FROM alerts WHERE email = ? AND product = ? AND kind = ?").bind(email, product, kind).first();
-  const created = new Date(now).toISOString();
+  const existing = await db.prepare("SELECT id, confirmed, token, created FROM alerts WHERE email = ? AND product = ? AND kind = ?").bind(email, product, kind).first();
+  const created = new Date(now).toISOString(), dayAgo = new Date(now - 86400e3).toISOString();
   if (existing && existing.confirmed) {
     await db.prepare("UPDATE alerts SET target = ?, lang = ? WHERE id = ?").bind(target, lang, existing.id).run();
     return json({ ok: true, confirmed: true });
   }
+  // The same unconfirmed alert asked for again: its confirmation e-mail goes out at most once a day
+  // ("created" is when it was last sent), so the form can't be used to flood someone's inbox.
+  if (existing && existing.created > dayAgo) {
+    await db.prepare("UPDATE alerts SET target = ?, lang = ? WHERE id = ?").bind(target, lang, existing.id).run();
+    return json({ ok: true, confirm: true });
+  }
+  // All confirmation e-mails together stay well inside the mail service's daily allowance.
+  const today = await db.prepare("SELECT COUNT(*) AS n FROM alerts WHERE confirmed = 0 AND created > ?").bind(dayAgo).first();
+  if (today.n >= MAX_PENDING_PER_DAY) return json({ ok: false, error: "rate" }, 429);
   const token = newToken();
   if (existing) await db.prepare("UPDATE alerts SET target = ?, lang = ?, token = ?, created = ?, ip = ? WHERE id = ?").bind(target, lang, token, created, ip, existing.id).run();
   else await db.prepare("INSERT INTO alerts (email, product, kind, target, lang, token, confirmed, created, ip) VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?)")
@@ -168,13 +178,27 @@ function page(lang, text, product) {
     { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }
 
-export async function confirmOrStop(url, env, action) {
+export async function confirmOrStop(url, env, action, method = "GET") {
   const token = url.searchParams.get("t") || "";
   const row = /^[0-9a-f]{48}$/.test(token) ? await env.DB.prepare("SELECT id, product, lang FROM alerts WHERE token = ?").bind(token).first() : null;
   if (!row) return page("cs", T.cs.invalid, null);
+  // Opening the cancel link only shows a button: mail scanners that open every link in an e-mail
+  // (the confirmation e-mail has both) must not cancel the alert. Mail apps' one-click unsubscribe
+  // (List-Unsubscribe-Post) and the button send a POST.
+  if (action === "stop" && method !== "POST") return stopPage(row.lang, token);
   if (action === "confirm") await env.DB.prepare("UPDATE alerts SET confirmed = 1 WHERE id = ?").bind(row.id).run();
   else await env.DB.prepare("DELETE FROM alerts WHERE id = ?").bind(row.id).run();
   return page(row.lang, T[row.lang][action === "confirm" ? "confirmed" : "stopped"], row.product);
+}
+
+function stopPage(lang, token) {
+  const t = T[lang] || T.cs;
+  return new Response(`<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>CompAirsoft</title></head>
+<body style="margin:0;background:#e9e4d4;font-family:Arial,Helvetica,sans-serif;color:#17190f"><div style="max-width:560px;margin:40px auto;padding:0 16px">
+<div style="background:#424829;color:#f4f1e6;padding:14px 18px;font:bold 20px Arial,sans-serif;letter-spacing:.04em">COMP<span style="color:#ff9a4d">AIRSOFT</span></div>
+<div style="background:#f4f1e6;border:1.5px solid #17190f;border-top:0;padding:20px 18px;font-size:16px">
+<form method="post" action="${SITE}/api/alerts/stop?t=${esc(token)}" style="margin:0"><button type="submit" style="background:#e8641b;color:#17190f;border:2px solid #17190f;padding:10px 18px;font:bold 15px Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;cursor:pointer">${esc(t.stop)}</button></form>
+</div></div></body></html>`, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }
 
 // Hourly: one e-mail per reached alert, then the alert is gone.
@@ -215,7 +239,7 @@ export default {
     const url = new URL(req.url);
     if (url.pathname === "/api/alerts" && req.method === "POST") return createAlert(req, env);
     if (url.pathname === "/api/alerts/confirm" && req.method === "GET") return confirmOrStop(url, env, "confirm");
-    if (url.pathname === "/api/alerts/stop" && req.method === "GET") return confirmOrStop(url, env, "stop");
+    if (url.pathname === "/api/alerts/stop" && (req.method === "GET" || req.method === "POST")) return confirmOrStop(url, env, "stop", req.method);
     return json({ ok: false, error: "not found" }, 404);
   },
   async scheduled(event, env, ctx) {
