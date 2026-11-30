@@ -27,7 +27,7 @@ FAVICON = (f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect w
 
 FONT_FACES = "".join(
     f'@font-face{{font-family:"{fam}";font-weight:{w};src:url(/static/fonts/{file}.woff2)}}'
-    for fam, w, file in [("Barlow", 500, "barlow-500"), ("Barlow Condensed", 800, "barlow-condensed-800"),
+    for fam, w, file in [("Barlow", 500, "barlow-600"), ("Barlow Condensed", 800, "barlow-condensed-800"),
                          ("Saira Stencil One", 400, "saira-stencil-one-400"), ("JetBrains Mono", 500, "jetbrains-mono-var")])
 
 TILES = ["weapons", "ammo", "sights", "gear", "protection", "radios"]
