@@ -424,7 +424,7 @@ def test_pages_carry_what_search_engines_and_ai_crawlers_read(tmp_path):
     home = (d / "index.html").read_text()
     text = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style|svg)[\s\S]*?</\1>", "", home))
     assert "<h1>" in home and len(text.split()) > 150          # readable without JavaScript
-    assert 'property="og:image" content="https://www.example.cz/og-image.png?v=2"' in home
+    assert 'property="og:image" content="https://www.example.cz/og-image.png?v=3"' in home
     for page in ("index", "about"):
         html = (d / f"{page}.html").read_text()
         data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))

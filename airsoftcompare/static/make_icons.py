@@ -57,9 +57,9 @@ p {{ font-size: 27px; line-height: 1.35; color: #e4dcc0; margin-top: 18px; max-w
 <div class="wrap">
   <div class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="{CREAM}" stroke-width="2.4" stroke-linecap="round">{CROSSHAIR}</svg></span>
     <span class="name">COMP<b>AIRSOFT</b></span></div>
-  <div class="slogan">Porovnat? Airsoft? <i>Comp<b>airsoft</b>.</i></div>
-  <h1>Nejlevnější airsoft<br><em>na jednom místě</em></h1>
-  <p>Ceny zbraní, zásobníků, kuliček, optiky a výstroje z českých i zahraničních obchodů. Nejlevnější nabídka je vždy první.</p>
+  <div class="slogan">Compare? Airsoft? <i>Comp<b>airsoft</b>.</i></div>
+  <h1>The cheapest airsoft<br><em>in one place</em></h1>
+  <p>Prices of guns, magazines, BBs, optics and gear from Czech and European airsoft shops. The cheapest offer always comes first.</p>
   <div class="tiles">{"".join(f'<span class="tile"><svg viewBox="0 0 160 90"><use href="/site/illustrations.svg#cat-{t}"/></svg></span>' for t in TILES)}
     <span class="url">compairsoft.eu</span></div>
 </div>"""
