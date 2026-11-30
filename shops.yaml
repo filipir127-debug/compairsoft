@@ -102,7 +102,7 @@ shops:
     shipping: {from: 93}   # DPD výdejní místo; checked 28.11.2026
 
   - name: Colosus                 # also sells bows, knives, swords – those land in "Other"
-    photos: false   # terms: no use of their pictures without written permission (asked)
+    # photos allowed: Colosus agreed by e-mail on 30.11.2026 to the main product photo (no watermark); not the gallery
     url: https://www.colosus.cz
     type: sitemap
     exclude: 'obchodni-podminky|/zeta/'
