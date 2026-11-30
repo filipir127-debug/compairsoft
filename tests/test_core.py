@@ -961,3 +961,17 @@ def test_clothing_subcategories(title, expected):
 def test_optics_subcategories(title, expected):
     from airsoftcompare.categories import categorize
     assert categorize(title) == expected
+
+
+@pytest.mark.parametrize("title,system,ptype", [
+    ("Mechabox V2 kompletní - Specna Arms", "aeg", "gearbox"), ("Hop-up tracer chamber for M4 [CYMA]", "aeg", "hopup"),
+    ("Element Pažbička stylu SNIPER pro M4 - DE", "aeg", "stock"), ("APS ramínko podavače Ver 3 Hybrid", "aeg", "gbparts"),
+    ("Sada podložek (shimů) do mechaboxu", "aeg", "gbparts"), ("6,05mm GBB niklovaná hlaveň Poseidon", "gbb", "barrel"),
+    ("Hliníkové střenky pro ASG Shadow 2", "gbb", "grip"), ("ZERO upgrade set pro VSR a CYMA CM.700", "manual", "kit"),
+    ("SHS set válce VSR", "manual", "cylinder"), ("Tlumič 145 x 32 mm TAN - ACM", "other", "suppressor"),
+    ("Pružina M120 pro AEG i GBB", "other", "spring"),
+])
+def test_parts_system_and_kind(title, system, ptype):
+    from airsoftcompare.params import extract
+    tags, _ = extract(title, "parts")
+    assert f"psys:{system}" in tags and f"ptype:{ptype}" in tags, tags

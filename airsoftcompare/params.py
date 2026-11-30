@@ -130,10 +130,14 @@ enum("bshape", L("Shape", "Tvar", "Tvar", "Form"), "build", {
     "nunchuck": L("Nunchuck / split", "Dvojdílná (nunchuck)", "Dvojdielna (nunchuck)", "Nunchuck"),
     "large": L("Large", "Velká", "Veľká", "Groß"), "peq": L("PEQ / box", "Do PEQ boxu", "Do PEQ boxu", "PEQ-Box"),
     "cell": L("Single cell (AA, CR123 …)", "Článek (AA, CR123 …)", "Článok (AA, CR123 …)", "Einzelzelle (AA, CR123 …)")})
+enum("psys", L("Gun system", "Systém zbraně", "Systém zbrane", "Waffensystem"), "basic", {
+    "aeg": L("AEG"), "gbb": L("GBB"), "manual": L("Manual guns", "Manuální zbraně", "Manuálne zbrane", "Manuelle Waffen"),
+    "other": L("Universal & other", "Univerzální a ostatní", "Univerzálne a ostatné", "Universal & sonstige")})
 enum("ptype", L("Part", "Druh dílu", "Druh dielu", "Teil"), "basic", {
     "barrel": L("Inner barrel", "Vnitřní hlaveň", "Vnútorná hlaveň", "Innenlauf"), "bucking": L("Hop-up bucking", "Hop-up gumička", "Hop-up gumička", "Hop-up-Gummi"),
     "hopup": L("Hop-up chamber", "Hop-up komora", "Hop-up komora", "Hop-up-Kammer"), "spring": L("Spring", "Pružina", "Pružina", "Feder"),
-    "gearbox": L("Gearbox", "Mechabox", "Mechabox", "Gearbox"), "motor": L("Motor", "Motor", "Motor", "Motor"),
+    "gearbox": L("Gearbox", "Mechabox", "Mechabox", "Gearbox"),
+    "gbparts": L("Gearbox parts (shims, bushings …)", "Díly mechaboxu (podložky, ložiska …)", "Diely mechaboxu (podložky, ložiská …)", "Gearbox-Teile (Shims, Lager …)"), "motor": L("Motor", "Motor", "Motor", "Motor"),
     "piston": L("Piston", "Píst", "Piest", "Kolben"), "cylinder": L("Cylinder", "Válec", "Valec", "Zylinder"),
     "nozzle": L("Nozzle", "Tryska", "Tryska", "Düse"), "gears": L("Gears", "Ozubená kola", "Ozubené kolesá", "Zahnräder"),
     "mosfet": L("MOSFET / ETU", "MOSFET / ETU", "MOSFET / ETU", "MOSFET / ETU"), "trigger": L("Trigger", "Spoušť", "Spúšť", "Abzug"),
@@ -145,7 +149,7 @@ enum("ptype", L("Part", "Druh dílu", "Druh dielu", "Teil"), "basic", {
     "seals": L("O-rings & seals", "O-kroužky a těsnění", "O-krúžky a tesnenia", "O-Ringe & Dichtungen"),
     "wiring": L("Wiring", "Kabeláž", "Kabeláž", "Verkabelung"), "screws": L("Screws & pins", "Šrouby a čepy", "Skrutky a čapy", "Schrauben & Stifte"),
     "care": L("Maintenance & lube", "Údržba a mazání", "Údržba a mazanie", "Pflege & Schmierung"), "tools": L("Tools", "Nářadí", "Náradie", "Werkzeug"),
-    "kit": L("Kits & sets", "Sady", "Sady", "Kits")})
+    "kit": L("Kits & sets", "Sady", "Sady", "Kits"), "other": L("Other parts", "Ostatní díly", "Ostatné diely", "Sonstige Teile")})
 enum("fits", L("Fits", "Kompatibilní s", "Kompatibilné s", "Passend für"), "compat", {
     "m4": L("M4 / M16 / AR"), "ak": L("AK"), "g36": L("G36"), "mp5": L("MP5"), "aug": L("AUG"), "p90": L("P90"), "scar": L("SCAR"),
     "g3": L("G3"), "m14": L("M14"), "sr25": L("SR-25 / M110"), "mp7": L("MP7"), "scorpion": L("Scorpion EVO"), "bren": L("BREN"),
@@ -263,7 +267,7 @@ CATEGORY_PARAMS: dict[str, list[str]] = {
     "lights": ["ltype*", "lm*", "lcolor*", "usb", "omount"],
     "reddots": ["omount*", "illum"], "lasers": ["lcolor*", "omount*"], "headlamps": ["lm*", "usb*"],
     "cleaning": [], "sightsother": ["otype*", "omount"],
-    "parts": ["ptype*", "fits*", "material*", "gbv", "bdia", "blen", "spring", "shore", "axle", "thread"],
+    "parts": ["psys*", "ptype*", "fits*", "material*", "gbv", "bdia", "blen", "spring", "shore", "axle", "thread"],
     "batteries": ["chem*", "volt*", "mah*", "conn*", "bshape", "crate"],
     "chargers": ["chem*", "smart*", "conn", "watt"],
     "vests": ["vtype*", "size*", "molle*", "fabric"],
@@ -332,9 +336,11 @@ PART_TYPES = [
     ("hopup", r"\b(hop-?up (komor\w*|unit|jednotk\w*)|komora|chamber)\b"), ("spring", r"\b(pruzin[ay]\w*|pruzin\b|springs?)\b"),
     ("gearbox", r"\b(mechabox\w*|gearbox\w*)\b"), ("motor", r"\bmotor\w*"), ("piston", r"\b(pist|pistu|pisty|piston\w*|pistni\w*)\b"),
     ("cylinder", r"\b(valec\w*|valc\w*|cylind\w*)\b"), ("nozzle", r"\b(trysk\w*|nozzle\w*)\b"),
+    ("gbparts", r"\b(shim\w*|podlozk\w*|vymezovac\w*|bushing\w*|loziska|lozisk\w*|bearing\w*|tappet\w*|ramink\w*|anti-?revers\w*|"
+                r"zpetn\w* (zarazk|pojistk)\w*|cut-?off\w*|spring ?guide|vodit\w* pruzin\w*|selektor\w* (desk|plat)\w*|voli[c]\w*)\b"),
     ("gears", r"\b(ozuben\w*|kol[ao]\b|sada kol|gears?|gear set)\b"), ("mosfet", r"\b(mosfet\w*|etu|elektronick\w* spoust\w*|trigger unit)\b"),
-    ("trigger", r"\b(spoust\w*|trigger\w*)\b"), ("stock", r"\b(pazb[ay]\w*|pazb\b|stock\w*|buffer tube)\b"),
-    ("handguard", r"\b(predpazb\w*|handguard\w*)\b"), ("grip", r"\b(rukojet\w*|grip\w*)\b"),
+    ("trigger", r"\b(spoust\w*|trigger\w*)\b"), ("stock", r"\b(pazb[ay]\w*|pazb\b|pazbick\w*|stock\w*|buffer tube)\b"),
+    ("handguard", r"\b(predpazb\w*|handguard\w*)\b"), ("grip", r"\b(rukojet\w*|grip\w*|strenk\w*)\b"),
     ("rail", r"\b(lista|listy|lisht\w*|rail\w*|montaz\w*|mount\w*|ris)\b"), ("suppressor", r"\b(tlumic\w*|suppressor\w*|silencer\w*)\b"),
     ("muzzle", r"\b(plamenn\w*|flash ?hider\w*|kompenzator\w*|usti)\b"), ("sights", r"\b(miridl\w*|musk[ay]|hledi|iron ?sight\w*)\b"),
     ("bipod", r"\b(dvojnoz\w*|bipod\w*)\b"), ("bolt", r"\b(zaver\w*|bolt\w*|slide)\b"),
@@ -343,6 +349,33 @@ PART_TYPES = [
     ("screws", r"\b(sroub\w*|cep\w*|screw\w*)\b"), ("care", r"\b(olej\w*|silikon\w*|maz\w*|lube\w*|cistic\w*|cisteni|udrzb\w*|sprej\w*)\b"),
     ("tools", r"\b(klic\w*|nastroj\w*|naradi|tool\w*|sroubovak\w*)\b"), ("kit", r"\b(sada|set|kit)\b"),
 ]
+# Which gun system a part is for: said in the name, else told by the gun it fits or by the part itself.
+_SYS_RX = {
+    "manual": r"\b(vsr\w*|l96\w*|aws|m24|m40|m700|ssg\w*|srs|bolt ?action|opakovac\w*|pruzinov\w*|"
+              r"spring ?(powered|gun|pistol|rifle)\w*|manual\w*|shotgun\w*|brokovnic\w*|m870|ssx\d*|mb-?0?1|mb44\w*|bar-?10|cm\.?70[01])\b",
+    "gbb": r"\b(gbb\w*|gbbr|plyn\w*|gas|green ?gas|co2|blowback|ventil\w*|valve\w*|slide|loading ?nozzle)\b",
+    "aeg": r"\b(s?-?aeg\w*|aep|mechabox\w*|gearbox\w*|motor\w*|mosfet\w*|etu|ozuben\w*|gears?|tappet\w*|anti-?revers\w*|"
+           r"elektrick\w*|electric\w*|selektor\w*|(?:v|ver\.? ?|version ?)[23](?: ?mechabox| ?gearbox| ?hybrid)?)\b",
+}
+_SYS_FITS = {"gbb": {"hicapa", "1911", "glock", "m9", "p226", "usp", "cz75", "p09", "aap01"}, "manual": {"vsr", "l96", "m24", "ssx"},
+             "aeg": {"m4", "ak", "g36", "mp5", "aug", "p90", "scar", "g3", "m14", "sr25", "mp7", "scorpion", "bren"}}
+_SYS_PART = {"gearbox": "aeg", "gbparts": "aeg", "motor": "aeg", "mosfet": "aeg", "gears": "aeg", "wiring": "aeg"}
+
+
+def part_system(t: str, fits: list[str], ptype: str | None) -> str:
+    said = {k for k, rx in _SYS_RX.items() if re.search(rx, t)}
+    told = {k for k, models in _SYS_FITS.items() if models & set(fits)}
+    if len(told) == 1 and not (said - told):
+        return told.pop()
+    if len(said) == 1:
+        return said.pop()
+    if len(said) > 1:
+        return "other"  # "for AEG and GBB": universal
+    if len(told) == 1:
+        return told.pop()
+    return _SYS_PART.get(ptype or "", "other")
+
+
 SIZE_RX = (r"(?:varianta:?|vel\.?|velikost\w*|size)\s*:?\s*(xxs|xs|s|m|l|xl|xxl|xxxl|[2-5]xl)(?:-[rls])?\b"
            r"|[\s,(-](xs|s|m|l|xl|xxl|xxxl|[2-5]xl)(?:-[rls])?\)?\s*$")
 _SIZE_FIX = {"2xl": "xxl", "3xl": "xxxl", "xxs": "xs", "4xl": "xxxl", "5xl": "xxxl"}
@@ -448,8 +481,11 @@ def extract(title: str, category: str, price: float | None = None) -> tuple[list
         tags += [f"omount:{v}" for v in _all(t, [("ris", r"\b(ris|picatinny|20 ?mm|weaver)\b"), ("mlok", r"\bm-?lok\b"),
                                                 ("keymod", r"\bkeymod\b"), ("helmet", r"\b(helm\w*|prilb\w*)\b")])]
     if category in ("parts",):
-        tag("ptype", _first(t, PART_TYPES[:-1]) or _first(t, PART_TYPES[-1:]))  # "Sada pružin" is springs
-        tags += [f"fits:{v}" for v in _all(t, FITS)]
+        tag("ptype", _first(t, PART_TYPES[:-1]) or _first(t, PART_TYPES[-1:]) or "other")  # "Sada pružin" is springs
+        fits = _all(t, FITS)
+        tags += [f"fits:{v}" for v in fits]
+        ptype = next((x.split(":", 1)[1] for x in tags if x.startswith("ptype:")), None)
+        tag("psys", part_system(t, fits, ptype))
         if m := re.search(r"\b(?:v|ver\.? ?|verz\w* ?|version ?)([2367])\b", t):
             tag("gbv", f"v{m.group(1)}")
         if m := re.search(r"(?<![\d.,])6[.,](0[1-8]|1[03])(?!\d)", t):

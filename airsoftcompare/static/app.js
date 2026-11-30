@@ -443,7 +443,12 @@
   const DRILL_POWERS = ["electric", "gas", "co2", "spring"];
   const DRILL_PLATFORMS = ["ak", "m4", "mp5", "ww2", "bullpup", "mg"];
   const DRILL_VALUES = { power: DRILL_POWERS, platform: DRILL_PLATFORMS, airgun: ["rifle", "pistol", "pellets", "acc"],
-    caliber: ["4.5", "5.0", "5.5", "6.35", "7.62", "9"] };
+    caliber: ["4.5", "5.0", "5.5", "6.35", "7.62", "9"],
+    // parts: system (AEG, GBB, manual) > kind of part
+    psys: ["aeg", "gbb", "manual", "other"],
+    ptype: ["barrel", "bucking", "hopup", "spring", "gearbox", "gbparts", "motor", "piston", "cylinder", "nozzle", "gears", "mosfet",
+      "trigger", "wiring", "bolt", "seals", "stock", "handguard", "grip", "rail", "suppressor", "muzzle", "sights", "bipod", "catch",
+      "screws", "care", "tools", "kit", "other"] };
   // Filter parameters come from meta.json (airsoftcompare/params.py): definitions, tabs and which
   // category uses which. A facet is [id, url key, values of a product, label of a value, kind].
   let PARAMS = {}, PSECT = {}, CATP = {};
@@ -681,11 +686,12 @@
     // Guns go one step deeper per click: type > power (AEG, GBB, CO2, spring) > platform (AK, M4, …);
     // air guns: kind (rifles, pistols, diabolos) > calibre for diabolos.
     const one = (name) => (chosen[name].size === 1 ? [...chosen[name]][0] : "");
-    const path = DRILL_TYPES.includes(c) ? ["power", "platform"] : c === "airguns" ? ["airgun", ...(one("airgun") === "pellets" ? ["caliber"] : [])] : [];
+    const path = DRILL_TYPES.includes(c) ? ["power", "platform"] : c === "airguns" ? ["airgun", ...(one("airgun") === "pellets" ? ["caliber"] : [])]
+      : c === "parts" ? ["psys", "ptype"] : [];
     const level = path.find((n) => !one(n)) || path[path.length - 1];
     if (level) {
       const [, key, , label] = FACETS.find((f) => f[0] === level);
-      const tag = { power: "pw:", platform: "pl:", airgun: "ag:", caliber: "cal:" }[level];
+      const tag = { power: "pw:", platform: "pl:", airgun: "ag:", caliber: "cal:", psys: "psys:", ptype: "ptype:" }[level];
       const shownLabel = level === "power" ? (v) => t("tile." + v) : label;
       // photo from the whole category, not the filtered results, so it stays the same
       const pool = itemsCache.items.filter((y) => y.c === c);
