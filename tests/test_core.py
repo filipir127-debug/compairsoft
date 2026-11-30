@@ -883,3 +883,18 @@ def test_unique_slug_reads_a_product_listed_under_several_paths_once():
     finally:
         sm.iter_sitemap = orig
     assert totals == [2]
+
+
+def test_unique_slug_first_reads_one_variant_per_product():
+    import airsoftcompare.sources.sitemap as sm
+    urls = ["https://www.catus-airsoft.cz/kalhoty-raider/vel-30", "https://www.catus-airsoft.cz/kalhoty-raider/vel-32",
+            "https://www.catus-airsoft.cz/zasobnik-m4"]
+    totals = []
+    orig = sm.iter_sitemap
+    sm.iter_sitemap = lambda fetcher, u: iter(urls)
+    try:
+        list(sm.crawl(None, {"name": "C", "url": "https://www.catus-airsoft.cz", "sitemap_url": "x", "unique_slug": "first"},
+                      "CZK", skip=lambda u: True, on_total=totals.append))
+    finally:
+        sm.iter_sitemap = orig
+    assert totals == [2]

@@ -111,6 +111,7 @@ shops:
     url: https://www.catus-airsoft.cz
     type: sitemap
     exclude: '/(blog|o-nas|doprava|platba|kontakt)'
+    unique_slug: first          # every size / colour has its own page below the product (20 000 pages, ~12 000 products)
     max_pages: 22000
     shipping: {from: 164}   # Zásilkovna / DPD výdejní místo; checked 28.11.2026
 

@@ -258,8 +258,16 @@ def crawl(fetcher: Fetcher, shop: dict, default_currency: str = "CZK",
     max_pages = int(shop.get("max_pages", 3000))
 
     host = urlsplit(shop["url"]).netloc.lower().removeprefix("www.")
-    # unique_slug: the shop lists one product under several category paths; read it once
-    key = (lambda u: u.rstrip("/").rsplit("/", 1)[-1]) if shop.get("unique_slug") else (lambda u: u)
+    # unique_slug: read each product once when the shop lists it at several addresses. true / "last": the
+    # same product under several category paths (key: last path part); "first": one page per size or
+    # colour below the product's own address (key: first path part).
+    mode = shop.get("unique_slug")
+    if mode == "first":
+        key = lambda u: urlsplit(u).path.strip("/").split("/", 1)[0]
+    elif mode:
+        key = lambda u: u.rstrip("/").rsplit("/", 1)[-1]
+    else:
+        key = lambda u: u
     seen: set[str] = set()
     urls: list[str] = []
     for sm in sitemaps:
