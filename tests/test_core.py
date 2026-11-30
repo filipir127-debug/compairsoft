@@ -975,3 +975,15 @@ def test_parts_system_and_kind(title, system, ptype):
     from airsoftcompare.params import extract
     tags, _ = extract(title, "parts")
     assert f"psys:{system}" in tags and f"ptype:{ptype}" in tags, tags
+
+
+@pytest.mark.parametrize("title,expected", [
+    ("Rychloplnička Combat Zone na airsoft", "speedloaders"), ("BEGADI Loading Stick / Tube Speedloader", "speedloaders"),
+    ("Plnička Warrior 200bb", "speedloaders"), ("500rd M4 Mag Size BB Speed Loader [PJ]", "speedloaders"),
+    ("Unicorn Speedloader Adapter", "speedloaders"), ("Nabíječ kuliček pro pušky TM AWS", "speedloaders"),
+    ("5x 70rd M4/M16 Mid-Cap Magazine with BB Speed Loader - Black [SRC]", "magazines"),
+    ("Plnička Co2 s manometrem a regulací SHS", "gas"),
+])
+def test_speedloaders(title, expected):
+    from airsoftcompare.categories import categorize
+    assert categorize(title) == expected

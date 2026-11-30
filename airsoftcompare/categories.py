@@ -18,6 +18,9 @@ from .text import strip_accents
 # slug, label, icon, regex of product words (applied to lowercase text without diacritics).
 # Order breaks ties between rules matching at the same place.
 RULES: list[tuple[str, str, str, str]] = [
+    # speedloaders, but not CO2 / gas fillers ("CO2 plnička")
+    ("speedloaders", "Speedloaders", "🥫", r"\b(rychlo-?plnick\w*|rychlo plnick\w*|rychloplnick\w*|rychloplnic\w*|plnick\w*|speed ?-?loader\w*|"
+                                          r"bb ?loader\w*|loading (stick|tube|tool)\w*|nabijec\w* kulic\w*)\b(?!.*\b(co2|plyn\w*|88 ?g|gas)\b)"),
     ("bbs", "BBs", "⚪", r"\b(kulic\w*|gulick\w*|bio ?bbs?|tracer ?bbs?|bbs? \d[.,]\d+ ?g|\d[.,]\d+ ?g bbs?)\b"),
     ("gas", "Gas & CO2", "🧯", r"\b(gas|plyn\w*|propan\w*)\b(?=.*\b\d+ ?ml\b)|\bco2 ?(bombick\w*|capsul\w*|cartridg\w*|nabo\w*)|\bbombick\w*|\bplynov\w* lahe?v\w*"),
     ("holsters", "Holsters", "🪢", r"\b(holster\w*|(pistolov|stehenn|podpazn|serpa)\w* pouzdr\w*|pouzdr\w* (na|pro) (pistol|revolver)\w*)"),
@@ -132,7 +135,7 @@ CATEGORIES["other"] = ("Other", "🧩")
 # Top-level groups shown in the menu; each opens into its subcategories.
 GROUPS: dict[str, tuple[str, str, list[str]]] = {
     "weapons": ("Guns", "🔫", ["pistols", "guns", "smgs", "shotguns", "snipers", "airguns", "grenades"]),
-    "ammo": ("Magazines, BBs & gas", "📦", ["magazines", "bbs", "gas"]),
+    "ammo": ("Magazines, BBs & gas", "📦", ["magazines", "bbs", "gas", "speedloaders"]),
     "sights": ("Optics & lights", "🔭", ["optics", "reddots", "lights", "lasers", "headlamps", "cleaning", "sightsother"]),
     "upgrades": ("Parts & accessories", "⚙️", ["parts", "batteries", "chargers"]),
     "gear": ("Tactical gear", "🦺", ["vests", "pouches", "holsters", "slings"]),
@@ -268,6 +271,13 @@ def categorize(title: str, shop_category: str | None = None) -> str:
             found = shop_says
     if found == "guns" and _is_smg(_norm(title)):
         found = "smgs"
+    _loader = r"\b(rychlo ?-?plni[c]?k\w*|plnick\w*|speed ?-?loader\w*)\b"
+    if found == "parts" and re.search(_loader, t) and not re.search(r"\b(co2|88 ?g|plyn\w*)\b", t):
+        found = "speedloaders"  # adapters, nozzles and spare parts for speedloaders
+    if found == "magazines":  # "M4 Mag Size BB Speed Loader", but not "Magazine with BB speed loader"
+        cut = _HEAD_END.search(t, 1)
+        if re.search(_loader, t[:cut.start() + 1] if cut else t) and not re.search(r"\b(co2|88 ?g|plyn\w*)\b", t):
+            found = "speedloaders"
     if found == "clothing":
         found = clothing_type(title)
     if found in ("optics", "lights"):

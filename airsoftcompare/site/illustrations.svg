@@ -774,4 +774,13 @@
   <path d="M86 64 V44 A12 12 0 0 1 110 44 V64 Z" fill="var(--il-main)"/><circle cx="98" cy="44" r="7" fill="var(--il-mid)"/>
   <rect x="58" y="25" width="8" height="6" rx="1.5" fill="var(--il-accent)"/><rect x="94" y="25" width="8" height="6" rx="1.5" fill="var(--il-accent)"/>
 </symbol>
+<symbol id="cat-sub-speedloaders" viewBox="0 0 160 90">
+  <circle cx="80" cy="45" r="40" fill="var(--il-bg)"/>
+  <rect x="50" y="34" width="60" height="22" rx="7" fill="var(--il-main)"/>
+  <rect x="110" y="40" width="16" height="10" rx="2" fill="var(--il-mid)"/>
+  <rect x="34" y="41" width="18" height="8" rx="2" fill="var(--il-mid)"/><rect x="28" y="37" width="7" height="16" rx="2" fill="var(--il-accent)"/>
+  <rect x="60" y="39" width="38" height="5" rx="2.5" fill="var(--il-mid)"/>
+  <g fill="var(--il-accent)"><circle cx="133" cy="45" r="3.2"/><circle cx="141" cy="41" r="3.2"/><circle cx="141" cy="49" r="3.2"/></g>
+  <path d="M66 50 H92" stroke="var(--il-mid)" stroke-width="2" stroke-linecap="round"/>
+</symbol>
 </svg>

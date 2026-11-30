@@ -137,6 +137,7 @@
     snipers: ["Snipers", "Odstřelovací pušky", "Odstreľovacie pušky", "Scharfschützengewehre"], shotguns: ["Shotguns", "Brokovnice", "Brokovnice", "Schrotflinten"],
     magazines: ["Magazines", "Zásobníky", "Zásobníky", "Magazine"], bbs: ["BBs", "Kuličky", "Guličky", "BBs"], gas: ["Gas & CO2", "Plyn a CO2", "Plyn a CO2", "Gas & CO2"],
     optics: ["Optics", "Optika", "Optika", "Optiken"], lights: ["Lights", "Svítilny", "Svietidlá", "Lampen"],
+    speedloaders: ["Speedloaders", "Rychloplničky", "Rýchloplničky", "Speedloader"],
     reddots: ["Red dots & holographic sights", "Kolimátory a holografy", "Kolimátory a holografy", "Red Dots & Holosights"],
     lasers: ["Lasers", "Lasery", "Lasery", "Laser"], headlamps: ["Headlamps", "Čelovky", "Čelovky", "Stirnlampen"],
     cleaning: ["Cleaning products", "Čisticí prostředky", "Čistiace prostriedky", "Reinigungsmittel"],
@@ -383,7 +384,7 @@
   const SUB_ILLU = {
     pistols: "weapons-pistol", guns: "weapons", smgs: "weapons-smg", shotguns: "weapons-shotgun", snipers: "weapons-sniper",
     airguns: "sub-airguns", grenades: "sub-grenades", magazines: "sub-magazines", bbs: "sub-bbs", gas: "sub-gas",
-    optics: "sights", lights: "sub-lights", reddots: "sub-reddots", lasers: "sub-lasers", headlamps: "sub-headlamps",
+    optics: "sights", lights: "sub-lights", reddots: "sub-reddots", speedloaders: "sub-speedloaders", lasers: "sub-lasers", headlamps: "sub-headlamps",
     cleaning: "sub-cleaning", sightsother: "sub-sightsother", parts: "upgrades", batteries: "sub-batteries", chargers: "sub-chargers",
     vests: "gear", pouches: "sub-pouches", holsters: "sub-holsters", slings: "sub-slings",
     masks: "protection-mask", eyewear: "protection-goggles", helmets: "protection", gloves: "protection-glove",

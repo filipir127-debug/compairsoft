@@ -287,7 +287,7 @@ CATEGORY_PARAMS: dict[str, list[str]] = {
     "bows": ["bowtype*", "lbs*", "pcs"],
     "targets": ["targettype*", "pcs*"],
     "cables": ["conn*"],
-    "magnets": [], "books": [], "other": [],
+    "magnets": [], "books": [], "other": [], "speedloaders": ["fits"],
 }
 # Sidebar parameters of a whole group (e.g. "Guns"), whose window shows all of its subcategories' ones.
 GROUP_BASIC: dict[str, list[str]] = {
