@@ -167,6 +167,58 @@ def _offer_from_microdata(doc, page_url: str, default_currency: str) -> Offer | 
     )
 
 
+_DETAIL = re.compile(r'"detail"\s*:\s*\{\s*"products"\s*:\s*(?=\[)')
+_VIEW = re.compile(r'"event"\s*:\s*"product_view"')
+
+
+def _offer_from_datalayer(doc, page_url: str, default_currency: str) -> Offer | None:
+    """Shops with no schema.org data but a web-analytics data layer that describes the page's product
+    (Actionshop): {"detail": {"products": [{"name", "brand", "priceWithVat", "availability", ...}]}}.
+    Only the "detail" product counts; the lists of related products next to it are ignored."""
+    decoder = json.JSONDecoder(strict=False)
+    product = None
+    for script in doc.xpath("//script[not(@src)]"):
+        text = script.text or ""
+        for m in _DETAIL.finditer(text):
+            try:
+                items, _ = decoder.raw_decode(text, m.end())
+            except json.JSONDecodeError:
+                continue
+            first = items[0] if isinstance(items, list) and items and isinstance(items[0], dict) else None
+            if first and first.get("name") and first.get("priceWithVat") is not None:
+                product = first
+                break
+        if product:
+            break
+    if not product:
+        return None
+    price = parse_price(product["priceWithVat"])
+    if price is None or price <= 0:
+        return None
+    # The product-view event lists the product's variants with their EANs; one EAN only when they agree.
+    eans = set()
+    for script in doc.xpath('//script[@type="application/json"]'):
+        text = script.text or ""
+        if _VIEW.search(text):
+            try:
+                eans = {str(p.get("ean") or "").strip() for p in json.loads(text, strict=False).get("products", [])} - {""}
+            except (json.JSONDecodeError, AttributeError):
+                eans = set()
+            break
+    image = doc.xpath('//meta[@property="og:image"]/@content')
+    return Offer(
+        url=page_url,
+        title=" ".join(str(product["name"]).split()),
+        price=price,
+        currency=default_currency.upper(),
+        in_stock=parse_availability(str(product.get("availability") or "").split(";")[0].split(":")[-1]),
+        ean=clean_ean(eans.pop()) if len(eans) == 1 else None,
+        brand=None if str(product.get("brand") or "").strip().lower() in ("", "neuvedeno", "nezadano", "n/a") else str(product["brand"]).strip(),
+        image=safe_url(image[0].strip(), page_url) if image else None,
+        shop_category=str(product.get("category") or "").replace("\\/", "/") or None,
+    )
+
+
 def extract_product(page: str | bytes, page_url: str, default_currency: str = "CZK") -> Offer | None:
     """Return the product on a page, or None when the page isn't a product page."""
     offer = _extract(page, page_url, default_currency)
@@ -208,6 +260,10 @@ def _extract(page: str | bytes, page_url: str, default_currency: str = "CZK") ->
                     return offer
 
     offer = _offer_from_microdata(doc, page_url, default_currency)
+    if offer:
+        return offer
+
+    offer = _offer_from_datalayer(doc, page_url, default_currency)
     if offer:
         return offer
 

@@ -1063,3 +1063,24 @@ def test_minify_js_keeps_templates_and_code_lines():
     js = "  // note\n\n  const a = 1;  // stays\n  const h = `<div>\n    // not a comment\n\n  </div>`;\n    f(a);\n"
     assert minify_js(js) == "const a = 1;  // stays\nconst h = `<div>\n    // not a comment\n\n  </div>`;\nf(a);\n"
     assert minify_js("const s = `open\n  x\n") == "const s = `open\n  x\n"   # unpaired backtick: left as is
+
+
+def test_product_from_analytics_data_layer():
+    """Actionshop has no schema.org data; its analytics data layer describes the page's product.
+    Related products listed next to it must not be taken for it."""
+    from airsoftcompare.sources.sitemap import extract_product
+    page = """<html><head><meta property="og:image" content="https://www.shop.cz/img/1.jpg">
+    <link rel="canonical" href="https://www.shop.cz/cnc-set/"></head><body><h1>CNC Set</h1>
+    <script>window.dataLayer.push({"ecommerce":{"currencyCode":"CZK","impressions":[{"id":"9","name":"Other","price":5}]}});
+    window.dataLayer.push({"page":{"type":"detail","detail":{"products":[{"id":"M-1","name":"CNC Set  ozubených kol","brand":"RetroArms",
+      "category":"Náhradní díly \\/ upgrade\\/Ozubená kola","originalPrice":1790,"priceWithVat":1101,"priceWithnoutVat":909.92,
+      "availability":"acs: skladem;store.2;web.3"}]}}});</script>
+    <script type="application/json" data-analytics-event-onload>{"event":"product_view","products":[{"id":"1","ean":"8596308089127"},{"id":"2","ean":""}]}</script>
+    </body></html>"""
+    o = extract_product(page, "https://www.shop.cz/cnc-set/?x=1")
+    assert (o.title, o.price, o.currency, o.in_stock, o.ean, o.brand) == ("CNC Set ozubených kol", 1101.0, "CZK", True, "8596308089127", "RetroArms")
+    assert o.url == "https://www.shop.cz/cnc-set/" and o.image == "https://www.shop.cz/img/1.jpg"
+    assert o.shop_category == "Náhradní díly / upgrade/Ozubená kola"
+    out = extract_product(page.replace("acs: skladem", "acs: není skladem").replace('"RetroArms"', '"Neuvedeno"'), "https://www.shop.cz/cnc-set/")
+    assert out.in_stock is False and out.brand is None
+    assert extract_product("<html><body><h1>Kategorie</h1></body></html>", "https://www.shop.cz/a-k/") is None

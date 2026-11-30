@@ -61,6 +61,14 @@ shops:
 
   # ---- Crawled from sitemaps (one page per request_delay). If a shop shares its
   # Heureka feed URL, switch it to `type: feed` – it updates in seconds instead of hours.
+  - name: Actionshop
+    url: https://www.actionshop.cz
+    type: sitemap
+    # no schema.org data: product pages are read from the analytics data layer (sitemap._offer_from_datalayer)
+    exclude: '/(en|clanky|pobocky)/|_[^/]+/?$'   # English copies, articles, shops; "_<brand>" = category-by-brand lists
+    max_pages: 8000
+    shipping: {from: 70, free_over: 1500}   # Zásilkovna (GLS 100 Kč); free over 1 500 Kč up to 3 kg; checked 30.11.2026
+
   - name: AirsoftPro
     url: https://www.airsoftpro.cz
     type: sitemap
