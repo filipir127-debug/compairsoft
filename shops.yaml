@@ -63,6 +63,8 @@ shops:
     type: sitemap
     timeout: 180                # its sitemap is generated on the fly and is slow
     exclude: '/(blog|clanky|novinky|kontakt|kosik|obchodni-podminky|search|vyhledavani)'
+    include: '^https://(www\.)?airsoftpro\.cz/cz/.+-detail$'   # sitemap lists cz/en/fr: Czech product pages only
+    unique_slug: true           # each product is listed under ~4 category paths
     max_pages: 4000
     shipping: {from: 69}   # GLS výdejní místo (free for bigger orders; limit not known yet); checked 28.11.2026
 

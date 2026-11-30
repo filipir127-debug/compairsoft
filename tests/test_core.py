@@ -866,3 +866,20 @@ def test_crawled_shop_remembers_nonproduct_pages_and_catalog_size(tmp_path, monk
     calls.clear()
     updater.update_shop(conn, shop, settings)
     assert calls == []          # products fresh, the category page remembered: nothing read again
+
+
+def test_unique_slug_reads_a_product_listed_under_several_paths_once():
+    """AirsoftPro lists each product under ~4 category paths (and in 3 languages)."""
+    import airsoftcompare.sources.sitemap as sm
+    urls = ["https://airsoftpro.cz/cz/zbrane/m4-detail", "https://airsoftpro.cz/cz/zbrane/aeg/m4-detail",
+            "https://airsoftpro.cz/en/guns/m4-detail", "https://airsoftpro.cz/cz/dily/hop-up-detail"]
+    totals = []
+    orig = sm.iter_sitemap
+    sm.iter_sitemap = lambda fetcher, u: iter(urls)
+    try:
+        list(sm.crawl(None, {"name": "AP", "url": "https://www.airsoftpro.cz", "sitemap_url": "x", "unique_slug": True,
+                             "include": r"^https://(www\.)?airsoftpro\.cz/cz/.+-detail$"}, "CZK",
+                      skip=lambda u: True, on_total=totals.append))
+    finally:
+        sm.iter_sitemap = orig
+    assert totals == [2]

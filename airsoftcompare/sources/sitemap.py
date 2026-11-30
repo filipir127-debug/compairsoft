@@ -258,13 +258,15 @@ def crawl(fetcher: Fetcher, shop: dict, default_currency: str = "CZK",
     max_pages = int(shop.get("max_pages", 3000))
 
     host = urlsplit(shop["url"]).netloc.lower().removeprefix("www.")
+    # unique_slug: the shop lists one product under several category paths; read it once
+    key = (lambda u: u.rstrip("/").rsplit("/", 1)[-1]) if shop.get("unique_slug") else (lambda u: u)
     seen: set[str] = set()
     urls: list[str] = []
     for sm in sitemaps:
         for url in iter_sitemap(fetcher, sm):
-            if url in seen or not _is_page(url, host) or (include and not include.search(url)) or (exclude and exclude.search(url)):
+            if key(url) in seen or not _is_page(url, host) or (include and not include.search(url)) or (exclude and exclude.search(url)):
                 continue
-            seen.add(url)
+            seen.add(key(url))
             if shop.get("url_query"):  # e.g. "___store=en": the shop's English version of the page
                 url += ("&" if "?" in url else "?") + shop["url_query"]
             urls.append(url)
