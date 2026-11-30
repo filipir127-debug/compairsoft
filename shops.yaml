@@ -15,7 +15,9 @@ settings:
   site_url: https://www.compairsoft.eu   # used in the sitemap for search engines
   cf_analytics_token: e474e7a9ee6043febb95372dfc016a75   # Cloudflare Web Analytics (public site key); loaded by the page itself, auto-install is off
   adsense_client: ca-pub-5311099292465392   # Google AdSense; consent banner is Google's own (set up in AdSense)
-  adsense_slots: {list: '7634450883', product: '2795515180'}   # display ad units: between product rows, under the price comparison
+  # Display ad units (between product rows, under the price comparison). Off until AdSense approves the
+  # site: during the review Google fills them with blank ads, which left an empty gap in the product list.
+  # adsense_slots: {list: '7634450883', product: '2795515180'}
   price_alerts: true                    # the "watch price" box on product pages (needs the compairsoft-alerts Worker + RESEND_KEY)
   contact_email: contact@compairsoft.eu                       # shown on the privacy page; an address you read
   image_hosts:                            # small photo copies, one Pages project each (20 000 files max per project)
