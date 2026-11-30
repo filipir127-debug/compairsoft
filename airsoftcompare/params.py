@@ -261,6 +261,8 @@ CATEGORY_PARAMS: dict[str, list[str]] = {
     "gas": ["gtype*", "ml*", "co2g", "pcs"],
     "optics": ["otype*", "zoom*", "illum*", "obj", "omount"],
     "lights": ["ltype*", "lm*", "lcolor*", "usb", "omount"],
+    "reddots": ["omount*", "illum"], "lasers": ["lcolor*", "omount*"], "headlamps": ["lm*", "usb*"],
+    "cleaning": [], "sightsother": ["otype*", "omount"],
     "parts": ["ptype*", "fits*", "material*", "gbv", "bdia", "blen", "spring", "shore", "axle", "thread"],
     "batteries": ["chem*", "volt*", "mah*", "conn*", "bshape", "crate"],
     "chargers": ["chem*", "smart*", "conn", "watt"],
@@ -285,7 +287,7 @@ CATEGORY_PARAMS: dict[str, list[str]] = {
 }
 # Sidebar parameters of a whole group (e.g. "Guns"), whose window shows all of its subcategories' ones.
 GROUP_BASIC: dict[str, list[str]] = {
-    "weapons": ["power", "platform", "mps"], "ammo": ["cap", "bbw", "gtype"], "sights": ["otype", "ltype", "zoom"],
+    "weapons": ["power", "platform", "mps"], "ammo": ["cap", "bbw", "gtype"], "sights": ["zoom", "lm", "omount"],
     "upgrades": ["ptype", "fits", "chem"], "gear": ["vtype", "pouchtype", "molle"], "protection": ["masktype", "lens", "helmpart"],
     "apparel": ["size", "shoe"], "radios": ["commtype", "rconn"], "food": ["foodtype"], "misc": ["meleetype", "bowtype", "targettype"],
 }
@@ -416,7 +418,7 @@ def extract(title: str, category: str, price: float | None = None) -> tuple[list
             if re.search(r"\bco2\b", t):
                 tag("co2g", m.group(1))
         num("pcs", r"(\d{1,4}) ?(ks|pcs|kusu|x)\b", 1, 2000)
-    if category == "optics":
+    if category in ("optics", "reddots", "sightsother"):
         tag("otype", _first(t, [
             ("mount", r"\b(montaz\w*|mount\w*|krouz\w*|rings?|riser|zvysen\w*)\b"),
             ("cover", r"\b(krytk\w*|cover\w*|killflash|chranic\w*|protector\w*|sluneck\w*)\b"),
@@ -431,7 +433,7 @@ def extract(title: str, category: str, price: float | None = None) -> tuple[list
         flag("illum", r"\b(podsvic\w*|prisvit\w*|illuminat\w*|ir\b)")
         tags += [f"omount:{v}" for v in _all(t, [("ris", r"\b(ris|picatinny|20 ?mm lista|weaver)\b"), ("dovetail", r"\b(11 ?mm|rybin\w*|dovetail)\b"),
                                                 ("qd", r"\bqd\b"), ("mlok", r"\bm-?lok\b"), ("keymod", r"\bkeymod\b"), ("helmet", r"\b(helm\w*|prilb\w*)\b")])]
-    if category == "lights":
+    if category in ("lights", "lasers", "headlamps"):
         tag("ltype", _first(t, [
             ("accessory", r"\b(montaz\w*|mount\w*|filtr\w*|filter\w*|spinac\w*|tlakov\w*|switch\w*|pouzdr\w*|kabel\w*)\b"),
             ("peq", r"\b(peq\w*|la-?5\w*|dbal\w*|an/?peq\w*)\b"), ("headlamp", r"\b(celovk\w*|headlamp\w*)\b"),

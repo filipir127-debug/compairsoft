@@ -25,19 +25,21 @@ RULES: list[tuple[str, str, str, str]] = [
     ("chargers", "Chargers", "🔌", r"\b(nabij[ae]c(k\w*)?|charger\w*|nabijeci (adapter|kabel|stanic|zdroj)\w*)\b"),
     ("batteries", "Batteries", "🔋", r"\b(bateri\w*|akumulator\w*|batter\w*|lipo|li-?po[ln]?|nimh|li-?ion|li-?fe|cr123\w*)\b"),
     ("magazines", "Magazines", "📦", r"\b(zasobn\w*|magazin\w*|magazine\w*|mags?|hi-?cap|mid-?cap|low-?cap|real-?cap|drum|patron[ay]?)\b"),
-    ("optics", "Optics & red dots", "🎯", r"\b(red ?dot\w*|kolimator\w*|holo\w*|holografick\w*|puskohl[ae]d\w*|scope\w*|magnifier\w*|zvetsovac\w*|optik\w*|optic\w*|reflex sight)\b"),
+    ("optics", "Optics & red dots", "🎯", r"\b(red ?-?dot\w*|kill ?-?flash\w*|kolimator\w*|holo\w*|holografick\w*|puskohl[ae]d\w*|scope\w*|magnifier\w*|zvetsovac\w*|optik\w*|optics?\b|reflex sight)\b"),
     ("eyewear", "Goggles & glasses", "🥽", r"\b(bryl\w*|okuliar\w*|goggle\w*|glasses|eyewear|eye protection)\b"),
     ("masks", "Masks", "😷", r"\b(mask(?!ov|ac)\w*|mesh|obliceje|face ?(guard|protect\w*)|faceprotect\w*|lower face)\b"),
     ("helmets", "Helmets", "⛑️", r"\b(helm\w*|prilb\w*|prilba)\b"),
     ("vests", "Vests & plate carriers", "🦺", r"\b(vest\w*|nosic\w*|plate ?carrier\w*|chest ?rig\w*|hrudnik\w*|jpc|avs)\b"),
     ("gloves", "Gloves", "🧤", r"\b(rukavic\w*|glove\w*)\b"),
     ("slings", "Slings", "➰", r"\b(popruh\w*|sling\w*|remen\w*)\b"),
-    ("lights", "Lights & lasers", "🔦", r"\b(svitiln\w*|flashlight\w*|weapon ?light|laser\w*|peq|baterk\w*|lucern\w*|celovk\w*|svetl[oa]|svetlem)\b"),
+    ("lights", "Lights & lasers", "🔦", r"\b(svitiln\w*|ngal|znackovac\w*|marker ?light\w*|(?:tlakov|dalkov|vzdalen)\w* spinac\w*|remote switch\w*|flashlight\w*|weapon ?light|laser(?! ?-?cut)\w*|peq|baterk\w*|lucern\w*|celovk\w*|svetl[oa]|svetlem)\b"),
     ("comms", "Radios & headsets", "📻", r"\b(vysilac\w*|radio\w*|headset\w*|sluchat\w*|ptt|pmr|radiostanic\w*|nahlavn\w* soupra\w*|"
                                        r"chranic\w* sluchu|handsfree|hands-free|mikrofon\w*|anten\w*|spunt\w* do usi|walkie)\b"),
     ("food", "Food", "🥫", r"\b(potravin\w*|jidl[oaeu]|jidlem|ration\w*|food\w*|mre|adventure menu|jerky|snack\w*|salami|"
                           r"maso|masem|polevk\w*|omack\w*|kase|rizot\w*|testovin\w*|nakyp\w*|gulas\w*|zemlovk\w*|"
                           r"samoohrev\w*|emergency water|baleni vody)\b"),
+    # cleaning products for optics, lenses and goggles (both words in the name, in either order)
+    ("cleaning", "Cleaning products", "🧽", r"\b(cistic\w*|cistici|cleaning|cleaner\w*|lens ?pen\w*|uterk\w*|hadrik\w*|roztok\w*|sprej\w*|spray\w*)\b(?=.*\b(optik\w*|optics?|cock\w*|lens\w*|skl[ao]\w*|bryl\w*|glass\w*|goggle\w*|kolimator\w*|puskohled\w*|scope\w*|anti-?fog\w*|antimlz\w*|mlzen\w*|zorn\w*))|\b(optik\w*|optics?|cock\w*|lens\w*|skl[ao]\w*|bryl\w*|glass\w*|goggle\w*|kolimator\w*|puskohled\w*|scope\w*|anti-?fog\w*|antimlz\w*|mlzen\w*|zorn\w*)\b(?=.*\b(cistic\w*|cistici|cleaning|cleaner\w*|lens ?pen\w*|uterk\w*|hadrik\w*|roztok\w*|sprej\w*|spray\w*)\b)"),
     ("parts", "Parts & upgrades", "⚙️", r"\b(hop-?up\w*|gumic\w*|telo|tela|zapadk\w*|miridl\w*|iron ?sight\w*|pist|pistu|pistem|pisty|pazb\w*|predpazb\w*|rukojet\w*|grip\w*|krytk\w*|spoust\w*|dorazec\w*|vack\w*|adapter\w*|podavac\w*|natahovac\w*|ramink\w*|upgrade\w*|ris|rail\w*|lista|listy|lisht\w*|montaz\w*|mount\w*|kabelaz\w*|wiring|stock|handguard|tlumic\w*|suppressor\w*|silencer\w*|flash ?hider\w*|kompenzator\w*|bipod\w*|dvojnoz\w*|udrzb\w*|cistic\w*|cisteni|sprej\w*|olej\w*|silikon\w*|lube|valec\w*|valc\w*|cylinder\w*|dil|dilu|dily|dilem|nahradn\w*|kulis\w*|prepinac\w*|selector\w*|lozisk\w*|bearing\w*|bushing\w*|gearbox\w*|mechabox\w*|piest\w*|piston\w*|pruzin\w*|spring\w*|hlav\w*|barrel\w*|motor\w*|mosfet\w*|gumick\w*|bucking\w*|nozzle\w*|tryska|trysk[yau]\w*|cylind\w*|ozuben\w*|gears?|valve\w*|ventil\w*|tappet\w*|trigger\w*|nub|o-?ring\w*|o-?krouz\w*|krouz\w*|tesnen\w*|gate|hpa engine|polarstar|zaver\w*|zachyt\w*|patk[ay]\w*|usti|klapk\w*|trn|buffer ?tube|cover|magwell|svetlovodn\w*|srouby|sroub\w*|charging handle|handle\w*|musk[ay]|cep|cepy|udernik\w*|licnic\w*)\b"),
     ("grenades", "Pyro & grenade launchers", "💥", r"\b(granat\w*|grenade\w*|min[ay]|pyro\w*|dymovnic\w*|smoke)\b"),
     ("clothing", "Clothing & boots", "👕", r"\b(nasivk\w*|patch\w*|velcro|morale|kalhot\w*|bluz\w*|uniform\w*|kosil\w*|combat ?(shirt|pants)|pants|jacket\w*|bund(?!l)\w*|cepic\w*|(?<!replacement )(?<!end )(?<!dust )(?<!lens )cap|boot\w*|boty|obuv\w*|ghillie|kuklic\w*|kukl[ay]|balaclava|nakolen\w*|naloketn\w*|knee ?pads?|chranic\w* (kolen|loktu)|mikin\w*|hoodie|satek|satk[ayu]|shemag\w*|klobouk\w*|ksiltovk\w*|trick[oa]|triko|t-?shirt|shirt|spodk\w*|ponozk\w*|kombinez\w*|natelnik\w*|brigadyrk\w*|hejkal\w*|oblek\w*)\b"),
@@ -65,7 +67,7 @@ RULES: list[tuple[str, str, str, str]] = [
 
 # Weak hints, used only when the name has no product word: gun models also name their parts.
 WEAK: list[tuple[str, str]] = [
-    ("pistols", r"\b(glock\w*|g17|hi-?capa|m?1911\w*|desert ?eagle|usp|p226|beretta|m9a?1?|m92\w*|cz ?75\w*|cz ?p-?(0[79]|10)\w*|aep)\b"),
+    ("pistols", r"\b(fn ?5-?7|five-?seven|glock\w*|g17|hi-?capa|m?1911\w*|desert ?eagle|usp|p226|beretta|m9a?1?|m92\w*|cz ?75\w*|cz ?p-?(0[79]|10)\w*|aep)\b"),
     ("snipers", r"\b(vsr\w*|l96\w*|m24|m40\w*|srs ?a\d\w*|desert tech|ssg\d*|mb\d{2,}\w*|svd|mosin\w*|kar ?98\w*)\b"),
     ("shotguns", r"\b(m870|m3 ?super|super 90|spas\w*|aa-?12)\b"),
     ("guns", r"\b(lmg|cm\.?\d{3}\w*|cm ?16\w*|gr ?16\w*|tr ?16\w*|arp ?\d+\w*|gbb|m4\w*|m16\w*|ak-?\d*\w*|mp5\w*|g36\w*|scar\w*|hk416|416|ump\w*|vss|aug|famas|fa-mas|p90|mp7\w*|g3\w*|pdw)\b"),
@@ -99,6 +101,25 @@ CLOTHING_TYPES: list[tuple[str, str, str, str]] = [
     ("clothing", "Other clothing", "👕", r"\b(ponozk\w*|socks?|spodk\w*|boxerk\w*|uniform\w*|kombinez\w*|nakolen\w*|naloket\w*|kolenn\w*|loketn\w*|"
                                          r"knee ?pads?|elbow ?pads?|chranic\w* (kolen|loktu))\b"),
 ]
+# The optics group is matched as "optics" or "lights" (above) and then split the same way as clothing.
+SIGHT_TYPES: list[tuple[str, str, str, str]] = [
+    ("optics", "Optics", "🔭", r"\b(puskohl[ae]d\w*|scope\w*|optik[ay]?|optics?|magnifier\w*|zvetsov\w*|acog|lpvo|prism\w*|"
+                               r"dalekohled\w*|binocular\w*|monokul\w*|\d+(?:[.,]\d+)? ?- ?\d+ ?x ?\d{2}|(?<![\d.,x])(?:[2-9]|\d{2})(?:[.,]\d)? ?x ?\d{2})\b"),
+    ("reddots", "Red dots & holographic sights", "🔴", r"\b(kolimator\w*|red ?-?dot\w*|holo\w*|1 ?x ?\d{2}|holografick\w*|reflex\w*|rmr|mrds|"
+                                                      r"micro ?dot|aimpoint|eotech|exps\w*|t-?[12])\b"),
+    ("headlamps", "Headlamps", "🔦", r"\b(celovk\w*|celov\w* svitiln\w*|headlamp\w*|head ?torch\w*|stirnlamp\w*)\b"),
+    ("lasers", "Lasers", "🔺", r"\b(laser(?! ?-?cut)\w*|peq\w*|dbal\w*|ukazovatk\w*)\b"),
+    ("lights", "Lights", "💡", r"\b(svitiln\w*|flashlight\w*|weapon ?light\w*|baterk\w*|lucern\w*|svetl[oa]|svetlem|torch\w*|"
+                              r"lights?|lamp\w*|lightstick\w*|chemick\w* svetl\w*)\b"),
+    ("cleaning", "Cleaning products", "🧽", r"\b(cistic\w*|cistici|cleaning|cleaner\w*|lens ?pen\w*|uterk\w*|hadrik\w*|roztok\w*|sprej\w*|spray\w*)\b"),
+    ("sightsother", "Others", "🧩", r"\b(killflash|kill ?flash|krytk\w*|cover\w*|obal\w*|montaz\w*|mount\w*|riser\w*|krouzk\w*|rings?|"
+                                    r"battery ?box\w*|spinac\w*|switch\w*|tlakov\w*|sluneck\w*|sunshade|honeycomb|filtr\w*|filter\w*|"
+                                    r"klips\w*|clips?|adapter\w*|drzak\w*|holder\w*)\b"),
+]
+for _slug, _label, _icon, _ in SIGHT_TYPES:
+    CATEGORIES[_slug] = (_label, _icon)
+_SIGHTS = [(slug, re.compile(rx)) for slug, _, _, rx in SIGHT_TYPES]
+
 for _slug, _label, _icon, _ in CLOTHING_TYPES:
     if _slug != "clothing":
         CATEGORIES[_slug] = (_label, _icon)
@@ -112,7 +133,7 @@ CATEGORIES["other"] = ("Other", "🧩")
 GROUPS: dict[str, tuple[str, str, list[str]]] = {
     "weapons": ("Guns", "🔫", ["pistols", "guns", "smgs", "shotguns", "snipers", "airguns", "grenades"]),
     "ammo": ("Magazines, BBs & gas", "📦", ["magazines", "bbs", "gas"]),
-    "sights": ("Optics & lights", "🔭", ["optics", "lights"]),
+    "sights": ("Optics & lights", "🔭", ["optics", "reddots", "lights", "lasers", "headlamps", "cleaning", "sightsother"]),
     "upgrades": ("Parts & accessories", "⚙️", ["parts", "batteries", "chargers"]),
     "gear": ("Tactical gear", "🦺", ["vests", "pouches", "holsters", "slings"]),
     "protection": ("Protection", "🥽", ["masks", "eyewear", "helmets", "gloves"]),
@@ -147,8 +168,12 @@ _HOLSTER_HINT = re.compile(r"\b(pistol\w*|revolver\w*|serpa|safariland|blackhawk
                            r"cz ?75|p-?0[79]|p-?10|beretta|m9|m92\w*|usp|walther|p99|hi-?capa)\b")
 
 
+_BRAND_OPTICS = re.compile(r"\b(vector|theta|guerilla|tactical|swiss arms|aim-?o|sightmark|wadsn|element) optics?\b")
+
+
 def _norm(text: str) -> str:
-    return " " + re.sub(r"\s+", " ", strip_accents(text.lower())).strip() + " "
+    t = re.sub(r"\s+", " ", strip_accents(text.lower())).strip()
+    return " " + _BRAND_OPTICS.sub(lambda m: m.group(1), t) + " "
 
 
 def _takes_over(old: str, new: str) -> bool:
@@ -245,7 +270,21 @@ def categorize(title: str, shop_category: str | None = None) -> str:
         found = "smgs"
     if found == "clothing":
         found = clothing_type(title)
+    if found in ("optics", "lights"):
+        found = sight_type(title, found)
     return found or "other"
+
+
+def sight_type(title: str, found: str) -> str:
+    """Which kind of optics-group product a name is, read like clothing_type: the head first."""
+    t = _norm(title)
+    czech = bool(_CZECH.search(title.lower()))
+    cut = _HEAD_END.search(t, 1)
+    for part in ((t[:cut.start() + 1] + " ") if cut else t, t):
+        hits = sorted((m.start(), slug) for slug, rx in _SIGHTS for m in rx.finditer(part))
+        if hits:
+            return (hits[0] if czech else hits[-1])[1]
+    return found
 
 
 def clothing_type(title: str) -> str:

@@ -33,7 +33,7 @@ def test_categories():
     assert categorize("Valken Tango maska - černá") == "masks"
     assert categorize("Sumka na zásobník M4") == "pouches"
     assert categorize("Mid-cap zásobník M4 140 ran") == "magazines"
-    assert categorize("Kolimátor T1 Red Dot") == "optics"
+    assert categorize("Kolimátor T1 Red Dot") == "reddots"
     assert categorize("Pistole Glock 17 GBB green gas") == "pistols"
     assert categorize("Green gas Nimrod 500 ml") == "gas"
     assert categorize("Gearbox V2 pro M4") == "parts"
@@ -942,5 +942,22 @@ def test_adsense_strict_csp_matches_the_inline_scripts(tmp_path):
     ("Begadi Picatinny Rear & Front Sight Bundle", "other"), ("Replacement cap for Begadi ECO grenade dummy", "grenades"),
 ])
 def test_clothing_subcategories(title, expected):
+    from airsoftcompare.categories import categorize
+    assert categorize(title) == expected
+
+
+@pytest.mark.parametrize("title,expected", [
+    ("Puškohled 4x32, Strike", "optics"), ("Begadi Sniper Scope / Riflescope CROW50 4-16 x 50", "optics"),
+    ("Kolimátor D2 Mini 1x21RUGGED - černý, Theta Optics", "reddots"), ("Micro Red-dot Frenzy Plus 1x18x20 [Vector Optics]", "reddots"),
+    ("Taktická svítilna M961, Element", "lights"), ("MIL-TEC lightstick (chemické světlo) - Žlutá", "lights"),
+    ("Laser Umarex Nano Laser I", "lasers"), ("L3-NGAL s červeným laserem na RIS", "lasers"),
+    ("Čelovka Vision 200 lumens - Energizer", "headlamps"), ("Hadřík na brýle - mikrovlákno, WileyX", "cleaning"),
+    ("Wiley X Antifog Cleaning Kit", "cleaning"), ("Killflash pro ACOG - Dark Earth, Aim-O", "sightsother"),
+    ("Low Profile 30mm Scope Rings - Black", "sightsother"),
+    # not optics at all
+    ("Laser Cut Foldable Mesh Dump Pouch - MC", "pouches"), ("FN 5-7 se svítilnou, Foliage Green, GBB, Tokyo Marui", "pistols"),
+    ("AntiFog Safety Goggles - Low Profile", "eyewear"), ("Čisticí sada na zbraň", "parts"),
+])
+def test_optics_subcategories(title, expected):
     from airsoftcompare.categories import categorize
     assert categorize(title) == expected
