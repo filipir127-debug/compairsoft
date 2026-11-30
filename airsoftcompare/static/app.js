@@ -15,7 +15,7 @@
       "foot.photos": "Product photos © the shops listed.", "foot.disclaimer": "Prices are read from each shop's public feed or product pages and may be out of date. Always check the shop before buying.",
       updated: "Prices last updated {d}.", all: "All products", "sec.most": "Compared in the most shops", "sec.diff": "Biggest price differences",
       "nf.title": "Page not found", "nf.home": "Back to the homepage", home: "Home",
-      "hero.title": "Find the cheapest airsoft gear", "brief.h1": "<em>{shops} shops.</em> One place.", "brief.h1.one": "<em>1 shop.</em> One place.", quick: "Popular:", "strip.upd": "Updated {d}", "strip.shops": "{n} shops", "strip.shops.one": "1 shop", "strip.offers": "{n} offers", "sec.deals": "Deals of the week", "hero.text": "We compare <b>{offers}</b> offers from <b>{shops}</b> airsoft shops, so you don't have to open every one.", categories: "Categories",
+      "hero.title": "Find the cheapest airsoft gear", "desc.home": "Compare prices of airsoft guns, magazines, BBs, optics, clothing and gear across Czech airsoft shops in one place. The cheapest offer always comes first.", "desc.list": "{name}: {n} products from {shops} airsoft shops in one place. Compare prices and find the cheapest offer.", "desc.list.one": "{name}: 1 product from {shops} airsoft shops in one place. Compare prices and find the cheapest offer.", "desc.product": "{name}: price comparison across {shops} shops, from {price}. Price history, stock and the cheapest offer in one place.", "desc.product.one": "{name}: price comparison, from {price}. Price history, stock and the cheapest offer in one place.", "brief.h1": "<em>{shops} shops.</em> One place.", "brief.h1.one": "<em>1 shop.</em> One place.", quick: "Popular:", "strip.upd": "Updated {d}", "strip.shops": "{n} shops", "strip.shops.one": "1 shop", "strip.offers": "{n} offers", "sec.deals": "Deals of the week", "hero.text": "We compare <b>{offers}</b> offers from <b>{shops}</b> airsoft shops, so you don't have to open every one.", categories: "Categories",
       nprod: "{n} products", nprod1: "1 product", browseAll: "Browse all {n} products", showAll: "Show all ›",
       filters: "Filters", price: "Price", from: "from", to: "to", avail: "Availability", inStockOnly: "In stock only", clear: "Clear filters",
       showMore: "Show more", showLess: "Show less", any: "Any", allOf: "All", results: "Show {n} products",
@@ -44,7 +44,7 @@
       "foot.photos": "Fotky produktů © uvedené obchody.", "foot.disclaimer": "Ceny čteme z veřejných feedů a stránek obchodů a nemusí být aktuální. Před nákupem vždy ověřte cenu v obchodě.",
       updated: "Ceny naposledy aktualizovány {d}.", all: "Všechny produkty", "sec.most": "Porovnáno v nejvíce obchodech", "sec.diff": "Největší rozdíly v cenách",
       "nf.title": "Stránka nenalezena", "nf.home": "Zpět na úvod", home: "Úvod",
-      "hero.title": "Najděte nejlevnější airsoftové vybavení", "brief.h1": "<em>{shops} obchodů.</em> Jedno místo.", "brief.h1.few": "<em>{shops} obchody.</em> Jedno místo.", quick: "Časté hledání:", "strip.upd": "Aktualizováno {d}", "strip.shops": "{n} obchodů", "strip.shops.one": "1 obchod", "strip.shops.few": "{n} obchody", "strip.offers": "{n} nabídek", "sec.deals": "Slevy týdne", "hero.text": "Porovnáváme <b>{offers}</b> nabídek z <b>{shops}</b> airsoftových obchodů, abyste nemuseli procházet každý zvlášť.", categories: "Kategorie",
+      "hero.title": "Najděte nejlevnější airsoftové vybavení", "desc.home": "Porovnáváme ceny airsoftových zbraní, zásobníků, kuliček, optiky, oblečení a dalšího vybavení v českých airsoftových obchodech na jednom místě. Nejlevnější nabídka je vždy první.", "desc.list": "{name}: {n} produktů z {shops} airsoftových obchodů na jednom místě. Porovnejte ceny a najděte nejlevnější nabídku.", "desc.list.one": "{name}: 1 produkt z {shops} airsoftových obchodů na jednom místě. Porovnejte ceny a najděte nejlevnější nabídku.", "desc.list.few": "{name}: {n} produkty z {shops} airsoftových obchodů na jednom místě. Porovnejte ceny a najděte nejlevnější nabídku.", "desc.product": "{name}: porovnání cen – {shops} obchodů, od {price}. Historie cen, dostupnost a nejlevnější nabídka na jednom místě.", "desc.product.one": "{name}: porovnání cen, od {price}. Historie cen, dostupnost a nejlevnější nabídka na jednom místě.", "desc.product.few": "{name}: porovnání cen – {shops} obchody, od {price}. Historie cen, dostupnost a nejlevnější nabídka na jednom místě.", "brief.h1": "<em>{shops} obchodů.</em> Jedno místo.", "brief.h1.few": "<em>{shops} obchody.</em> Jedno místo.", quick: "Časté hledání:", "strip.upd": "Aktualizováno {d}", "strip.shops": "{n} obchodů", "strip.shops.one": "1 obchod", "strip.shops.few": "{n} obchody", "strip.offers": "{n} nabídek", "sec.deals": "Slevy týdne", "hero.text": "Porovnáváme <b>{offers}</b> nabídek z <b>{shops}</b> airsoftových obchodů, abyste nemuseli procházet každý zvlášť.", categories: "Kategorie",
       nprod: "{n} produktů", nprod1: "1 produkt", nprod2: "{n} produkty", browseAll: "Zobrazit všech {n} produktů", showAll: "Zobrazit vše ›",
       filters: "Filtry", price: "Cena", from: "od", to: "do", avail: "Dostupnost", inStockOnly: "Pouze skladem", clear: "Zrušit filtry",
       showMore: "Zobrazit více", showLess: "Zobrazit méně", any: "Libovolně", allOf: "Vše", results: "Zobrazit {n} produktů",
@@ -73,7 +73,7 @@
       "foot.photos": "Fotky produktov © uvedené obchody.", "foot.disclaimer": "Ceny čítame z verejných feedov a stránok obchodov a nemusia byť aktuálne. Pred nákupom vždy overte cenu v obchode.",
       updated: "Ceny naposledy aktualizované {d}.", all: "Všetky produkty", "sec.most": "Porovnané v najviac obchodoch", "sec.diff": "Najväčšie rozdiely v cenách",
       "nf.title": "Stránka sa nenašla", "nf.home": "Späť na úvod", home: "Úvod",
-      "hero.title": "Nájdite najlacnejšie airsoftové vybavenie", "brief.h1": "<em>{shops} obchodov.</em> Jedno miesto.", "brief.h1.few": "<em>{shops} obchody.</em> Jedno miesto.", quick: "Často vyhľadávané:", "strip.upd": "Aktualizované {d}", "strip.shops": "{n} obchodov", "strip.shops.one": "1 obchod", "strip.shops.few": "{n} obchody", "strip.offers": "{n} ponúk", "sec.deals": "Zľavy týždňa", "hero.text": "Porovnávame <b>{offers}</b> ponúk z <b>{shops}</b> airsoftových obchodov, aby ste nemuseli prechádzať každý zvlášť.", categories: "Kategórie",
+      "hero.title": "Nájdite najlacnejšie airsoftové vybavenie", "desc.home": "Porovnávame ceny airsoftových zbraní, zásobníkov, guličiek, optiky, oblečenia a ďalšieho vybavenia v českých airsoftových obchodoch na jednom mieste. Najlacnejšia ponuka je vždy prvá.", "desc.list": "{name}: {n} produktov z {shops} airsoftových obchodov na jednom mieste. Porovnajte ceny a nájdite najlacnejšiu ponuku.", "desc.list.one": "{name}: 1 produkt z {shops} airsoftových obchodov na jednom mieste. Porovnajte ceny a nájdite najlacnejšiu ponuku.", "desc.list.few": "{name}: {n} produkty z {shops} airsoftových obchodov na jednom mieste. Porovnajte ceny a nájdite najlacnejšiu ponuku.", "desc.product": "{name}: porovnanie cien – {shops} obchodov, od {price}. História cien, dostupnosť a najlacnejšia ponuka na jednom mieste.", "desc.product.one": "{name}: porovnanie cien, od {price}. História cien, dostupnosť a najlacnejšia ponuka na jednom mieste.", "desc.product.few": "{name}: porovnanie cien – {shops} obchody, od {price}. História cien, dostupnosť a najlacnejšia ponuka na jednom mieste.", "brief.h1": "<em>{shops} obchodov.</em> Jedno miesto.", "brief.h1.few": "<em>{shops} obchody.</em> Jedno miesto.", quick: "Často vyhľadávané:", "strip.upd": "Aktualizované {d}", "strip.shops": "{n} obchodov", "strip.shops.one": "1 obchod", "strip.shops.few": "{n} obchody", "strip.offers": "{n} ponúk", "sec.deals": "Zľavy týždňa", "hero.text": "Porovnávame <b>{offers}</b> ponúk z <b>{shops}</b> airsoftových obchodov, aby ste nemuseli prechádzať každý zvlášť.", categories: "Kategórie",
       nprod: "{n} produktov", nprod1: "1 produkt", nprod2: "{n} produkty", browseAll: "Zobraziť všetkých {n} produktov", showAll: "Zobraziť všetko ›",
       filters: "Filtre", price: "Cena", from: "od", to: "do", avail: "Dostupnosť", inStockOnly: "Iba skladom", clear: "Zrušiť filtre",
       showMore: "Zobraziť viac", showLess: "Zobraziť menej", any: "Ľubovoľne", allOf: "Všetko", results: "Zobraziť {n} produktov",
@@ -102,7 +102,7 @@
       "foot.photos": "Produktfotos © die genannten Shops.", "foot.disclaimer": "Die Preise stammen aus öffentlichen Feeds und Produktseiten der Shops und können veraltet sein. Bitte vor dem Kauf im Shop prüfen.",
       updated: "Preise zuletzt aktualisiert am {d}.", all: "Alle Produkte", "sec.most": "In den meisten Shops verglichen", "sec.diff": "Größte Preisunterschiede",
       "nf.title": "Seite nicht gefunden", "nf.home": "Zur Startseite", home: "Start",
-      "hero.title": "Finde die günstigste Airsoft-Ausrüstung", "brief.h1": "<em>{shops} Shops.</em> Alles an einem Ort.", quick: "Beliebt:", "strip.upd": "Aktualisiert {d}", "strip.shops": "{n} Shops", "strip.shops.one": "1 Shop", "strip.offers": "{n} Angebote", "sec.deals": "Angebote der Woche", "hero.text": "Wir vergleichen <b>{offers}</b> Angebote aus <b>{shops}</b> Airsoft-Shops, damit du nicht jeden einzeln öffnen musst.", categories: "Kategorien",
+      "hero.title": "Finde die günstigste Airsoft-Ausrüstung", "desc.home": "Preisvergleich für Airsoft-Waffen, Magazine, BBs, Optiken, Kleidung und Ausrüstung aus tschechischen Airsoft-Shops an einem Ort. Das günstigste Angebot steht immer oben.", "desc.list": "{name}: {n} Produkte aus {shops} Airsoft-Shops an einem Ort. Vergleiche die Preise und finde das günstigste Angebot.", "desc.list.one": "{name}: 1 Produkt aus {shops} Airsoft-Shops an einem Ort. Vergleiche die Preise und finde das günstigste Angebot.", "desc.product": "{name}: Preisvergleich in {shops} Shops, ab {price}. Preisverlauf, Verfügbarkeit und das günstigste Angebot an einem Ort.", "desc.product.one": "{name}: Preisvergleich, ab {price}. Preisverlauf, Verfügbarkeit und das günstigste Angebot an einem Ort.", "brief.h1": "<em>{shops} Shops.</em> Alles an einem Ort.", quick: "Beliebt:", "strip.upd": "Aktualisiert {d}", "strip.shops": "{n} Shops", "strip.shops.one": "1 Shop", "strip.offers": "{n} Angebote", "sec.deals": "Angebote der Woche", "hero.text": "Wir vergleichen <b>{offers}</b> Angebote aus <b>{shops}</b> Airsoft-Shops, damit du nicht jeden einzeln öffnen musst.", categories: "Kategorien",
       nprod: "{n} Produkte", nprod1: "1 Produkt", browseAll: "Alle {n} Produkte anzeigen", showAll: "Alle anzeigen ›",
       filters: "Filter", price: "Preis", from: "von", to: "bis", avail: "Verfügbarkeit", inStockOnly: "Nur auf Lager", clear: "Filter zurücksetzen",
       showMore: "Mehr anzeigen", showLess: "Weniger anzeigen", any: "Beliebig", allOf: "Alle", results: "{n} Produkte anzeigen",
@@ -405,6 +405,7 @@
     markGroup(null);
     if (TR_LANGS.includes(lang) && m.tr) Object.assign(TR, m.tr[lang] || {});
     document.title = `CompAirsoft – ${t("hero.title")}`;
+    setDesc(t("desc.home"));
     // categories as numbered crates
     let no = 0;
     const tiles = Object.entries(GROUPS).map(([g, [, , subs]]) => {
@@ -735,6 +736,7 @@
     const named = c ? [catName(c), ...steps.slice(1).map(([l]) => l)].join(" · ") : t("all");
     const title = q ? `“${esc(q)}”` : esc(named);
     document.title = `${q || named} – CompAirsoft`;
+    setDesc(q ? t("desc.home") : t("desc.list", { name: named, n: total, shops: m.stats.shops }));
     const open = filtersOpen() ? "open" : "";
     const crumbs = steps.map(([l, h], i) => `<span>›</span>${i < steps.length - 1 ? `<a href="${url(h)}">${esc(l)}</a>` : `<span>${esc(l)}</span>`}`).join("");
     app.innerHTML = `${group ? `<nav class="crumbs"><a href="/">${t("home")}</a><span>›</span><a href="/?cat=${group}">${esc(catName(group))}</a>${crumbs}</nav>` : ""}
@@ -964,6 +966,7 @@
     markGroup(g);
     document.title = `${title} – ${t("priceCmp")} | CompAirsoft`;
     const live = d.o.filter((o) => o.a);
+    setDesc(t("desc.product", { name: title, shops: live.length || d.o.length, price: money(p.p) }));
     setCanonical(`/product/${id}`);
     const img = safeUrl(p.orig) || pic(p);
     const crumbs = [["CompAirsoft", "/"], [CAT_NAMES[g][0], `/?cat=${g}`], ...(GROUPS[g][2].length > 1 ? [[(CAT_NAMES[p.c] || CAT_NAMES.other)[0], `/?cat=${p.c}`]] : [])];
@@ -1022,6 +1025,7 @@
   async function savedPage() {
     markGroup(null);
     document.title = `${t("saved.title")} – CompAirsoft`;
+    setDesc(t("desc.home"));
     setCanonical("/");
     if (!document.getElementById("robots-saved")) {  // a personal list: nothing for search engines
       const m = document.createElement("meta"); m.name = "robots"; m.content = "noindex"; m.id = "robots-saved"; document.head.appendChild(m);
@@ -1047,6 +1051,7 @@
   function shopsPage(m) {
     markGroup(null);
     document.title = `${t("shops.title")} – CompAirsoft`;
+    setDesc(t("desc.home"));
     app.innerHTML = `<div class="results-head"><h1>${t("shops.title")}</h1><span class="muted">${t("nshops", { n: m.shops.length })}</span></div>
       <div class="shop-grid">${m.shops.map((s) => `<div class="shop-card">
         <div class="sc-head"><a class="sc-name" href="/?shop=${s.id}&all=1">${esc(s.name)}</a>${
@@ -1183,6 +1188,14 @@
     let l = document.querySelector('link[rel="canonical"]');
     if (!l) { l = document.createElement("link"); l.rel = "canonical"; document.head.appendChild(l); }
     l.href = SITE_URL + path;
+  }
+  // The page's description (search results and link previews show it): one per category and product,
+  // so they don't all share the site's general text.
+  function setDesc(text) {
+    for (const sel of ['meta[name="description"]', 'meta[property="og:description"]']) {
+      const e = document.querySelector(sel);
+      if (e) e.content = text;
+    }
   }
   function setJsonLd(data) {
     let s = document.getElementById("ld-page");
