@@ -42,6 +42,8 @@ def test_no_inline_code_or_styles():
         assert not re.search(r"\son[a-z]+=\"", text), f"inline event handler in {f.name}"
         assert 'style="' not in text, f"inline style in {f.name}"
     pages = "".join((ROOT / "site" / f).read_text(encoding="utf-8") for f in ("base.html", "index.html", "about.html"))
+    # the only inline code: the two boot scripts used with AdSense, allowed by their hash in the CSP
+    pages = pages.replace("<script>{{ boot_head|safe }}</script>", "").replace("<script>{{ boot_body|safe }}</script>", "")
     for tag in re.findall(r"<script[^>]*>", pages):
         assert "src=" in tag or 'type="application/json"' in tag or 'type="application/ld+json"' in tag, tag
 

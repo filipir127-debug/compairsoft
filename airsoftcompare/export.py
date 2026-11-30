@@ -212,6 +212,36 @@ CSP = ("default-src 'self'; script-src 'self' https://static.cloudflareinsights.
        "connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; "
        "frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests")
 
+
+def ads_csp(script_hashes: list[str]) -> str:
+    """With Google AdSense: Google supports only a strict CSP for its ad code (the domains it loads from
+    change over time). The page's own two inline scripts are allowed by hash and everything they load is
+    trusted through 'strict-dynamic'; 'unsafe-inline' and https: are only fallbacks for old browsers
+    (ignored when hashes are present). Ads also need inline styles and frames from Google's servers."""
+    hashes = " ".join(f"'sha256-{h}'" for h in script_hashes)
+    return (f"default-src 'self'; script-src {hashes} 'strict-dynamic' 'unsafe-inline' 'unsafe-eval' https:; "
+            "style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self' https://fonts.gstatic.com; "
+            "connect-src 'self' https:; frame-src https:; object-src 'none'; base-uri 'none'; "
+            "frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests")
+
+
+def boot_scripts(init_js: str, version: str, adsense: str | None) -> tuple[str, str]:
+    """The inline <head> and end-of-<body> scripts used with AdSense: the head one is static/init.js
+    (theme and language before the first paint) plus the AdSense loader, the body one loads the app."""
+    head = init_js.strip()
+    if adsense:
+        head += ("\n(function () { var s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous';\n"
+                 f"  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={adsense}';\n"
+                 "  document.head.appendChild(s); })();")
+    body = (f"(function () {{ var s = document.createElement('script'); s.src = '/static/app.js?v={version}';\n"
+            "  document.body.appendChild(s); })();")
+    return head, body
+
+
+def _sha256(text: str) -> str:
+    import base64, hashlib
+    return base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode()
+
 TILE_SUBCATEGORY = {"weapons": "guns", "ammo": "magazines", "sights": "optics", "upgrades": "parts",
                     "gear": "vests", "protection": "helmets", "apparel": "clothing",
                     "radios": "comms", "food": "food", "misc": "grenades"}
@@ -479,10 +509,18 @@ def export_site(cfg: dict, out: str | Path) -> None:
             # Embedded in a <script type="application/json">: "</" must not end that element early.
             "config": json.dumps({"cats": CATEGORIES, "groups": GROUPS, "groupOf": GROUP_OF, "icons": GROUP_ICONS,
                                   "currency": settings["base_currency"], "contact": _scramble(settings.get("contact_email") or ""),
-                                  "site": site_url, "alerts": bool(settings.get("price_alerts"))},
+                                  "site": site_url, "alerts": bool(settings.get("price_alerts")),
+                                  "ads": bool(settings.get("adsense_client"))},
                                  ensure_ascii=False).replace("</", "<\\/")}
     cs_words, cs_names = app_czech()
     site["CS_NAMES"] = cs_names
+    adsense = settings.get("adsense_client")
+    adsense = adsense if adsense and re.fullmatch(r"ca-pub-\d{10,20}", str(adsense)) else None
+    if adsense:
+        site["boot_head"], site["boot_body"] = boot_scripts((HERE / "static" / "init.js").read_text(encoding="utf-8"), version, adsense)
+        site["ads"] = True
+        (out / "ads.txt").write_text(f"google.com, {adsense.removeprefix('ca-')}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
+    page_csp = ads_csp([_sha256(site["boot_head"]), _sha256(site["boot_body"])]) if adsense else CSP
     for page in ("index", "product", "shops", "privacy", "about", "404"):
         html = env.get_template(f"{page}.html").render(page=page, **site)
         (out / f"{page}.html").write_text(czech_shell(html, cs_words, cs_names), encoding="utf-8")
@@ -553,7 +591,7 @@ def export_site(cfg: dict, out: str | Path) -> None:
         "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()\n"
         "  Strict-Transport-Security: max-age=31536000; includeSubDomains\n"
         "  Cross-Origin-Opener-Policy: same-origin\n"
-        f"  Content-Security-Policy: {CSP}\n"
+        f"  Content-Security-Policy: {page_csp}\n"
         # HTML pages: always revalidated. Cloudflare's JavaScript Detections, Rocket Loader and Email
         # Obfuscation are switched off for the zone (they insert inline scripts the CSP above blocks), so
         # HTML may be compressed; it used to carry "no-transform", which also stopped compression.

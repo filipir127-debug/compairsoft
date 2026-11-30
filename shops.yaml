@@ -13,6 +13,7 @@
 
 settings:
   site_url: https://www.compairsoft.eu   # used in the sitemap for search engines
+  adsense_client: ca-pub-5311099292465392   # Google AdSense; consent banner is Google's own (set up in AdSense)
   price_alerts: true                    # the "watch price" box on product pages (needs the compairsoft-alerts Worker + RESEND_KEY)
   contact_email: contact@compairsoft.eu                       # shown on the privacy page; an address you read
   image_hosts:                            # small photo copies, one Pages project each (20 000 files max per project)

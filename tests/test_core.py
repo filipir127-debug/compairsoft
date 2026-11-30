@@ -898,3 +898,33 @@ def test_unique_slug_first_reads_one_variant_per_product():
     finally:
         sm.iter_sitemap = orig
     assert totals == [2]
+
+
+def test_adsense_strict_csp_matches_the_inline_scripts(tmp_path):
+    """With AdSense the CSP allows exactly the page's two inline boot scripts by hash ('strict-dynamic'
+    then trusts what they load), ads.txt names the publisher, and pages carry the consent link."""
+    import base64, hashlib, re
+    from airsoftcompare import db as dbmod
+    from airsoftcompare.export import export_site
+    from airsoftcompare.matching import rebuild_products
+    from airsoftcompare.sources.common import Offer
+    from airsoftcompare.updater import _shop_id, save_offer
+    dbfile = tmp_path / "t.db"
+    conn = dbmod.connect(str(dbfile))
+    sid = _shop_id(conn, {"name": "Shop", "url": "https://x.cz", "type": "feed"})
+    save_offer(conn, sid, Offer(url="https://x.cz/m4", title="M4 zásobník", price=200, currency="CZK",
+                                in_stock=True, ean=None, brand=None, image=None), {"CZK": 1.0})
+    rebuild_products(conn)
+    export_site({"settings": {"database": str(dbfile), "base_currency": "CZK", "adsense_client": "ca-pub-5311099292465392"},
+                 "shops": [{"name": "Shop"}]}, tmp_path / "dist")
+    out = tmp_path / "dist"
+    assert (out / "ads.txt").read_text() == "google.com, pub-5311099292465392, DIRECT, f08c47fec0942fa0\n"
+    csp = re.search(r"Content-Security-Policy: (.*)", (out / "_headers").read_text()).group(1)
+    for page in ("index.html", "product.html", "about.html"):
+        html = (out / page).read_text()
+        inline = re.findall(r"<script>(.*?)</script>", html, re.S)
+        assert len(inline) == 2 and "adsbygoogle.js?client=ca-pub-5311099292465392" in inline[0] and "/static/app.js" in inline[1]
+        for code in inline:
+            assert "'sha256-%s'" % base64.b64encode(hashlib.sha256(code.encode()).digest()).decode() in csp, page
+        assert "data-consent" in html
+    assert "'strict-dynamic'" in csp and "script-src 'self'" not in csp

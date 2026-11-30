@@ -10,7 +10,7 @@
   // ---------------------------------------------------------------- translations
   const T = {
     en: {
-      "offersOf": "offers out of {total}", "offersOf.one": "offer out of {total}", "nav.saved": "Saved", "save.add": "Save", "save.remove": "Remove from saved", "save.saved": "Saved", "saved.title": "Saved products", "saved.empty": "Nothing saved yet. Click the bookmark on any product and you'll find it here with its current price.", "saved.note": "Saved only in this browser. Prices are updated several times a day.", "saved.gone": "Some saved products are no longer listed and were removed.", "search.ph": "Search guns, magazines, red dots…", "search.btn": "Search", "nav.shops": "Shops", loading: "Loading…",
+      "cookies": "Cookie settings", "offersOf": "offers out of {total}", "offersOf.one": "offer out of {total}", "nav.saved": "Saved", "save.add": "Save", "save.remove": "Remove from saved", "save.saved": "Saved", "saved.title": "Saved products", "saved.empty": "Nothing saved yet. Click the bookmark on any product and you'll find it here with its current price.", "saved.note": "Saved only in this browser. Prices are updated several times a day.", "saved.gone": "Some saved products are no longer listed and were removed.", "search.ph": "Search guns, magazines, red dots…", "search.btn": "Search", "nav.shops": "Shops", loading: "Loading…",
       "foot.about": "Tired of going to each individual site to check where prices are better? Now you don't have to!\nEverything at one place.", "foot.browse": "Browse", "foot.know": "Good to know",
       "foot.photos": "Product photos © the shops listed.", "foot.disclaimer": "Prices are read from each shop's public feed or product pages and may be out of date. Always check the shop before buying.",
       updated: "Prices last updated {d}.", all: "All products", "sec.most": "Compared in the most shops", "sec.diff": "Biggest price differences",
@@ -39,7 +39,7 @@
       "theme": "Dark / light mode", lang: "Language", privacy: "Privacy", about: "About & contact", deals: "Deals of the week", cheapestPicks: "Cheapest picks", onlyDiscount: "Discounted 10 % or more", soldIn2: "Sold in 2+ shops", availAll: "All products", availStock: "In stock anywhere", moreN: "{n} more", lessBtn: "Show less", priceUpTo: "Up to {v}", removeAll: "Clear all", origName: "Original name", ratesNote: "Prices in {c} are converted from CZK at the Czech National Bank rate of {d}.", zoom: "Show the original photo", showEmail: "Show email address",
     },
     cs: {
-      "offersOf": "nabídek z {total}", "offersOf.one": "nabídka z {total}", "offersOf.few": "nabídky z {total}", "nav.saved": "Uložené", "save.add": "Uložit", "save.remove": "Odebrat z uložených", "save.saved": "Uloženo", "saved.title": "Uložené produkty", "saved.empty": "Zatím nemáte nic uloženo. U produktu klikněte na záložku a najdete ho tady i s aktuální cenou.", "saved.note": "Uloženo jen v tomto prohlížeči. Ceny se aktualizují několikrát denně.", "saved.gone": "Některé uložené produkty už nejsou v nabídce, a tak byly odebrány.", "search.ph": "Hledat zbraně, zásobníky, kolimátory…", "search.btn": "Hledat", "nav.shops": "Obchody", loading: "Načítání…",
+      "cookies": "Nastavení cookies", "offersOf": "nabídek z {total}", "offersOf.one": "nabídka z {total}", "offersOf.few": "nabídky z {total}", "nav.saved": "Uložené", "save.add": "Uložit", "save.remove": "Odebrat z uložených", "save.saved": "Uloženo", "saved.title": "Uložené produkty", "saved.empty": "Zatím nemáte nic uloženo. U produktu klikněte na záložku a najdete ho tady i s aktuální cenou.", "saved.note": "Uloženo jen v tomto prohlížeči. Ceny se aktualizují několikrát denně.", "saved.gone": "Některé uložené produkty už nejsou v nabídce, a tak byly odebrány.", "search.ph": "Hledat zbraně, zásobníky, kolimátory…", "search.btn": "Hledat", "nav.shops": "Obchody", loading: "Načítání…",
       "foot.about": "Už vás nebaví procházet každý obchod zvlášť, abyste zjistili, kde je to levnější? Teď už nemusíte!\nVšechno na jednom místě.", "foot.browse": "Procházet", "foot.know": "Dobré vědět",
       "foot.photos": "Fotky produktů © uvedené obchody.", "foot.disclaimer": "Ceny čteme z veřejných feedů a stránek obchodů a nemusí být aktuální. Před nákupem vždy ověřte cenu v obchodě.",
       updated: "Ceny naposledy aktualizovány {d}.", all: "Všechny produkty", "sec.most": "Porovnáno v nejvíce obchodech", "sec.diff": "Největší rozdíly v cenách",
@@ -68,7 +68,7 @@
       "theme": "Tmavý / světlý režim", lang: "Jazyk", privacy: "Ochrana soukromí", about: "O nás a kontakt", deals: "Slevy týdne", cheapestPicks: "Nejlevnější", onlyDiscount: "Se slevou 10 % a více", soldIn2: "Prodáváno ve 2+ obchodech", availAll: "Všechno zboží", availStock: "Skladem kdekoliv", moreN: "Dalších {n}", lessBtn: "Zobrazit méně", priceUpTo: "Do {v}", removeAll: "Zrušit vše", origName: "Původní název", ratesNote: "Ceny v {c} jsou přepočtené z Kč kurzem ČNB ze dne {d}.", zoom: "Zobrazit původní fotku", showEmail: "Zobrazit e-mail",
     },
     sk: {
-      "offersOf": "ponúk z {total}", "offersOf.one": "ponuka z {total}", "offersOf.few": "ponuky z {total}", "nav.saved": "Uložené", "save.add": "Uložiť", "save.remove": "Odobrať z uložených", "save.saved": "Uložené", "saved.title": "Uložené produkty", "saved.empty": "Zatiaľ nemáte nič uložené. Pri produkte kliknite na záložku a nájdete ho tu aj s aktuálnou cenou.", "saved.note": "Uložené len v tomto prehliadači. Ceny sa aktualizujú niekoľkokrát denne.", "saved.gone": "Niektoré uložené produkty už nie sú v ponuke, a tak boli odobrané.", "search.ph": "Hľadať zbrane, zásobníky, kolimátory…", "search.btn": "Hľadať", "nav.shops": "Obchody", loading: "Načítava sa…",
+      "cookies": "Nastavenia cookies", "offersOf": "ponúk z {total}", "offersOf.one": "ponuka z {total}", "offersOf.few": "ponuky z {total}", "nav.saved": "Uložené", "save.add": "Uložiť", "save.remove": "Odobrať z uložených", "save.saved": "Uložené", "saved.title": "Uložené produkty", "saved.empty": "Zatiaľ nemáte nič uložené. Pri produkte kliknite na záložku a nájdete ho tu aj s aktuálnou cenou.", "saved.note": "Uložené len v tomto prehliadači. Ceny sa aktualizujú niekoľkokrát denne.", "saved.gone": "Niektoré uložené produkty už nie sú v ponuke, a tak boli odobrané.", "search.ph": "Hľadať zbrane, zásobníky, kolimátory…", "search.btn": "Hľadať", "nav.shops": "Obchody", loading: "Načítava sa…",
       "foot.about": "Už vás nebaví prechádzať každý obchod zvlášť, aby ste zistili, kde je to lacnejšie? Teraz už nemusíte!\nVšetko na jednom mieste.", "foot.browse": "Prehliadať", "foot.know": "Dobré vedieť",
       "foot.photos": "Fotky produktov © uvedené obchody.", "foot.disclaimer": "Ceny čítame z verejných feedov a stránok obchodov a nemusia byť aktuálne. Pred nákupom vždy overte cenu v obchode.",
       updated: "Ceny naposledy aktualizované {d}.", all: "Všetky produkty", "sec.most": "Porovnané v najviac obchodoch", "sec.diff": "Najväčšie rozdiely v cenách",
@@ -97,7 +97,7 @@
       "theme": "Tmavý / svetlý režim", lang: "Jazyk", privacy: "Ochrana súkromia", about: "O nás a kontakt", deals: "Zľavy týždňa", cheapestPicks: "Najlacnejšie", onlyDiscount: "So zľavou 10 % a viac", soldIn2: "Predávané v 2+ obchodoch", availAll: "Všetok tovar", availStock: "Skladom kdekoľvek", moreN: "Ďalších {n}", lessBtn: "Zobraziť menej", priceUpTo: "Do {v}", removeAll: "Zrušiť všetko", origName: "Pôvodný názov", ratesNote: "Ceny v {c} sú prepočítané z Kč kurzom ČNB zo dňa {d}.", zoom: "Zobraziť pôvodnú fotku", showEmail: "Zobraziť e-mail",
     },
     de: {
-      "offersOf": "Angebote von {total}", "offersOf.one": "Angebot von {total}", "nav.saved": "Merkliste", "save.add": "Merken", "save.remove": "Von der Merkliste entfernen", "save.saved": "Gemerkt", "saved.title": "Merkliste", "saved.empty": "Noch nichts gemerkt. Klicke bei einem Produkt auf das Lesezeichen, dann findest du es hier mit aktuellem Preis.", "saved.note": "Nur in diesem Browser gespeichert. Die Preise werden mehrmals täglich aktualisiert.", "saved.gone": "Einige gemerkte Produkte gibt es nicht mehr; sie wurden entfernt.", "search.ph": "Waffen, Magazine, Red Dots suchen…", "search.btn": "Suchen", "nav.shops": "Shops", loading: "Wird geladen…",
+      "cookies": "Cookie-Einstellungen", "offersOf": "Angebote von {total}", "offersOf.one": "Angebot von {total}", "nav.saved": "Merkliste", "save.add": "Merken", "save.remove": "Von der Merkliste entfernen", "save.saved": "Gemerkt", "saved.title": "Merkliste", "saved.empty": "Noch nichts gemerkt. Klicke bei einem Produkt auf das Lesezeichen, dann findest du es hier mit aktuellem Preis.", "saved.note": "Nur in diesem Browser gespeichert. Die Preise werden mehrmals täglich aktualisiert.", "saved.gone": "Einige gemerkte Produkte gibt es nicht mehr; sie wurden entfernt.", "search.ph": "Waffen, Magazine, Red Dots suchen…", "search.btn": "Suchen", "nav.shops": "Shops", loading: "Wird geladen…",
       "foot.about": "Keine Lust mehr, jeden Shop einzeln zu besuchen, um zu sehen, wo es günstiger ist? Das musst du jetzt nicht mehr!\nAlles an einem Ort.", "foot.browse": "Stöbern", "foot.know": "Gut zu wissen",
       "foot.photos": "Produktfotos © die genannten Shops.", "foot.disclaimer": "Die Preise stammen aus öffentlichen Feeds und Produktseiten der Shops und können veraltet sein. Bitte vor dem Kauf im Shop prüfen.",
       updated: "Preise zuletzt aktualisiert am {d}.", all: "Alle Produkte", "sec.most": "In den meisten Shops verglichen", "sec.diff": "Größte Preisunterschiede",
@@ -288,6 +288,13 @@
     else if (CARDS.has(id)) saved = [snap(CARDS.get(id)), ...saved].slice(0, SAVED_MAX);
     writeSaved(); markSaveButtons(id);
   }, true);
+  document.addEventListener("click", (e) => {  // "Cookie settings": Google's consent dialog, to change or withdraw consent
+    if (!e.target.closest("[data-consent]")) return;
+    e.preventDefault();
+    window.googlefc = window.googlefc || {};
+    window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
+    window.googlefc.callbackQueue.push({ CONSENT_API_READY: () => window.googlefc.showRevocationMessage() });
+  });
   addEventListener("storage", (e) => {  // another tab changed the list
     if (e.key !== "saved") return;
     try { saved = JSON.parse(e.newValue || "[]"); } catch (err) { saved = []; }
@@ -1048,8 +1055,24 @@
        ["Deine Rechte", "Nach der DSGVO kannst du Auskunft, Berichtigung oder Löschung personenbezogener Daten verlangen, der Verarbeitung widersprechen und dich bei einer Datenschutzbehörde beschweren. Da wir selbst keine personenbezogenen Daten speichern, richte Anfragen zu Anfrageprotokollen am besten an Cloudflare."]],
       "Kontakt"],
   };
+  // With ads on (SITE.ads): what changes on the privacy page.
+  const PRIVACY_ADS = {
+    en: ["Last updated: 30.11.2026", "What we collect", "We keep nothing about you ourselves: CompAirsoft has no user accounts and runs no analytics or tracking scripts of its own. Ads are shown by Google, which uses cookies only with your consent (see Advertising). The only other exception is a price alert you set yourself (see Price alerts).",
+      ["Advertising (Google AdSense)", "The site is paid for by ads from Google Ireland Ltd. (Google AdSense). With your consent, Google and its partners may store cookies and similar data on your device and use them to choose and measure ads, including personalised ones. Without consent you only see non-personalised or limited ads. You can change or withdraw your consent at any time with “Cookie settings” at the bottom of every page. How Google uses data: https://policies.google.com/technologies/partner-sites"]],
+    cs: ["Poslední aktualizace: 30.11.2026", "Co shromažďujeme", "Sami si o vás nic neukládáme: CompAirsoft nemá uživatelské účty a nespouští vlastní analytické ani sledovací skripty. Reklamy zobrazuje Google, který cookies používá jen s vaším souhlasem (viz Reklama). Jedinou další výjimkou je hlídání ceny, které si sami nastavíte (viz Hlídání ceny).",
+      ["Reklama (Google AdSense)", "Web se financuje z reklam od Google Ireland Ltd. (Google AdSense). S vaším souhlasem mohou Google a jeho partneři ukládat do zařízení cookies a podobné údaje a používat je k výběru a měření reklam, i personalizovaných. Bez souhlasu uvidíte jen nepersonalizované nebo omezené reklamy. Souhlas můžete kdykoli změnit nebo odvolat odkazem „Nastavení cookies“ v patičce každé stránky. Jak Google údaje používá: https://policies.google.com/technologies/partner-sites"]],
+    sk: ["Posledná aktualizácia: 30.11.2026", "Čo zhromažďujeme", "Sami si o vás nič neukladáme: CompAirsoft nemá používateľské účty a nespúšťa vlastné analytické ani sledovacie skripty. Reklamy zobrazuje Google, ktorý cookies používa len s vaším súhlasom (pozri Reklama). Jedinou ďalšou výnimkou je stráženie ceny, ktoré si sami nastavíte (pozri Stráženie ceny).",
+      ["Reklama (Google AdSense)", "Web sa financuje z reklám od Google Ireland Ltd. (Google AdSense). S vaším súhlasom môžu Google a jeho partneri ukladať do zariadenia cookies a podobné údaje a používať ich na výber a meranie reklám, aj personalizovaných. Bez súhlasu uvidíte len nepersonalizované alebo obmedzené reklamy. Súhlas môžete kedykoľvek zmeniť alebo odvolať odkazom „Nastavenia cookies“ v pätičke každej stránky. Ako Google údaje používa: https://policies.google.com/technologies/partner-sites"]],
+    de: ["Stand: 30.11.2026", "Was wir erheben", "Wir selbst speichern nichts über dich: CompAirsoft hat keine Benutzerkonten und keine eigenen Analyse- oder Tracking-Skripte. Werbung zeigt Google, das Cookies nur mit deiner Einwilligung verwendet (siehe Werbung). Die einzige weitere Ausnahme ist ein Preisalarm, den du selbst einrichtest (siehe Preisalarm).",
+      ["Werbung (Google AdSense)", "Die Seite finanziert sich durch Werbung von Google Ireland Ltd. (Google AdSense). Mit deiner Einwilligung können Google und seine Partner Cookies und ähnliche Daten auf deinem Gerät speichern und zur Auswahl und Messung von Anzeigen nutzen, auch personalisierter. Ohne Einwilligung siehst du nur nicht personalisierte oder eingeschränkte Anzeigen. Du kannst deine Einwilligung jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite ändern oder widerrufen. Wie Google Daten nutzt: https://policies.google.com/technologies/partner-sites"]],
+  };
   function privacyPage() {
-    const [title, updated, sections, contactLbl] = PRIVACY[lang] || PRIVACY.en;
+    let [title, updated, sections, contactLbl] = PRIVACY[lang] || PRIVACY.en;
+    if (SITE.ads) {
+      const [upd, firstH, firstText, adsSec] = PRIVACY_ADS[lang] || PRIVACY_ADS.en;
+      updated = upd;
+      sections = [[firstH, firstText], ...sections.slice(1, 3), adsSec, ...sections.slice(3)];
+    }
     document.title = `${title} – CompAirsoft`;
     markGroup(null);
     const linkify = (text) => esc(text).replace(/https:\/\/[^\s)]+/g, (u) => `<a href="${esc(safeUrl(u.replaceAll("&amp;", "&")))}" rel="noopener noreferrer" target="_blank">${u}</a>`);
