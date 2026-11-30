@@ -240,6 +240,10 @@
   const money = (v) => (v == null ? "–" : fmtCur(toCur(v)));
   // Icons and drawings are separate SVG files, cached by the browser (the HTML is sent uncompressed).
   const SPRITE_V = (document.documentElement.dataset.v || "").replace(/\D/g, "");  // digits only
+  // a product photo: lists give our copies as "<bucket><hash>" (SITE.img holds the hosts), else a full address
+  const pic = (x) => { const i = x && x.i; if (!i) return "";
+    if (/^\d[0-9a-f]{20}$/.test(i) && (SITE.img || [])[+i[0]]) return safeUrl(`${SITE.img[+i[0]]}/${i.slice(1)}.webp`);
+    return safeUrl(i); };
   const ICONS_SVG = `/static/icons.svg?v=${SPRITE_V}`, ILLU_SVG = `/static/illustrations.svg?v=${SPRITE_V}`;
   const icon = (name, cls = "ic") => `<svg class="${cls}"><use href="${ICONS_SVG}#i-${name}"/></svg>`;
   const groupIcon = (c) => icon(ICONS[GROUP_OF[c] || c] || "image", "ph");
@@ -348,7 +352,7 @@
     const save = ref > p.p ? `<span class="badge-save">−${Math.round((1 - p.p / ref) * 100)} %</span>` : "";
     const stock = p.k ? `<span class="stock yes">${p.s > 1 ? `${p.k}/${p.s} ${t("inStock").toLowerCase()}` : t("inStock")}</span>` : `<span class="stock no">${t("outOfStock")}</span>`;
     return `<a class="card" href="/product/${p.id}">
-      <div class="thumb">${groupIcon(p.c)}${safeUrl(p.i) ? `<img src="${esc(safeUrl(p.i))}" alt="" ${i < 5 ? `loading="eager"${i === 0 ? ' fetchpriority="high"' : ""}` : 'loading="lazy"'} referrerpolicy="no-referrer">` : ""}${save}${saveBtn(p.id)}</div>
+      <div class="thumb">${groupIcon(p.c)}${pic(p) ? `<img src="${esc(safeUrl(pic(p)))}" alt="" ${i < 5 ? `loading="eager"${i === 0 ? ' fetchpriority="high"' : ""}` : 'loading="lazy"'} referrerpolicy="no-referrer">` : ""}${save}${saveBtn(p.id)}</div>
       <div class="card-body">
         <div class="card-meta"><span class="card-brand">${esc(p.b || "")}</span>${stock}</div><div class="name">${esc(nameOf(p))}</div>
         <div class="price-row"><div class="price">${p.s > 1 ? `<small>${t("fromP")}</small> ` : ""}${money(p.p)}</div>${p.w > p.p ? `<s class="was">${money(p.w)}</s>` : ""}</div>
@@ -485,11 +489,12 @@
   const nameOf = (p) => TR[p.id] || p.t;
   // Product lists: one category group (data/g/<group>.json), one shop's products (data/s/<id>.json,
   // so "Show products" of a shop doesn't download the whole catalogue) or everything (all groups).
-  const itemsKey = (group, shop) => group || (shop ? "s" + shop : "*");
-  async function loadItems(group, shop = "") {
-    const key = itemsKey(group, shop);
+  const itemsKey = (group, shop, sub = "") => (sub ? "c" + sub : group || (shop ? "s" + shop : "*"));
+  async function loadItems(group, shop = "", sub = "") {
+    const key = itemsKey(group, shop, sub);
     if (!group && shop && itemsCache.key === "*") return itemsCache.items;  // everything is here already
-    const files = group ? [`/data/g/${group}`] : shop ? [`/data/s/${shop}`] : Object.keys(GROUPS).map((g) => `/data/g/${g}`);
+    if (sub && itemsCache.key === group) return itemsCache.items;  // the whole category is here already
+    const files = sub ? [`/data/c/${sub}`] : group ? [`/data/g/${group}`] : shop ? [`/data/s/${shop}`] : Object.keys(GROUPS).map((g) => `/data/g/${g}`);
     if (itemsCache.key !== key) {
       const items = (await Promise.all(files.map((f) => json(`${f}.json`)))).flat();
       itemsCache = { key, items };
@@ -523,7 +528,8 @@
     markGroup(group);
     document.querySelector(".search input").value = q;
     const shopSel = list(p, "shop"), oneShop = !group && shopSel.length === 1 ? shopSel[0] : "";
-    const have = itemsCache.key === itemsKey(group, oneShop) || (oneShop && itemsCache.key === "*");
+    const sub = c && !GROUPS[c] && group && GROUPS[group][2].length > 1 ? c : "";
+    const have = itemsCache.key === itemsKey(group, oneShop, sub) || (sub && itemsCache.key === group) || (oneShop && itemsCache.key === "*");
     // All products, or one shop's products, with nothing else chosen: the first pages come from a small
     // file (data/top.json, data/s/<id>.top.json) and the whole list loads behind them.
     const plain = !group && !q && shopSel.length <= 1 && [...p.keys()].every((k) => ["all", "page", "sort", "shop"].includes(k))
@@ -539,7 +545,7 @@
       if (TR_LANGS.includes(lang)) Object.assign(TR, await json(`${f}.${lang}.json`).catch(() => ({})));
       const here = location.href;
       loadItems(null, oneShop).then(() => { if (location.href === here) listing(m); }).catch(() => {});
-    } else base = await loadItems(group, oneShop);
+    } else base = await loadItems(group, oneShop, sub);
     if (c && !GROUPS[c]) base = base.filter((x) => x.c === c);
     if (q) base = base.filter(matcher(q, m.syn));
     if (stock) base = base.filter((x) => x.k > 0);
@@ -700,7 +706,7 @@
       const shownLabel = level === "power" ? (v) => t("tile." + v) : label;
       // photo from the whole category, not the filtered results, so it stays the same
       const pool = itemsCache.items.filter((y) => y.c === c);
-      const best = (v) => { let b = null; for (const y of pool) if ((y.a || []).includes(tag + v) && safeUrl(y.i) && (!b || y.s > b.s || (y.s === b.s && y.p > b.p))) b = y; return b ? safeUrl(b.i) : ""; };
+      const best = (v) => { let b = null; for (const y of pool) if ((y.a || []).includes(tag + v) && pic(y) && (!b || y.s > b.s || (y.s === b.s && y.p > b.p))) b = y; return b ? pic(b) : ""; };
       subTiles = DRILL_VALUES[level].filter((v) => facetCounts[level].get(v)).map((v) => {
         const on = one(level) === v;
         return `<a class="qtile ${on ? "on" : ""}" href="${url({ [key]: on ? "" : v, page: "" })}">${qimg(best(v))}${esc(shownLabel(v))}</a>`;
@@ -944,7 +950,7 @@
 
   async function product() {
     const id = (location.pathname.match(/\/product\/([0-9a-f]+)/) || [])[1] || P().get("id") || "";
-    const shard = id ? await json(`/data/p/${id.slice(0, 2)}.json`).catch(() => ({})) : {};
+    const shard = id ? await json(`/data/p/${id.slice(0, 3)}.json`).catch(() => ({})) : {};
     const d = shard[id];
     if (!d) {
       app.innerHTML = `<div class="empty"><h1>${t("pnf.title")}</h1><p>${t("pnf.text")} <a href="/">${t("pnf.link")}</a>.</p></div>`;
@@ -959,7 +965,7 @@
     document.title = `${title} – ${t("priceCmp")} | CompAirsoft`;
     const live = d.o.filter((o) => o.a);
     setCanonical(`/product/${id}`);
-    const img = safeUrl(p.orig) || safeUrl(p.i);
+    const img = safeUrl(p.orig) || pic(p);
     const crumbs = [["CompAirsoft", "/"], [CAT_NAMES[g][0], `/?cat=${g}`], ...(GROUPS[g][2].length > 1 ? [[(CAT_NAMES[p.c] || CAT_NAMES.other)[0], `/?cat=${p.c}`]] : [])];
     setJsonLd({
       "@context": "https://schema.org",
@@ -996,7 +1002,7 @@
     }).join("");
     app.innerHTML = `
       <nav class="crumbs"><a href="/">${t("home")}</a><span>›</span><a href="/?cat=${g}">${esc(catName(g))}</a>${GROUPS[g][2].length > 1 ? `<span>›</span><a href="/?cat=${p.c}">${esc(catName(p.c))}</a>` : ""}</nav>
-      <section class="pd"><div class="pd-img">${groupIcon(p.c)}${safeUrl(p.i) ? `<button type="button" class="zoom" data-orig="${esc(safeUrl(p.orig) || safeUrl(p.i))}" aria-label="${t("zoom")}"><img src="${esc(safeUrl(p.i))}" alt="${esc(p.t)}" fetchpriority="high" referrerpolicy="no-referrer"><span class="zoom-hint">${icon("search")}</span></button>` : ""}</div>
+      <section class="pd"><div class="pd-img">${groupIcon(p.c)}${pic(p) ? `<button type="button" class="zoom" data-orig="${esc(safeUrl(p.orig || pic(p)))}" aria-label="${t("zoom")}"><img src="${esc(safeUrl(pic(p)))}" alt="${esc(p.t)}" fetchpriority="high" referrerpolicy="no-referrer"><span class="zoom-hint">${icon("search")}</span></button>` : ""}</div>
         <div class="pd-info"><h1>${esc(title)}</h1>${title !== p.t ? `<div class="orig-name">${t("origName")}: ${esc(p.t)}</div>` : ""}
           <div class="pd-meta">${p.b ? `<span>${t("brand")}: <b>${esc(p.b)}</b></span>` : ""}<span>${t("category")}: <a href="/?cat=${p.c}">${esc(catName(p.c))}</a></span>${p.e ? `<span>EAN: ${esc(p.e)}</span>` : ""}</div>
           <div class="pd-buy"><div>

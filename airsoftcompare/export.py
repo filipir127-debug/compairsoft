@@ -39,7 +39,11 @@ GROUP_ICONS = {"weapons": "crosshair", "ammo": "layers", "sights": "telescope", 
 
 
 def _num(v):
-    return None if v is None else round(v, 2)
+    """Rounded to hellers; whole numbers without ".0" (shorter JSON)."""
+    if v is None:
+        return None
+    r = round(v, 2)
+    return int(r) if r == int(r) else r
 
 
 _POWER = [("hpa", r"\bhpa\b"), ("co2", r"\bco2\b"),
@@ -163,6 +167,20 @@ def _image(url: str | None) -> str:
     if not url:
         return ""
     return _THUMBS.get(thumb_name(url), url)
+
+
+_IMG_HOSTS: list[str] = []  # filled by export_site: our photo projects, in bucket order
+_SLIM_IMG = re.compile(r"/([0-9a-f]{20})\.webp$")
+
+
+def _slim(card: dict) -> dict:
+    """A card for the big list files: our photo's address shortened to "<bucket><hash>" (the browser
+    rebuilds it from SITE.img), about 40 bytes less per product."""
+    i = card.get("i") or ""
+    for b, host in enumerate(_IMG_HOSTS):
+        if i.startswith(host + "/") and (m := _SLIM_IMG.search(i)) and i == f"{host}/{m.group(1)}.webp":
+            return {**card, "i": f"{b}{m.group(1)}"}
+    return card
 
 
 def _card(p: dict, shops_of: dict, brand: str | None = None) -> dict:
@@ -328,6 +346,7 @@ def export_site(cfg: dict, out: str | Path) -> None:
     tr = load_translations(conn)
     _THUMBS.clear()
     _THUMBS.update(published_thumbs(settings))
+    _IMG_HOSTS[:] = [h.rstrip("/") for h in (settings.get("image_hosts") or [])][:10]
     products = [dict(r) for r in conn.execute("SELECT * FROM products")]
     if not products:
         raise SystemExit("No products in the database – refusing to publish an empty site.")
@@ -397,7 +416,7 @@ def export_site(cfg: dict, out: str | Path) -> None:
     shards: dict[str, dict] = defaultdict(dict)
     for p in products:
         pid = p["id"]
-        shards[pid[:2]][pid] = {
+        shards[pid[:3]][pid] = {
             "p": {**cards[pid], "b": p["brand"], "e": p["ean"], "orig": safe_url(p["image"]) or ""},
             "o": [{"s": shop_name[o["shop_id"]], "t": o["title"], "u": safe_url(o["url"]) or "#", "v": _num(o["price_base"]),
                    "r": _num(o["price"]), "y": o["currency"], "k": o["in_stock"], "a": o["active"],
@@ -423,10 +442,17 @@ def export_site(cfg: dict, out: str | Path) -> None:
         _dump(out / "data" / "q" / f"{k}.json", v)
     log.info("Wrote %d product shards (%.1f MB)", len(shards), size / 1e6)
 
-    # Listing files, one per top-level category
+    # Listing files, one per top-level category and one per subcategory (a subcategory loads only its own)
     by_group: dict[str, list[dict]] = defaultdict(list)
+    by_cat: dict[str, list[dict]] = defaultdict(list)
     for p in sorted(products, key=lambda p: (-p["shop_count"], p["min_price"])):
-        by_group[GROUP_OF.get(p["category"], "misc")].append(cards[p["id"]])
+        by_group[GROUP_OF.get(p["category"], "misc")].append(_slim(cards[p["id"]]))
+        by_cat[p["category"]].append(by_group[GROUP_OF.get(p["category"], "misc")][-1])
+    for cat, items in by_cat.items():
+        if cat in GROUP_OF and len(GROUPS[GROUP_OF[cat]][2]) > 1:
+            _dump(out / "data" / "c" / f"{cat}.json", items)
+            for lang in LANGS:
+                _dump(out / "data" / "c" / f"{cat}.{lang}.json", {c["id"]: tr[lang][c["t"]] for c in items if c["t"] in tr[lang]})
     for g in GROUPS:
         for lang in LANGS:  # translated names, loaded by the browser only for that language
             _dump(out / "data" / "g" / f"{g}.{lang}.json",
@@ -436,7 +462,7 @@ def export_site(cfg: dict, out: str | Path) -> None:
 
     # One file per shop ("Show products" on the shops page loads only that shop's products) and the
     # first pages of "All products" (shown at once while the browser loads the whole catalogue).
-    ordered = [cards[p["id"]] for p in sorted(products, key=lambda p: (-p["shop_count"], p["min_price"]))]
+    ordered = [_slim(cards[p["id"]]) for p in sorted(products, key=lambda p: (-p["shop_count"], p["min_price"]))]
     by_shop: dict[int, list[dict]] = defaultdict(list)
     for c in ordered:
         for sid in c["h"]:
@@ -516,7 +542,7 @@ def export_site(cfg: dict, out: str | Path) -> None:
             "config": json.dumps({"cats": CATEGORIES, "groups": GROUPS, "groupOf": GROUP_OF, "icons": GROUP_ICONS,
                                   "currency": settings["base_currency"], "contact": _scramble(settings.get("contact_email") or ""),
                                   "site": site_url, "alerts": bool(settings.get("price_alerts")),
-                                  "ads": bool(settings.get("adsense_client")), "adClient": settings.get("adsense_client") or "",
+                                  "ads": bool(settings.get("adsense_client")), "img": _IMG_HOSTS, "adClient": settings.get("adsense_client") or "",
                                   "adSlots": {k: str(v) for k, v in (settings.get("adsense_slots") or {}).items()}},
                                  ensure_ascii=False).replace("</", "<\\/")}
     cs_words, cs_names = app_czech()

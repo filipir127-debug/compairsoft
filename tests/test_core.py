@@ -1013,3 +1013,32 @@ def test_cards_name_the_cheapest_shop(tmp_path):
     assert glock["cs"] == [b] and "cs" not in mag
     meta = json.loads((tmp_path / "d/data/meta.json").read_text())
     assert {s["name"]: s["cheapest"] for s in meta["shops"]} == {"A": 0, "B": 1}
+
+
+def test_list_files_are_slim_and_split(tmp_path):
+    """Lists carry our photo as "<bucket><hash>", each subcategory has its own list, product files are
+    split by 3 hex characters, and whole prices have no ".0"."""
+    import json
+    import re
+    from airsoftcompare import db as dbmod
+    from airsoftcompare.export import export_site
+    from airsoftcompare.images import thumb_name
+    from airsoftcompare.matching import rebuild_products
+    from airsoftcompare.sources.common import Offer
+    from airsoftcompare.updater import _shop_id, save_offer
+    f = tmp_path / "t.db"; conn = dbmod.connect(str(f)); (tmp_path / "thumbs").mkdir()
+    sid = _shop_id(conn, {"name": "A", "url": "https://a.cz", "type": "feed"})
+    for i, n in enumerate(["Glock 17 Gen5 GBB pistole", "AK-74 AEG puška"]):
+        (tmp_path / "thumbs" / thumb_name(f"https://a.cz/{i}.jpg")).write_bytes(b"x")
+        save_offer(conn, sid, Offer(url=f"https://a.cz/{i}", title=n, price=1000, currency="CZK", in_stock=True,
+                                    ean=None, brand=None, image=f"https://a.cz/{i}.jpg"), {"CZK": 1.0})
+    rebuild_products(conn)
+    export_site({"settings": {"database": str(f), "base_currency": "CZK", "image_hosts": ["https://i0.x", "https://i1.x", "https://i2.x"]},
+                 "shops": [{"name": "A"}]}, tmp_path / "d")
+    d = tmp_path / "d/data"
+    pistols = json.loads((d / "c/pistols.json").read_text())
+    assert len(pistols) == 1 and re.fullmatch(r"\d[0-9a-f]{20}", pistols[0]["i"]) and pistols[0]["p"] == 1000
+    assert all(len(x.stem) == 3 for x in (d / "p").glob("*.json"))
+    pid = pistols[0]["id"]
+    full = json.loads((d / "p" / f"{pid[:3]}.json").read_text())[pid]["p"]["i"]
+    assert full.startswith("https://i") and full.endswith(pistols[0]["i"][1:] + ".webp")
