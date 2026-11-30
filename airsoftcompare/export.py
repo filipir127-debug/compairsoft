@@ -366,6 +366,13 @@ def export_site(cfg: dict, out: str | Path) -> None:
             spellings[p["brand"].strip().lower()][p["brand"].strip()] += 1
     known = {k: c.most_common(1)[0][0] for k, c in spellings.items() if sum(c.values()) >= 3}
     cards = {p["id"]: _card(p, shops_of, _brand(p, known)) for p in products}
+    # "cs": the shop(s) with the lowest price, for products sold in more than one shop ("Cheapest here"
+    # in a shop's list, and the shops page's "cheapest on" count)
+    for p in products:
+        if p["shop_count"] > 1:
+            low = sorted({o["shop_id"] for o in offers.get(p["id"], []) if o["active"] and o["price_base"] == p["min_price"]})
+            if low:
+                cards[p["id"]]["cs"] = low
     similar = _similar(products)
 
     # Shipping: the cheapest delivery the shop's feed gives for the item, else the shop's rule in
@@ -463,11 +470,9 @@ def export_site(cfg: dict, out: str | Path) -> None:
          "items": [cards[p["id"]] for p in sorted(multi, key=lambda p: -(p["max_price"] - p["min_price"]))[:12]]},
     ]
     cheapest = defaultdict(int)
-    for p in products:
-        if p["shop_count"] > 1:
-            for o in offers.get(p["id"], []):
-                if o["active"] and o["price_base"] == p["min_price"]:
-                    cheapest[o["shop_id"]] += 1
+    for c in cards.values():
+        for sid in c.get("cs", ()):
+            cheapest[sid] += 1
     synonyms: dict[str, list[str]] = defaultdict(list)
     for local, english in SYNONYMS.items():
         if " " not in local:

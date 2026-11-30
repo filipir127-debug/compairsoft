@@ -989,3 +989,27 @@ def test_parts_system_and_kind(title, system, ptype):
 def test_speedloaders(title, expected):
     from airsoftcompare.categories import categorize
     assert categorize(title) == expected
+
+
+def test_cards_name_the_cheapest_shop(tmp_path):
+    """Products sold in several shops carry "cs" (the cheapest shop ids): "Cheapest here" in a shop's list."""
+    import json
+    from airsoftcompare import db as dbmod
+    from airsoftcompare.export import export_site
+    from airsoftcompare.matching import rebuild_products
+    from airsoftcompare.sources.common import Offer
+    from airsoftcompare.updater import _shop_id, save_offer
+    f = tmp_path / "t.db"; conn = dbmod.connect(str(f))
+    a = _shop_id(conn, {"name": "A", "url": "https://a.cz", "type": "feed"}); b = _shop_id(conn, {"name": "B", "url": "https://b.cz", "type": "feed"})
+    for sid, price in ((a, 500), (b, 450)):
+        save_offer(conn, sid, Offer(url=f"https://x.cz/{sid}", title="Glock 17 Gen5 GBB", price=price, currency="CZK",
+                                    in_stock=True, ean=None, brand=None, image=None), {"CZK": 1.0})
+    save_offer(conn, a, Offer(url="https://a.cz/2", title="M4 mid-cap zásobník", price=200, currency="CZK", in_stock=True,
+                              ean=None, brand=None, image=None), {"CZK": 1.0})
+    rebuild_products(conn)
+    export_site({"settings": {"database": str(f), "base_currency": "CZK"}, "shops": [{"name": "A"}, {"name": "B"}]}, tmp_path / "d")
+    items = json.loads((tmp_path / ("d/data/s/%d.json" % a)).read_text())
+    glock = next(x for x in items if "Glock" in x["t"]); mag = next(x for x in items if "M4" in x["t"])
+    assert glock["cs"] == [b] and "cs" not in mag
+    meta = json.loads((tmp_path / "d/data/meta.json").read_text())
+    assert {s["name"]: s["cheapest"] for s in meta["shops"]} == {"A": 0, "B": 1}

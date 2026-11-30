@@ -19,7 +19,7 @@
       nprod: "{n} products", nprod1: "1 product", browseAll: "Browse all {n} products", showAll: "Show all ›",
       filters: "Filters", price: "Price", from: "from", to: "to", avail: "Availability", inStockOnly: "In stock only", clear: "Clear filters",
       showMore: "Show more", showLess: "Show less", any: "Any", allOf: "All", results: "Show {n} products",
-      "sort.relevance": "Most compared", "sort.price_asc": "Cheapest", "sort.price_desc": "Most expensive", "sort.savings": "Biggest saving", "sort.name": "Name",
+      "sort.cheap_here": "Cheapest here", "sort.relevance": "Most compared", "sort.price_asc": "Cheapest", "sort.price_desc": "Most expensive", "sort.savings": "Biggest saving", "sort.name": "Name",
       prev: "‹ Previous", next: "Next ›", pageOf: "Page {p} of {n}", nothing: "Nothing matches these filters.",
       "watch.price": "Watch the price", "watch.stock": "Tell me when it's back in stock", "watch.target": "E-mail me when it costs at most", "watch.stockText": "We'll e-mail you once, when any shop has it in stock again.", "watch.email": "Your e-mail", "watch.consent": "I agree to my e-mail being used only for this alert (deleted after the e-mail is sent).", "watch.go": "Start watching", "watch.sent": "Almost done: confirm the alert with the link we just e-mailed you.", "watch.on": "This alert was already on; the target price is updated.", "watch.err": "That didn't work. Check the e-mail address and try again.", "watch.rate": "Too many alerts at once. Try again in an hour.", "watch.needConsent": "Please tick the consent box.", shipFree: "Free shipping", shipFrom: "+ shipping from {v}", cheapestShip: "Cheapest with shipping", inStock: "In stock", inStockOf: "In stock · {k} of {s} shops", outOfStock: "Out of stock", fromP: "from", compareN: "Compare {n} shops ›", oneShop: "1 shop",
       compareOffers: "Compare {n} offers", compareOffer: "Compare 1 offer", priceCmp: "Price comparison", priceHist: "Price history", similar: "Similar products",
@@ -48,7 +48,7 @@
       nprod: "{n} produktů", nprod1: "1 produkt", nprod2: "{n} produkty", browseAll: "Zobrazit všech {n} produktů", showAll: "Zobrazit vše ›",
       filters: "Filtry", price: "Cena", from: "od", to: "do", avail: "Dostupnost", inStockOnly: "Pouze skladem", clear: "Zrušit filtry",
       showMore: "Zobrazit více", showLess: "Zobrazit méně", any: "Libovolně", allOf: "Vše", results: "Zobrazit {n} produktů",
-      "sort.relevance": "Nejvíce porovnávané", "sort.price_asc": "Nejlevnější", "sort.price_desc": "Nejdražší", "sort.savings": "Největší úspora", "sort.name": "Název",
+      "sort.cheap_here": "Nejlevnější u produktu", "sort.relevance": "Nejvíce porovnávané", "sort.price_asc": "Nejlevnější", "sort.price_desc": "Nejdražší", "sort.savings": "Největší úspora", "sort.name": "Název",
       prev: "‹ Předchozí", next: "Další ›", pageOf: "Strana {p} z {n}", nothing: "Těmto filtrům nic neodpovídá.",
       "watch.price": "Hlídat cenu", "watch.stock": "Dát vědět, až bude skladem", "watch.target": "Pošlete mi e-mail, až bude stát nejvýš", "watch.stockText": "Jednou vám napíšeme, až ho bude mít některý obchod znovu skladem.", "watch.email": "Váš e-mail", "watch.consent": "Souhlasím s použitím e-mailu jen pro toto hlídání (po odeslání upozornění se smaže).", "watch.go": "Začít hlídat", "watch.sent": "Skoro hotovo: potvrďte hlídání odkazem, který jsme vám právě poslali e-mailem.", "watch.on": "Toto hlídání už běží; cílová cena je upravená.", "watch.err": "Nepovedlo se. Zkontrolujte e-mail a zkuste to znovu.", "watch.rate": "Příliš mnoho hlídání najednou. Zkuste to za hodinu.", "watch.needConsent": "Zaškrtněte prosím souhlas.", shipFree: "Doprava zdarma", shipFrom: "+ doprava od {v}", cheapestShip: "Nejlevnější s dopravou", inStock: "Skladem", inStockOf: "Skladem · {k} z {s} obchodů", outOfStock: "Není skladem", fromP: "od", compareN: "Porovnat {n} obchodů ›", "compareN.few": "Porovnat {n} obchody ›", oneShop: "1 obchod",
       compareOffers: "Porovnat {n} nabídek", "compareOffers.few": "Porovnat {n} nabídky", compareOffer: "Zobrazit nabídku", priceCmp: "Porovnání cen", priceHist: "Vývoj ceny", similar: "Podobné produkty",
@@ -77,7 +77,7 @@
       nprod: "{n} produktov", nprod1: "1 produkt", nprod2: "{n} produkty", browseAll: "Zobraziť všetkých {n} produktov", showAll: "Zobraziť všetko ›",
       filters: "Filtre", price: "Cena", from: "od", to: "do", avail: "Dostupnosť", inStockOnly: "Iba skladom", clear: "Zrušiť filtre",
       showMore: "Zobraziť viac", showLess: "Zobraziť menej", any: "Ľubovoľne", allOf: "Všetko", results: "Zobraziť {n} produktov",
-      "sort.relevance": "Najviac porovnávané", "sort.price_asc": "Najlacnejšie", "sort.price_desc": "Najdrahšie", "sort.savings": "Najväčšia úspora", "sort.name": "Názov",
+      "sort.cheap_here": "Najlacnejšie pri produkte", "sort.relevance": "Najviac porovnávané", "sort.price_asc": "Najlacnejšie", "sort.price_desc": "Najdrahšie", "sort.savings": "Najväčšia úspora", "sort.name": "Názov",
       prev: "‹ Predchádzajúca", next: "Ďalšia ›", pageOf: "Strana {p} z {n}", nothing: "Týmto filtrom nič nezodpovedá.",
       "watch.price": "Strážiť cenu", "watch.stock": "Dať vedieť, keď bude skladom", "watch.target": "Pošlite mi e-mail, keď bude stáť najviac", "watch.stockText": "Raz vám napíšeme, keď ho bude mať niektorý obchod opäť skladom.", "watch.email": "Váš e-mail", "watch.consent": "Súhlasím s použitím e-mailu len pre toto stráženie (po odoslaní upozornenia sa zmaže).", "watch.go": "Začať strážiť", "watch.sent": "Takmer hotovo: potvrďte stráženie odkazom, ktorý sme vám práve poslali e-mailom.", "watch.on": "Toto stráženie už beží; cieľová cena je upravená.", "watch.err": "Nepodarilo sa. Skontrolujte e-mail a skúste to znova.", "watch.rate": "Príliš veľa stráženia naraz. Skúste to o hodinu.", "watch.needConsent": "Zaškrtnite prosím súhlas.", shipFree: "Doprava zadarmo", shipFrom: "+ doprava od {v}", cheapestShip: "Najlacnejšie s dopravou", inStock: "Skladom", inStockOf: "Skladom · {k} z {s} obchodov", outOfStock: "Nie je skladom", fromP: "od", compareN: "Porovnať {n} obchodov ›", "compareN.few": "Porovnať {n} obchody ›", oneShop: "1 obchod",
       compareOffers: "Porovnať {n} ponúk", "compareOffers.few": "Porovnať {n} ponuky", compareOffer: "Zobraziť ponuku", priceCmp: "Porovnanie cien", priceHist: "Vývoj ceny", similar: "Podobné produkty",
@@ -106,7 +106,7 @@
       nprod: "{n} Produkte", nprod1: "1 Produkt", browseAll: "Alle {n} Produkte anzeigen", showAll: "Alle anzeigen ›",
       filters: "Filter", price: "Preis", from: "von", to: "bis", avail: "Verfügbarkeit", inStockOnly: "Nur auf Lager", clear: "Filter zurücksetzen",
       showMore: "Mehr anzeigen", showLess: "Weniger anzeigen", any: "Beliebig", allOf: "Alle", results: "{n} Produkte anzeigen",
-      "sort.relevance": "Meist verglichen", "sort.price_asc": "Günstigste", "sort.price_desc": "Teuerste", "sort.savings": "Größte Ersparnis", "sort.name": "Name",
+      "sort.cheap_here": "Hier am günstigsten", "sort.relevance": "Meist verglichen", "sort.price_asc": "Günstigste", "sort.price_desc": "Teuerste", "sort.savings": "Größte Ersparnis", "sort.name": "Name",
       prev: "‹ Zurück", next: "Weiter ›", pageOf: "Seite {p} von {n}", nothing: "Keine Produkte passen zu diesen Filtern.",
       "watch.price": "Preis beobachten", "watch.stock": "Benachrichtigen, wenn wieder auf Lager", "watch.target": "Schreib mir, wenn es höchstens kostet", "watch.stockText": "Wir schreiben dir einmal, sobald ein Shop es wieder auf Lager hat.", "watch.email": "Deine E-Mail", "watch.consent": "Ich bin einverstanden, dass meine E-Mail nur für diesen Alarm genutzt wird (gelöscht, sobald die E-Mail verschickt ist).", "watch.go": "Beobachten", "watch.sent": "Fast geschafft: bestätige den Alarm über den Link, den wir dir gerade geschickt haben.", "watch.on": "Dieser Alarm läuft schon; der Wunschpreis ist aktualisiert.", "watch.err": "Das hat nicht geklappt. Prüfe die E-Mail-Adresse und versuche es erneut.", "watch.rate": "Zu viele Alarme auf einmal. Versuch es in einer Stunde.", "watch.needConsent": "Bitte setze das Häkchen zur Einwilligung.", shipFree: "Versandkostenfrei", shipFrom: "+ Versand ab {v}", cheapestShip: "Am günstigsten mit Versand", inStock: "Auf Lager", inStockOf: "Auf Lager · {k} von {s} Shops", outOfStock: "Nicht auf Lager", fromP: "ab", compareN: "{n} Shops vergleichen ›", oneShop: "1 Shop",
       compareOffers: "{n} Angebote vergleichen", compareOffer: "Angebot ansehen", priceCmp: "Preisvergleich", priceHist: "Preisverlauf", similar: "Ähnliche Produkte",
@@ -518,6 +518,8 @@
     const minSave = +p.get("save") || 0;
     const pmin = parseFloat(p.get("pmin")), pmax = parseFloat(p.get("pmax"));
     const sort = p.get("sort") || "relevance", page = Math.max(1, +p.get("page") || 1);
+    const chosenShops = list(p, "shop"), shopHere = chosenShops.length === 1 ? +chosenShops[0] : null;
+    const cheapHere = (x) => (shopHere != null && (x.cs || []).includes(shopHere) ? 1 : 0);
     markGroup(group);
     document.querySelector(".search input").value = q;
     const shopSel = list(p, "shop"), oneShop = !group && shopSel.length === 1 ? shopSel[0] : "";
@@ -602,6 +604,8 @@
     const by = {
       relevance: (a, b) => b.s - a.s || a.p - b.p, shops: (a, b) => b.s - a.s || a.p - b.p, price_asc: (a, b) => a.p - b.p, price_desc: (a, b) => b.p - a.p,
       savings: (a, b) => (b.x - b.p) - (a.x - a.p), name: (a, b) => a.t.localeCompare(b.t, lang),
+      // one shop chosen: the products it sells for the lowest price first, biggest lead over the others first
+      cheap_here: (a, b) => cheapHere(b) - cheapHere(a) || (b.x - b.p) - (a.x - a.p) || b.s - a.s,
     }[sort] || ((a, b) => b.s - a.s || a.p - b.p);
     items.sort(by);
     const total = quick ? quickTotal : items.length, pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -743,7 +747,7 @@
         ${subTiles || priceTiles ? `<div class="qtiles">${subTiles}${priceTiles}</div>` : ""}
         ${chips.length ? `<div class="chips">${chips.map(([l, over]) => `<a class="chip" href="${url(over)}">${l} ${icon("x")}</a>`).join("")}<a class="chip-clear" href="${catHref(c)}">${t("removeAll")}</a></div>` : ""}
         <div class="count">${nprod(total)}</div>
-        <nav class="sort-tabs">${["relevance", "price_asc", "price_desc", "savings", "name"].map((k) => `<a href="${url({ sort: k, page: "" })}" class="${sort === k ? "on" : ""}">${t("sort." + k)}</a>`).join("")}</nav>
+        <nav class="sort-tabs">${["relevance", "price_asc", "price_desc", "savings", "name", ...(shopHere != null ? ["cheap_here"] : [])].map((k) => `<a href="${url({ sort: k, page: "" })}" class="${sort === k ? "on" : ""}">${t("sort." + k)}</a>`).join("")}</nav>
         ${total ? `<div class="grid">${shown.map((x, i) => card(x, i) + (i === 11 && shown.length > 12 ? adBox("list") : "")).join("")}</div>` : `<div class="empty">${t("nothing")}</div>`}
         ${pages > 1 ? `<nav class="pager" aria-label="${t("pageOf", { p: page, n: pages })}">${page > 1 ? `<a class="pg-step" href="${url({ page: page - 1 })}">${t("prev")}</a>` : ""}
           ${pageNumbers(page, pages).map((n) => n === 0 ? `<span class="pg-gap">…</span>` : n === page ? `<span class="pg on" aria-current="page">${n}</span>`
@@ -1042,7 +1046,7 @@
         <div class="sc-head"><a class="sc-name" href="/?shop=${s.id}&all=1">${esc(s.name)}</a>${
           s.status && s.status.startsWith("error") ? `<span class="pill bad">${t("failed")}</span>` : s.updated ? `<span class="pill good">${t("upToDate")}</span>` : `<span class="pill">${t("pending")}</span>`}</div>
         ${safeUrl(s.url) ? `<a class="sc-url" href="${esc(safeUrl(s.url))}" target="_blank" rel="noopener noreferrer nofollow">${esc(s.url.split("//").pop().replace(/\/$/, ""))}</a>` : ""}
-        <div class="sc-stats"><div><b>${fmt(s.offers || 0)}</b><span>${s.catalog ? t("offersOf", { n: s.offers || 0, total: fmt(Math.max(s.catalog, s.offers || 0)) }) : t("offersLbl")}</span></div><div><b>${fmt(s.cheapest)}</b><span>${t("cheapestOn")}</span></div></div>
+        <div class="sc-stats"><div><b>${fmt(s.offers || 0)}</b><span>${s.catalog ? t("offersOf", { n: s.offers || 0, total: fmt(Math.max(s.catalog, s.offers || 0)) }) : t("offersLbl")}</span></div><a class="sc-cheap" href="/?shop=${s.id}&all=1&sort=cheap_here"><b>${fmt(s.cheapest)}</b><span>${t("cheapestOn")} ›</span></a></div>
         <div class="sc-foot">${t("updatedLbl", { d: esc(s.updated ? fmtDate(s.updated) : "–") })} · ${s.type === "feed" ? t("feed") : t("crawled")}</div>
         <a class="btn btn-ghost" href="/?shop=${s.id}&all=1">${t("showProducts")}</a></div>`).join("")}</div>
       <p class="muted small">${t("cheapestNote")}</p>`;
