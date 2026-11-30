@@ -73,8 +73,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
+          cache-dependency-path: requirements-lock.txt
 
-      - run: pip install -r requirements.txt
+      - run: pip install --require-hashes -r requirements-lock.txt   # exact versions, files checked by hash
 
       # The database (offers, price history, crawl progress) lives in the Actions cache between runs.
       - name: Restore database

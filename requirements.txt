@@ -1,15 +1,17 @@
-fastapi>=0.110
-uvicorn>=0.27
-jinja2>=3.1
-requests>=2.31
-lxml>=5.0
-PyYAML>=6.0
-rapidfuzz>=3.5
-numpy>=1.26
-pytest>=8.0
-httpx>=0.27       # tests: FastAPI TestClient
-Pillow>=10
-ctranslate2>=4.0     # offline machine translation of product names
-sentencepiece>=0.2
-subword-nmt>=0.3
-sacremoses>=0.1
+# Direct dependencies at exact versions. The update workflow installs requirements-lock.txt (these plus
+# everything they need, each file checked by hash).
+fastapi==0.163.1
+uvicorn==0.54.0
+jinja2==3.1.6
+requests==2.34.2
+lxml==6.1.3
+PyYAML==6.0.3
+rapidfuzz==3.14.6
+numpy==2.5.3
+pytest==9.1.1
+httpx==0.28.1       # tests: FastAPI TestClient
+Pillow==13.0.0
+ctranslate2==4.9.0     # offline machine translation of product names
+sentencepiece==0.2.3
+subword-nmt==0.3.8
+sacremoses==0.2.0
