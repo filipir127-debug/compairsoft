@@ -1042,3 +1042,10 @@ def test_list_files_are_slim_and_split(tmp_path):
     pid = pistols[0]["id"]
     full = json.loads((d / "p" / f"{pid[:3]}.json").read_text())[pid]["p"]["i"]
     assert full.startswith("https://i") and full.endswith(pistols[0]["i"][1:] + ".webp")
+
+
+def test_cloudflare_analytics_loads_from_the_boot_script():
+    from airsoftcompare.export import boot_scripts
+    head, _ = boot_scripts("/*init*/", "1", "ca-pub-1234567890", "e474e7a9ee6043febb95372dfc016a75")
+    assert "static.cloudflareinsights.com/beacon.min.js" in head and '"token": "e474e7a9ee6043febb95372dfc016a75"' in head
+    assert "cloudflareinsights" not in boot_scripts("/*init*/", "1", "ca-pub-1234567890")[0]

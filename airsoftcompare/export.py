@@ -243,7 +243,7 @@ def ads_csp(script_hashes: list[str]) -> str:
             "frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests")
 
 
-def boot_scripts(init_js: str, version: str, adsense: str | None) -> tuple[str, str]:
+def boot_scripts(init_js: str, version: str, adsense: str | None, analytics: str | None = None) -> tuple[str, str]:
     """The inline <head> and end-of-<body> scripts used with AdSense: the head one is static/init.js
     (theme and language before the first paint) plus the AdSense loader, the body one loads the app."""
     head = init_js.strip()
@@ -251,6 +251,10 @@ def boot_scripts(init_js: str, version: str, adsense: str | None) -> tuple[str, 
         head += ("\n(function () { var s = document.createElement('script'); s.async = true; s.crossOrigin = 'anonymous';\n"
                  f"  s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={adsense}';\n"
                  "  document.head.appendChild(s); })();")
+    if analytics:  # Cloudflare Web Analytics: under 'strict-dynamic' only a script our code loads may run
+        head += ("\n(function () { var s = document.createElement('script'); s.defer = true;\n"
+                 "  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';\n"
+                 f"  s.setAttribute('data-cf-beacon', '{{\"token\": \"{analytics}\"}}'); document.head.appendChild(s); }})();")
     body = (f"(function () {{ var s = document.createElement('script'); s.src = '/static/app.js?v={version}';\n"
             "  document.body.appendChild(s); })();")
     return head, body
@@ -550,7 +554,9 @@ def export_site(cfg: dict, out: str | Path) -> None:
     adsense = settings.get("adsense_client")
     adsense = adsense if adsense and re.fullmatch(r"ca-pub-\d{10,20}", str(adsense)) else None
     if adsense:
-        site["boot_head"], site["boot_body"] = boot_scripts((HERE / "static" / "init.js").read_text(encoding="utf-8"), version, adsense)
+        token = settings.get("cf_analytics_token")
+        token = token if token and re.fullmatch(r"[0-9a-f]{32}", str(token)) else None
+        site["boot_head"], site["boot_body"] = boot_scripts((HERE / "static" / "init.js").read_text(encoding="utf-8"), version, adsense, token)
         site["ads"] = True
         (out / "ads.txt").write_text(f"google.com, {adsense.removeprefix('ca-')}, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     page_csp = ads_csp([_sha256(site["boot_head"]), _sha256(site["boot_body"])]) if adsense else CSP
