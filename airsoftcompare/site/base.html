@@ -30,8 +30,6 @@
   {#- the header's camouflage is the largest thing on screen: fetch it before the stylesheet asks -#}
   <link rel="preload" href="/static/camo-light.svg?v={{ version }}" as="image" fetchpriority="high" media="(prefers-color-scheme: light)">
   <link rel="preload" href="/static/camo-dark.svg?v={{ version }}" as="image" fetchpriority="high" media="(prefers-color-scheme: dark)">
-  {% for host in image_hosts %}<link rel="preconnect" href="{{ host }}">
-  {% endfor %}
 </head>
 <body data-page="{{ page }}">
 <div class="strip" data-nosnippet><div class="wrap"><span class="live" id="strip-upd">&nbsp;</span><span id="strip-shops"></span><span id="strip-offers" class="hide-s"></span></div></div>

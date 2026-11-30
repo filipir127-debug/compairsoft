@@ -31,13 +31,32 @@ def blob(r: float, stretch: float, rnd: random.Random, wobble: float = 0.35) -> 
         rr = r * rnd.uniform(1 - wobble, 1 + wobble * 0.6)
         x, y = rr * math.cos(a) * stretch, rr * math.sin(a)
         pts.append((x * math.cos(turn) - y * math.sin(turn), x * math.sin(turn) + y * math.cos(turn)))
-    d = f"M{pts[0][0]:.0f} {pts[0][1]:.0f}"
+    r0 = lambda v: int(f"{v:.0f}")           # whole pixels, rounded as before
+    out = [(r0(pts[0][0]), r0(pts[0][1]))]   # start point, then three points per curve
     for i in range(n):
         p0, p1, p2, p3 = pts[i - 1], pts[i], pts[(i + 1) % n], pts[(i + 2) % n]
         c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
         c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
-        d += f"C{c1[0]:.0f} {c1[1]:.0f} {c2[0]:.0f} {c2[1]:.0f} {p2[0]:.0f} {p2[1]:.0f}"
-    return d + "Z"
+        out += [(r0(c1[0]), r0(c1[1])), (r0(c2[0]), r0(c2[1])), (r0(p2[0]), r0(p2[1]))]
+    return out
+
+
+def subpaths(shapes: list[tuple[int, int, list]]) -> str:
+    """Shapes (offset x, y, points) as one path in relative coordinates: the same outlines, far fewer
+    characters. All blobs turn the same way, so overlaps fill as before (nonzero rule)."""
+    def nums(vals):                            # "-" separates numbers by itself
+        return "".join((str(v) if v < 0 or i == 0 else f" {v}") for i, v in enumerate(vals))
+    d, at = [], (0, 0)
+    for x, y, pts in shapes:
+        pts = [(px + x, py + y) for px, py in pts]
+        d.append("m" + nums([pts[0][0] - at[0], pts[0][1] - at[1]]))
+        cur, rel = pts[0], []
+        for i in range(1, len(pts), 3):
+            rel += [v for px, py in pts[i:i + 3] for v in (px - cur[0], py - cur[1])]
+            cur = pts[i + 2]
+        d.append("c" + nums(rel) + "z")
+        at = pts[0]                            # after z the pen is back at the start point
+    return "".join(d)
 
 
 def cluster(rnd: random.Random, parts: int, r: tuple, stretch: tuple, step: float) -> list[tuple]:
@@ -68,12 +87,12 @@ def tile(seed: int) -> list[tuple[int, list[str]]]:
             cx = (k % cols + rnd.uniform(0.1, 0.9)) * W / cols
             cy = (k // cols + rnd.uniform(0.1, 0.9)) * H / rows
             for ox, oy, shape in cluster(rnd, rnd.randint(*parts), r, st, step):
-                reach = 160
+                xs, ys = [p[0] for p in shape], [p[1] for p in shape]
                 for dx in (-W, 0, W):          # copies one tile away keep the repeat seamless
                     for dy in (-H, 0, H):
-                        x, y = cx + ox + dx, cy + oy + dy
-                        if -reach < x < W + reach and -reach < y < H + reach:
-                            paths.append(f'<path transform="translate({x:.0f} {y:.0f})" d="{shape}"/>')
+                        x, y = int(f"{cx + ox + dx:.0f}"), int(f"{cy + oy + dy:.0f}")
+                        if x + max(xs) > 0 and x + min(xs) < W and y + max(ys) > 0 and y + min(ys) < H:
+                            paths.append((x, y, shape))   # only copies that reach into the tile
         layers.append((layer, paths))
     return layers
 
@@ -82,7 +101,7 @@ def svg(name: str, layers) -> str:
     cols = COLOURS[name]
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
            f'<rect width="{W}" height="{H}" fill="{cols[0]}"/>']
-    out += [f'<g fill="{cols[i]}">' + "".join(p) + "</g>" for i, p in layers]
+    out += [f'<path fill="{cols[i]}" d="{subpaths(p)}"/>' for i, p in layers]
     return "".join(out) + "</svg>"
 
 

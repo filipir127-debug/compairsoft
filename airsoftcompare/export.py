@@ -642,6 +642,8 @@ def export_site(cfg: dict, out: str | Path) -> None:
         f"Each product has a page at {site}/product/<id> with every shop's price, stock and price history. "
         f"All of them are listed in {site}/sitemap.xml.\n", encoding="utf-8")
     (out / "_redirects").write_text("/product/*  /product  200\n", encoding="utf-8")
+    hosts = [h for h in (settings.get("image_hosts") or []) if safe_url(h)][:3]
+    preconnect = f"  Link: {', '.join(f'<{h.rstrip(chr(47))}>; rel=preconnect' for h in hosts)}\n" if hosts else ""
     (out / "_headers").write_text(
         # "!" drops Cloudflare's default "Access-Control-Allow-Origin: *": nothing here is meant to be
         # read by other sites' scripts (the photos come from our own image projects, loaded as <img>).
@@ -654,7 +656,9 @@ def export_site(cfg: dict, out: str | Path) -> None:
         # HTML pages: always revalidated. Cloudflare's JavaScript Detections, Rocket Loader and Email
         # Obfuscation are switched off for the zone (they insert inline scripts the CSP above blocks), so
         # HTML may be compressed; it used to carry "no-transform", which also stopped compression.
-        + "".join(f"{path}\n  Cache-Control: public, max-age=0, must-revalidate\n"
+        # The photo servers are connected to early: one Link header (also sent as Early Hints) on pages only,
+        # not <link> tags as well, which made browsers see each one twice.
+        + "".join(f"{path}\n  Cache-Control: public, max-age=0, must-revalidate\n{preconnect}"
                   for path in ("/", "/index.html", "/product", "/product/*", "/shops", "/privacy", "/about", "/404.html",
                                "/slevy", "/nejlevnejsi", "/nejlevnejsi/", "/nejlevnejsi/*"))
         + "/data/*\n  Cache-Control: public, max-age=600\n"
