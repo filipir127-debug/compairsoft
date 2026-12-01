@@ -332,10 +332,10 @@
   const filtersOpen = () => { let v = null; try { v = localStorage.getItem("filtersOpen"); } catch (e) { /* private mode */ }
     return v === null ? innerWidth >= 900 : v === "1"; };
   document.getElementById("cur").addEventListener("change", (e) => {
-    cur = e.target.value; store("currency", cur); route();
+    cur = e.target.value; store("currency", cur); go(() => {});
   });
   document.getElementById("lang").addEventListener("change", (e) => {
-    lang = e.target.value; store("lang", lang); TR = {}; itemsCache.trKey = null; applyShell(); route();
+    lang = e.target.value; store("lang", lang); TR = {}; itemsCache.trKey = null; applyShell(); go(() => {});
   });
   document.getElementById("theme").addEventListener("click", () => {
     const d = document.documentElement;
@@ -793,7 +793,7 @@
         if (a > b) [a, b] = [b, a];
         const vals = { [box.dataset.kmin]: a > lo ? roundTo(a, st) : "", [box.dataset.kmax]: b < hi ? roundTo(b, st) : "" };
         if (onSet) return onSet(box.dataset.facet, vals);
-        history.pushState(null, "", url({ ...vals, page: "" })); route();
+        history.pushState(null, "", url({ ...vals, page: "" })); go(() => {});
       };
       rMin.addEventListener("input", () => { if (+rMin.value > +rMax.value) rMin.value = rMax.value; nMin.value = roundTo(+rMin.value, st); paint(); });
       rMax.addEventListener("input", () => { if (+rMax.value < +rMin.value) rMax.value = rMin.value; nMax.value = roundTo(+rMax.value, st); paint(); });
@@ -872,7 +872,7 @@
         }
         close();
         history.pushState(null, "", url(over));
-        route();
+        go(() => {});
       }
     });
     dlg.addEventListener("close", () => dlg.remove());
@@ -1276,6 +1276,14 @@
       app.innerHTML = `<div class="empty">${t("loadError")}</div>`;
     }
   }
+  // A click or search first lets the browser paint (the results dim slightly), then builds the new page:
+  // filtering and drawing thousands of products takes a moment, and the click should answer at once.
+  const afterPaint = () => new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0)));
+  async function go(then) {
+    app.classList.add("busy");
+    try { await afterPaint(); await route(); } finally { app.classList.remove("busy"); }
+    then();
+  }
   // Filters, sorting and paging on the listing page update in place instead of reloading.
   if (page === "index") {
     document.addEventListener("click", (e) => {
@@ -1294,7 +1302,7 @@
       e.preventDefault();
       history.pushState(null, "", href);
       const inList = a.closest(".results, .filters");
-      route().then(() => { if (!inList || a.closest(".pager")) scrollTo(0, 0); });
+      go(() => { if (!inList || a.closest(".pager")) scrollTo(0, 0); });
     });
     document.addEventListener("submit", (e) => {
       const f = e.target;
@@ -1302,7 +1310,7 @@
       e.preventDefault();
       const qs = new URLSearchParams([...new FormData(f)].filter(([, v]) => v !== ""));
       history.pushState(null, "", "/?" + qs.toString());
-      route().then(() => { if (f.classList.contains("search")) scrollTo(0, 0); });
+      go(() => { if (f.classList.contains("search")) scrollTo(0, 0); });
     });
     addEventListener("popstate", route);
   }
