@@ -408,6 +408,14 @@ def export_site(cfg: dict, out: str | Path) -> None:
             spellings[p["brand"].strip().lower()][p["brand"].strip()] += 1
     known = {k: c.most_common(1)[0][0] for k, c in spellings.items() if sum(c.values()) >= 3}
     cards = {p["id"]: _card(p, shops_of, _brand(p, known)) for p in products}
+    # Shops that allow their photos only with a link back (photo_link: true): when the photo shown is
+    # theirs, it links to their product page ("il") and names them ("iw").
+    linked = {s["id"]: s["name"] for s in all_shops if any(c["name"] == s["name"] and c.get("photo_link") for c in cfg["shops"])}
+    if linked:
+        for p in products:
+            owners = [o for o in offers.get(p["id"], ()) if p["image"] and o["image"] == p["image"]]
+            if owners and all(o["shop_id"] in linked for o in owners) and safe_url(owners[0]["url"]) and cards[p["id"]]["i"]:
+                cards[p["id"]].update(il=safe_url(owners[0]["url"]), iw=linked[owners[0]["shop_id"]])
     # "cs": the shop(s) with the lowest price, for products sold in more than one shop ("Cheapest here"
     # in a shop's list, and the shops page's "cheapest on" count)
     for p in products:

@@ -130,7 +130,10 @@ shops:
     shipping: {from: 164}   # Zásilkovna / DPD výdejní místo; checked 28.11.2026
 
   - name: Novritsch EU
-    photos: false   # terms: no use of their pictures without written permission (asked)
+    # Photos allowed by e-mail (30.11.2026), on conditions: each photo links to their product page
+    # (photo_link), used only for listings and price comparison, not edited, prices kept up to date,
+    # no claim of partnership; they can withdraw it any time (then: photos: false).
+    photo_link: true
     url: https://eu.novritsch.com
     type: sitemap
     include: '/product/'

@@ -36,7 +36,7 @@
       "mt.metal": "Metal", "mt.plastic": "Plastic / ABS", "cap.low": "Low-cap", "cap.mid": "Mid-cap", "cap.hi": "Hi-cap", "cap.real": "Real-cap",
       "col.black": "Black", "col.green": "Green", "col.olive": "Olive", "col.tan": "Tan", "col.brown": "Brown", "col.grey": "Grey", "col.white": "White",
       "col.red": "Red", "col.blue": "Blue", "col.pink": "Pink", "col.orange": "Orange", "col.camo": "Camo",
-      "theme": "Dark / light mode", lang: "Language", privacy: "Privacy", about: "About & contact", deals: "Deals of the week", cheapestPicks: "Cheapest picks", onlyDiscount: "Save at least 10 %", soldIn2: "Sold in 2+ shops", availAll: "All products", availStock: "In stock anywhere", moreN: "{n} more", lessBtn: "Show less", priceUpTo: "Up to {v}", removeAll: "Clear all", origName: "Original name", ratesNote: "Prices in {c} are converted from CZK at the Czech National Bank rate of {d}.", zoom: "Show the original photo", showEmail: "Show email address",
+      "theme": "Dark / light mode", lang: "Language", privacy: "Privacy", about: "About & contact", deals: "Deals of the week", cheapestPicks: "Cheapest picks", photoFrom: "Photo: {shop} – open in the shop", onlyDiscount: "Save at least 10 %", soldIn2: "Sold in 2+ shops", availAll: "All products", availStock: "In stock anywhere", moreN: "{n} more", lessBtn: "Show less", priceUpTo: "Up to {v}", removeAll: "Clear all", origName: "Original name", ratesNote: "Prices in {c} are converted from CZK at the Czech National Bank rate of {d}.", zoom: "Show the original photo", showEmail: "Show email address",
     },
     cs: {
       "ad": "Reklama", "cookies": "Nastavení cookies", "offersOf": "nabídek z {total}", "offersOf.one": "nabídka z {total}", "offersOf.few": "nabídky z {total}", "nav.saved": "Uložené", "save.add": "Uložit", "save.remove": "Odebrat z uložených", "save.saved": "Uloženo", "saved.title": "Uložené produkty", "saved.empty": "Zatím nemáte nic uloženo. U produktu klikněte na záložku a najdete ho tady i s aktuální cenou.", "saved.note": "Uloženo jen v tomto prohlížeči. Ceny se aktualizují několikrát denně.", "saved.gone": "Některé uložené produkty už nejsou v nabídce, a tak byly odebrány.", "search.ph": "Hledat zbraně, zásobníky, kolimátory…", "search.btn": "Hledat", "nav.shops": "Obchody", loading: "Načítání…",
@@ -65,7 +65,7 @@
       "mt.metal": "Kov", "mt.plastic": "Plast / ABS", "cap.low": "Low-cap", "cap.mid": "Mid-cap", "cap.hi": "Hi-cap", "cap.real": "Real-cap",
       "col.black": "Černá", "col.green": "Zelená", "col.olive": "Olivová", "col.tan": "Písková", "col.brown": "Hnědá", "col.grey": "Šedá", "col.white": "Bílá",
       "col.red": "Červená", "col.blue": "Modrá", "col.pink": "Růžová", "col.orange": "Oranžová", "col.camo": "Maskáčová",
-      "theme": "Tmavý / světlý režim", lang: "Jazyk", privacy: "Ochrana soukromí", about: "O nás a kontakt", deals: "Slevy týdne", cheapestPicks: "Nejlevnější", onlyDiscount: "Ušetřeno alespoň 10 %", soldIn2: "Prodáváno ve 2+ obchodech", availAll: "Všechno zboží", availStock: "Skladem kdekoliv", moreN: "Dalších {n}", lessBtn: "Zobrazit méně", priceUpTo: "Do {v}", removeAll: "Zrušit vše", origName: "Původní název", ratesNote: "Ceny v {c} jsou přepočtené z Kč kurzem ČNB ze dne {d}.", zoom: "Zobrazit původní fotku", showEmail: "Zobrazit e-mail",
+      "theme": "Tmavý / světlý režim", lang: "Jazyk", privacy: "Ochrana soukromí", about: "O nás a kontakt", deals: "Slevy týdne", cheapestPicks: "Nejlevnější", photoFrom: "Foto: {shop} – otevřít v obchodě", onlyDiscount: "Ušetřeno alespoň 10 %", soldIn2: "Prodáváno ve 2+ obchodech", availAll: "Všechno zboží", availStock: "Skladem kdekoliv", moreN: "Dalších {n}", lessBtn: "Zobrazit méně", priceUpTo: "Do {v}", removeAll: "Zrušit vše", origName: "Původní název", ratesNote: "Ceny v {c} jsou přepočtené z Kč kurzem ČNB ze dne {d}.", zoom: "Zobrazit původní fotku", showEmail: "Zobrazit e-mail",
     },
     sk: {
       "ad": "Reklama", "cookies": "Nastavenia cookies", "offersOf": "ponúk z {total}", "offersOf.one": "ponuka z {total}", "offersOf.few": "ponuky z {total}", "nav.saved": "Uložené", "save.add": "Uložiť", "save.remove": "Odobrať z uložených", "save.saved": "Uložené", "saved.title": "Uložené produkty", "saved.empty": "Zatiaľ nemáte nič uložené. Pri produkte kliknite na záložku a nájdete ho tu aj s aktuálnou cenou.", "saved.note": "Uložené len v tomto prehliadači. Ceny sa aktualizujú niekoľkokrát denne.", "saved.gone": "Niektoré uložené produkty už nie sú v ponuke, a tak boli odobrané.", "search.ph": "Hľadať zbrane, zásobníky, kolimátory…", "search.btn": "Hľadať", "nav.shops": "Obchody", loading: "Načítava sa…",
@@ -94,7 +94,7 @@
       "mt.metal": "Kov", "mt.plastic": "Plast / ABS", "cap.low": "Low-cap", "cap.mid": "Mid-cap", "cap.hi": "Hi-cap", "cap.real": "Real-cap",
       "col.black": "Čierna", "col.green": "Zelená", "col.olive": "Olivová", "col.tan": "Piesková", "col.brown": "Hnedá", "col.grey": "Sivá", "col.white": "Biela",
       "col.red": "Červená", "col.blue": "Modrá", "col.pink": "Ružová", "col.orange": "Oranžová", "col.camo": "Maskáčová",
-      "theme": "Tmavý / svetlý režim", lang: "Jazyk", privacy: "Ochrana súkromia", about: "O nás a kontakt", deals: "Zľavy týždňa", cheapestPicks: "Najlacnejšie", onlyDiscount: "Ušetrené aspoň 10 %", soldIn2: "Predávané v 2+ obchodoch", availAll: "Všetok tovar", availStock: "Skladom kdekoľvek", moreN: "Ďalších {n}", lessBtn: "Zobraziť menej", priceUpTo: "Do {v}", removeAll: "Zrušiť všetko", origName: "Pôvodný názov", ratesNote: "Ceny v {c} sú prepočítané z Kč kurzom ČNB zo dňa {d}.", zoom: "Zobraziť pôvodnú fotku", showEmail: "Zobraziť e-mail",
+      "theme": "Tmavý / svetlý režim", lang: "Jazyk", privacy: "Ochrana súkromia", about: "O nás a kontakt", deals: "Zľavy týždňa", cheapestPicks: "Najlacnejšie", photoFrom: "Foto: {shop} – otvoriť v obchode", onlyDiscount: "Ušetrené aspoň 10 %", soldIn2: "Predávané v 2+ obchodoch", availAll: "Všetok tovar", availStock: "Skladom kdekoľvek", moreN: "Ďalších {n}", lessBtn: "Zobraziť menej", priceUpTo: "Do {v}", removeAll: "Zrušiť všetko", origName: "Pôvodný názov", ratesNote: "Ceny v {c} sú prepočítané z Kč kurzom ČNB zo dňa {d}.", zoom: "Zobraziť pôvodnú fotku", showEmail: "Zobraziť e-mail",
     },
     de: {
       "ad": "Anzeige", "cookies": "Cookie-Einstellungen", "offersOf": "Angebote von {total}", "offersOf.one": "Angebot von {total}", "nav.saved": "Merkliste", "save.add": "Merken", "save.remove": "Von der Merkliste entfernen", "save.saved": "Gemerkt", "saved.title": "Merkliste", "saved.empty": "Noch nichts gemerkt. Klicke bei einem Produkt auf das Lesezeichen, dann findest du es hier mit aktuellem Preis.", "saved.note": "Nur in diesem Browser gespeichert. Die Preise werden mehrmals täglich aktualisiert.", "saved.gone": "Einige gemerkte Produkte gibt es nicht mehr; sie wurden entfernt.", "search.ph": "Waffen, Magazine, Red Dots suchen…", "search.btn": "Suchen", "nav.shops": "Shops", loading: "Wird geladen…",
@@ -123,7 +123,7 @@
       "mt.metal": "Metall", "mt.plastic": "Kunststoff / ABS", "cap.low": "Low-Cap", "cap.mid": "Mid-Cap", "cap.hi": "Hi-Cap", "cap.real": "Real-Cap",
       "col.black": "Schwarz", "col.green": "Grün", "col.olive": "Oliv", "col.tan": "Tan", "col.brown": "Braun", "col.grey": "Grau", "col.white": "Weiß",
       "col.red": "Rot", "col.blue": "Blau", "col.pink": "Rosa", "col.orange": "Orange", "col.camo": "Tarn",
-      "theme": "Dunkel / hell", lang: "Sprache", privacy: "Datenschutz", about: "Über uns & Kontakt", deals: "Angebote der Woche", cheapestPicks: "Günstigste Tipps", onlyDiscount: "Mindestens 10 % gespart", soldIn2: "In 2+ Shops erhältlich", availAll: "Alle Artikel", availStock: "Irgendwo auf Lager", moreN: "{n} weitere", lessBtn: "Weniger anzeigen", priceUpTo: "Bis {v}", removeAll: "Alle entfernen", origName: "Originalname", ratesNote: "Preise in {c} sind aus CZK zum Kurs der Tschechischen Nationalbank vom {d} umgerechnet.", zoom: "Originalfoto anzeigen", showEmail: "E-Mail-Adresse anzeigen",
+      "theme": "Dunkel / hell", lang: "Sprache", privacy: "Datenschutz", about: "Über uns & Kontakt", deals: "Angebote der Woche", cheapestPicks: "Günstigste Tipps", photoFrom: "Foto: {shop} – im Shop öffnen", onlyDiscount: "Mindestens 10 % gespart", soldIn2: "In 2+ Shops erhältlich", availAll: "Alle Artikel", availStock: "Irgendwo auf Lager", moreN: "{n} weitere", lessBtn: "Weniger anzeigen", priceUpTo: "Bis {v}", removeAll: "Alle entfernen", origName: "Originalname", ratesNote: "Preise in {c} sind aus CZK zum Kurs der Tschechischen Nationalbank vom {d} umgerechnet.", zoom: "Originalfoto anzeigen", showEmail: "E-Mail-Adresse anzeigen",
     },
   };
   const CAT_NAMES = {
@@ -278,7 +278,7 @@
     .map((x) => ({ ...x, ...Object.fromEntries(["p", "w", "x", "s", "k"].map((f) => [f, Number(x[f]) || 0])) })) : []; } catch (e) { return []; } })();
   const CARDS = new Map();  // id -> card data seen on this page, copied when the product is saved
   const isSaved = (id) => saved.some((x) => x.id === id);
-  const snap = (p) => ({ id: p.id, t: p.t, c: p.c, p: p.p, x: p.x, s: p.s, k: p.k, i: p.i, b: p.b });
+  const snap = (p) => ({ id: p.id, t: p.t, c: p.c, p: p.p, x: p.x, s: p.s, k: p.k, i: p.i, b: p.b, ...(p.il ? { il: p.il, iw: p.iw } : {}) });
   function showSavedCount() {
     const el = document.getElementById("saved-n");
     if (el) { el.textContent = saved.length; el.hidden = !saved.length; }
@@ -352,13 +352,20 @@
     const ref = p.w > p.p ? p.w : p.s > 1 ? p.x : 0;
     const save = ref > p.p ? `<span class="badge-save">−${Math.round((1 - p.p / ref) * 100)} %</span>` : "";
     const stock = p.k ? `<span class="stock yes">${p.s > 1 ? `${p.k}/${p.s} ${t("inStock").toLowerCase()}` : t("inStock")}</span>` : `<span class="stock no">${t("outOfStock")}</span>`;
-    return `<a class="card" href="/product/${p.id}">
-      <div class="thumb">${groupIcon(p.c)}${pic(p) ? `<img src="${esc(safeUrl(pic(p)))}" alt="" ${i < 5 ? `loading="eager"${i === 0 ? ' fetchpriority="high"' : ""}` : 'loading="lazy"'} referrerpolicy="no-referrer">` : ""}${save}${saveBtn(p.id)}</div>
-      <div class="card-body">
+    const img = pic(p) ? `<img src="${esc(safeUrl(pic(p)))}" alt="" ${i < 5 ? `loading="eager"${i === 0 ? ' fetchpriority="high"' : ""}` : 'loading="lazy"'} referrerpolicy="no-referrer">` : "";
+    // A shop that allows its photo only with a link back: the photo opens that shop's product page,
+    // the rest of the card our comparison as usual.
+    const link = img && safeUrl(p.il);
+    const thumb = link
+      ? `<a class="thumb" href="${esc(safeUrl(p.il))}" target="_blank" rel="noopener noreferrer nofollow" title="${esc(t("photoFrom", { shop: p.iw || "" }))}">${groupIcon(p.c)}${img}${save}${saveBtn(p.id)}</a>`
+      : `<div class="thumb">${groupIcon(p.c)}${img}${save}${saveBtn(p.id)}</div>`;
+    return `<${link ? 'div class="card card-split"' : `a class="card" href="/product/${p.id}"`}>
+      ${thumb}
+      <${link ? `a class="card-rest" href="/product/${p.id}"` : 'div class="card-rest"'}><div class="card-body">
         <div class="card-meta"><span class="card-brand">${esc(p.b || "")}</span>${stock}</div><div class="name">${esc(nameOf(p))}</div>
         <div class="price-row"><div class="price">${p.s > 1 ? `<small>${t("fromP")}</small> ` : ""}${money(p.p)}</div>${p.w > p.p ? `<s class="was">${money(p.w)}</s>` : ""}</div>
         <div class="cmp ${p.s > 1 ? "multi" : ""}">${p.s > 1 ? t("compareN", { n: p.s }) : t("oneShop")}</div>
-      </div></a>`;
+      </div></${link ? "a" : "div"}></${link ? "div" : "a"}>`;
   }
   const row = (title, more, items) => items.length ? `
     <div class="sec-head"><h2 class="sec-title">${esc(title)}</h2>${more ? `<a href="${more}">${t("showAll")}</a>` : ""}</div>
@@ -1007,7 +1014,10 @@
     }).join("");
     app.innerHTML = `
       <nav class="crumbs"><a href="/">${t("home")}</a><span>›</span><a href="/?cat=${g}">${esc(catName(g))}</a>${GROUPS[g][2].length > 1 ? `<span>›</span><a href="/?cat=${p.c}">${esc(catName(p.c))}</a>` : ""}</nav>
-      <section class="pd"><div class="pd-img">${groupIcon(p.c)}${pic(p) ? `<button type="button" class="zoom" data-orig="${esc(safeUrl(p.orig || pic(p)))}" aria-label="${t("zoom")}"><img src="${esc(safeUrl(pic(p)))}" alt="${esc(p.t)}" fetchpriority="high" referrerpolicy="no-referrer"><span class="zoom-hint">${icon("search")}</span></button>` : ""}</div>
+      <section class="pd"><div class="pd-img">${groupIcon(p.c)}${pic(p) ? (safeUrl(p.il)
+        // the shop allows its photo only with a link to its product page: the photo opens it, credited
+        ? `<a class="zoom" href="${esc(safeUrl(p.il))}" target="_blank" rel="noopener noreferrer nofollow" title="${esc(t("photoFrom", { shop: p.iw || "" }))}"><img src="${esc(safeUrl(pic(p)))}" alt="${esc(p.t)}" fetchpriority="high" referrerpolicy="no-referrer"><span class="zoom-hint">${icon("store")}</span></a><span class="photo-credit">${esc(t("photoFrom", { shop: p.iw || "" }))}</span>`
+        : `<button type="button" class="zoom" data-orig="${esc(safeUrl(p.orig || pic(p)))}" aria-label="${t("zoom")}"><img src="${esc(safeUrl(pic(p)))}" alt="${esc(p.t)}" fetchpriority="high" referrerpolicy="no-referrer"><span class="zoom-hint">${icon("search")}</span></button>`) : ""}</div>
         <div class="pd-info"><h1>${esc(title)}</h1>${title !== p.t ? `<div class="orig-name">${t("origName")}: ${esc(p.t)}</div>` : ""}
           <div class="pd-meta">${p.b ? `<span>${t("brand")}: <b>${esc(p.b)}</b></span>` : ""}<span>${t("category")}: <a href="/?cat=${p.c}">${esc(catName(p.c))}</a></span>${p.e ? `<span>EAN: ${esc(p.e)}</span>` : ""}</div>
           <div class="pd-buy"><div>
@@ -1316,7 +1326,7 @@
   }
   // Full-size photo straight from the shop, only when the visitor asks for it.
   document.addEventListener("click", (e) => {
-    const z = e.target.closest(".zoom");
+    const z = e.target.closest("button.zoom");  // a linked shop photo (a.zoom) opens the shop instead
     if (z) {
       const box = document.createElement("div");
       box.className = "lightbox";

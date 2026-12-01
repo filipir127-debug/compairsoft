@@ -1123,3 +1123,28 @@ def test_crawl_reads_oldest_first_and_stops_when_refused():
             sm.BLOCKED_AFTER = old
     finally:
         sm.iter_sitemap = orig
+
+
+def test_photo_link_shop_photos_link_to_its_product_page(tmp_path):
+    """Novritsch allow their photos only with a link to their product page (photo_link): a product
+    showing their photo carries that link; another shop's photo does not."""
+    import json
+    from airsoftcompare import db as dbmod
+    from airsoftcompare.export import export_site
+    from airsoftcompare.matching import rebuild_products
+    from airsoftcompare.sources.common import Offer
+    from airsoftcompare.updater import _shop_id, save_offer
+    dbfile = tmp_path / "t.db"
+    conn = dbmod.connect(str(dbfile))
+    for name, title, img in (("Novritsch", "SSG10 A3 sniper rifle", "https://n.example/ssg.jpg"),
+                             ("Other", "Glock 17 Gen5 GBB pistol", "https://o.example/g17.jpg")):
+        sid = _shop_id(conn, {"name": name, "url": f"https://{name.lower()}.example", "type": "feed"})
+        save_offer(conn, sid, Offer(url=f"https://{name.lower()}.example/p/1", title=title, price=5000, currency="CZK",
+                                    in_stock=True, ean=None, brand=None, image=img), {"CZK": 1.0})
+    conn.commit()
+    rebuild_products(conn)
+    export_site({"settings": {"database": str(dbfile), "base_currency": "CZK"},
+                 "shops": [{"name": "Novritsch", "photo_link": True}, {"name": "Other"}]}, tmp_path / "dist")
+    cards = {p["p"]["t"]: p["p"] for f in (tmp_path / "dist/data/p").glob("*.json") for p in json.loads(f.read_text()).values()}
+    assert cards["SSG10 A3 sniper rifle"]["il"] == "https://novritsch.example/p/1" and cards["SSG10 A3 sniper rifle"]["iw"] == "Novritsch"
+    assert "il" not in cards["Glock 17 Gen5 GBB pistol"]
