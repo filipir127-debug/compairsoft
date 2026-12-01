@@ -848,7 +848,7 @@ def test_crawled_shop_remembers_nonproduct_pages_and_catalog_size(tmp_path, monk
     from airsoftcompare.sources.common import Offer
     pages = {"https://s.cz/a/": True, "https://s.cz/b/": True, "https://s.cz/kategorie/": False}
     calls = []
-    def fake_crawl(fetcher, shop, currency, skip, on_miss, on_total):
+    def fake_crawl(fetcher, shop, currency, skip, on_miss, on_total, order=None):
         on_total(len(pages))
         for u, is_product in pages.items():
             if skip(u):
@@ -1084,3 +1084,42 @@ def test_product_from_analytics_data_layer():
     out = extract_product(page.replace("acs: skladem", "acs: není skladem").replace('"RetroArms"', '"Neuvedeno"'), "https://www.shop.cz/cnc-set/")
     assert out.in_stock is False and out.brand is None
     assert extract_product("<html><body><h1>Kategorie</h1></body></html>", "https://www.shop.cz/a-k/") is None
+
+
+def test_crawl_reads_oldest_first_and_stops_when_refused():
+    """A run that can't read the whole sitemap moves on through it (never-read and longest-ago pages first),
+    and a shop that keeps refusing pages (a rate limit) is left alone until the next run."""
+    import airsoftcompare.sources.sitemap as sm
+    urls = [f"https://s.cz/p{i}" for i in range(5)]
+
+    class F:
+        last_status = None
+        def __init__(self, refuse=()):
+            self.refuse, self.asked = set(refuse), []
+        def get(self, url, check_robots=True):
+            self.asked.append(url)
+            if url in self.refuse:
+                self.last_status = 429
+                return None
+            class R: pass
+            r = R(); r.url = url
+            r.content = f'<html><head><meta property="og:title" content="{url}"><meta property="product:price:amount" content="10"></head></html>'.encode()
+            return r
+
+    orig = sm.iter_sitemap
+    sm.iter_sitemap = lambda fetcher, u, depth=0: iter(urls)
+    try:
+        shop = {"name": "S", "url": "https://s.cz", "sitemap_url": "https://s.cz/sm.xml"}
+        last = {"https://s.cz/p0": "2026-12-01T05:00", "https://s.cz/p1": "2026-11-30T05:00", "https://s.cz/p3": "2026-11-29T05:00"}
+        f = F()
+        list(sm.crawl(f, {**shop, "max_pages": 3}, order=lambda u: last.get(u, "")))
+        assert f.asked == ["https://s.cz/p2", "https://s.cz/p4", "https://s.cz/p3"]   # never read, then oldest
+        old, sm.BLOCKED_AFTER = sm.BLOCKED_AFTER, 2
+        try:
+            f = F(refuse=urls[1:])
+            got = list(sm.crawl(f, shop))
+            assert len(got) == 1 and len(f.asked) == 3   # p0 read, p1 + p2 refused -> stop; p3, p4 untouched
+        finally:
+            sm.BLOCKED_AFTER = old
+    finally:
+        sm.iter_sitemap = orig

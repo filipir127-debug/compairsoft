@@ -302,11 +302,16 @@ def _is_page(url: str, host: str) -> bool:
     return parts.netloc.lower().removeprefix("www.") == host and not _MEDIA.search(parts.path)
 
 
+BLOCKED_AFTER = 30   # this many pages in a row refused: the shop is limiting us; stop until the next run
+
+
 def crawl(fetcher: Fetcher, shop: dict, default_currency: str = "CZK",
           skip: Callable[[str], bool] = lambda u: False, on_miss: Callable[[str], None] = lambda u: None,
-          on_total: Callable[[int], None] = lambda n: None) -> Iterator[Offer]:
+          on_total: Callable[[int], None] = lambda n: None, order: Callable[[str], str] | None = None) -> Iterator[Offer]:
     """Yield offers found by walking the shop's sitemap(s). on_total gets the number of candidate pages
-    (the whole list is read first); on_miss gets each page that was read but holds no product."""
+    (the whole list is read first); on_miss gets each page that was read but holds no product.
+    order: sort key for the pages (e.g. when each was last read), so a run that can't read them all
+    starts with the ones read longest ago instead of always the top of the sitemap."""
     sitemaps = shop.get("sitemap_urls") or ([shop["sitemap_url"]] if shop.get("sitemap_url") else None)
     sitemaps = sitemaps or find_sitemaps(fetcher, shop["url"])
     include = re.compile(shop["include"]) if shop.get("include") else None
@@ -334,8 +339,10 @@ def crawl(fetcher: Fetcher, shop: dict, default_currency: str = "CZK",
             if shop.get("url_query"):  # e.g. "___store=en": the shop's English version of the page
                 url += ("&" if "?" in url else "?") + shop["url_query"]
             urls.append(url)
+    if order:
+        urls.sort(key=order)   # stable: sitemap order among equals
     on_total(len(urls))
-    fetched = 0
+    fetched = refused = 0
     for url in urls:
         if skip(url):
             continue
@@ -348,7 +355,15 @@ def crawl(fetcher: Fetcher, shop: dict, default_currency: str = "CZK",
         fetched += 1
         r = fetcher.get(url)
         if r is None:
+            refused += 1
+            if refused == 1:
+                log.info("%s: %s answered %s", shop["name"], url, fetcher.last_status)
+            if refused >= BLOCKED_AFTER:
+                log.warning("%s: %d pages in a row refused (last: %s) after %d pages; stopping until the next run",
+                            shop["name"], refused, fetcher.last_status, fetched)
+                return
             continue
+        refused = 0
         offer = extract_product(r.content, r.url, default_currency)
         if offer:
             if shop.get("url_query"):

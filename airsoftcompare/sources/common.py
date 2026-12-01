@@ -142,6 +142,7 @@ class Fetcher:
         self.timeout = timeout
         self.respect_robots = respect_robots
         self._last: dict[str, float] = {}
+        self.last_status: int | str | None = None   # HTTP status (or error) of the latest request, for the crawl log
         self._robots: dict[str, robotparser.RobotFileParser | None] = {}
         self._lock = threading.Lock()
 
@@ -190,7 +191,9 @@ class Fetcher:
             r = self.session.get(url, timeout=self.timeout, stream=True, hooks={"response": _refuse_private_redirect})
         except requests.RequestException as e:
             log.warning("GET %s failed: %s", url, e)
+            self.last_status = type(e).__name__
             return None
+        self.last_status = r.status_code
         try:
             if r.status_code != 200:
                 log.debug("GET %s -> %s", url, r.status_code)

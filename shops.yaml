@@ -87,6 +87,7 @@ shops:
     sitemap_url: https://www.anareus.cz/3_cs_0_sitemap.xml   # Czech only; gb/sk are copies
     include: '/cs/[^/]+/\d+-[^/]+\.html$'                    # product pages: /cs/<category>/<id>-<name>.html
     max_pages: 12000
+    request_delay: 4   # it stops answering after ~1 000 pages read at 1.5 s each (≈25 min); 4 s ≈ 900 pages an hour
     shipping: {from: 64}   # GLS výdejní místo; free-shipping limit not known yet; checked 28.11.2026
 
   - name: Army Airsoft

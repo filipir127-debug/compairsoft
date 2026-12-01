@@ -87,8 +87,13 @@ def update_shop(conn: sqlite3.Connection, shop: dict, settings: dict) -> tuple[i
             since = (datetime.now() - timedelta(days=NONPRODUCT_DAYS)).isoformat(timespec="seconds")
             fresh |= {r[0] for r in conn.execute(
                 "SELECT url FROM nonproduct_pages WHERE shop_id = ? AND seen > ?", (shop_id, since))}
+            # Never-read pages first, then the ones read longest ago: a run that can't get through the whole
+            # sitemap (a big shop, or one that limits how many pages we may read) moves on through it
+            # instead of re-reading its first part every time.
+            last_read = dict(conn.execute("SELECT url, updated_at FROM offers WHERE shop_id = ?", (shop_id,)).fetchall())
+            last_read.update(conn.execute("SELECT url, seen FROM nonproduct_pages WHERE shop_id = ?", (shop_id,)).fetchall())
             offers = sitemap.crawl(fetcher, shop, currency, skip=fresh.__contains__,
-                                   on_miss=misses.append, on_total=listed.append)
+                                   on_miss=misses.append, on_total=listed.append, order=lambda u: last_read.get(u, ""))
         else:
             raise ValueError(f"unknown shop type {shop.get('type')!r} (use 'feed' or 'sitemap')")
 
