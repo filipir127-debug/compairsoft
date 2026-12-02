@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block lang %}cs{% endblock %}
+{% block title %}Články o airsoftu – rady a návody | CompAirsoft{% endblock %}
+{% block description %}Rady a návody pro airsoft: jak vybrat první zbraň, rozdíly mezi AEG, GBB, CO2 a HPA, jaké kuličky a baterie koupit a jak si chránit oči.{% endblock %}
+{% block og_title %}Články o airsoftu – rady a návody{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ site_url }}/clanky/">{% endblock %}
+{% block og_url %}<meta property="og:url" content="{{ site_url }}/clanky/">{% endblock %}
+{% block content %}
+<div class="promo article">
+  <nav class="crumbs"><a href="/">CompAirsoft</a> › Články</nav>
+  <h1>Články o airsoftu</h1>
+  <p class="lead">Rady a návody, které píšeme pro hráče: co koupit, na co si dát pozor a jak vybrat výbavu, aby sloužila. U každého článku najdete odkazy na srovnání cen v českých obchodech.</p>
+  <div class="article-list">{% for a in articles %}
+    <a class="article-card" href="/clanky/{{ a.slug }}"><h2>{{ a.title }}</h2><p>{{ a.description }}</p><span class="muted">{{ a.published.day }}. {{ a.published.month }}. {{ a.published.year }} · čtení na {{ ((a.words / 200)|round(0, "ceil"))|int }} min</span></a>
+  {% endfor %}</div>
+</div>
+{% endblock %}

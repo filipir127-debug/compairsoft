@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block lang %}cs{% endblock %}
+{% block title %}{{ a.title }} – CompAirsoft{% endblock %}
+{% block description %}{{ a.description }}{% endblock %}
+{% block og_title %}{{ a.title }}{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ site_url }}/clanky/{{ a.slug }}">{% endblock %}
+{% block og_url %}<meta property="og:url" content="{{ site_url }}/clanky/{{ a.slug }}">{% endblock %}
+{% block jsonld %}<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "Article", "headline": a.title, "description": a.description,
+  "datePublished": a.published.isoformat(), "dateModified": a.updated.isoformat(), "inLanguage": "cs",
+  "mainEntityOfPage": site_url ~ "/clanky/" ~ a.slug, "image": site_url ~ "/og-image.png?v=3",
+  "author": {"@type": "Organization", "name": "CompAirsoft", "url": site_url ~ "/about"},
+  "publisher": {"@type": "Organization", "name": "CompAirsoft", "logo": {"@type": "ImageObject", "url": site_url ~ "/icon-512.png"}}}|tojson }}</script>{% endblock %}
+{% block content %}
+<article class="promo article">
+  <nav class="crumbs"><a href="/">CompAirsoft</a> › <a href="/clanky/">Články</a></nav>
+  <h1>{{ a.title }}</h1>
+  <p class="muted">{{ a.published.day }}. {{ a.published.month }}. {{ a.published.year }}{% if a.updated != a.published %} · aktualizováno {{ a.updated.day }}. {{ a.updated.month }}. {{ a.updated.year }}{% endif %} · čtení na {{ ((a.words / 200)|round(0, "ceil"))|int }} min</p>
+  <p class="lead">{{ a.description }}</p>
+  {% if a.headings|length > 2 %}<nav class="toc" aria-label="Obsah"><b>V článku:</b> {% for h in a.headings %}{{ h }}{% if not loop.last %} · {% endif %}{% endfor %}</nav>{% endif %}
+  <div class="article-body">{{ a.body|safe }}</div>
+  {% if others %}<h2>Další články</h2>
+  <ul class="guide-list">{% for o in others %}<li><a href="/clanky/{{ o.slug }}">{{ o.title }}</a></li>{% endfor %}</ul>{% endif %}
+</article>
+{% endblock %}

@@ -469,6 +469,24 @@ html.js .intro { display: none; }
 .promo h2 { font-size: 20px; margin: 28px 0 8px; }
 .promo .muted { color: var(--muted); margin: 0 0 12px; }
 .promo .crumbs { font-size: 13px; color: var(--muted); margin-top: 8px; }
+/* Articles (/clanky/) */
+.article .article-body, .article .lead, .article .toc { max-width: 760px; }
+.article-body p, .article-body li { line-height: 1.7; font-size: 16.5px; }
+.article-body h2 { font-size: 22px; margin: 32px 0 10px; }
+.article-body h3 { font-size: 18px; margin: 22px 0 8px; }
+.article-body ul { padding-left: 22px; }
+.article-body li { margin: 4px 0; }
+.article-body .tip { margin: 18px 0; padding: 12px 16px; border-left: 4px solid var(--cta); background: var(--panel); line-height: 1.6; }
+.article-body .table-wrap { overflow-x: auto; margin: 14px 0; }
+.article-body table { border-collapse: collapse; min-width: 480px; font-size: 15px; }
+.article-body th, .article-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.article-body th { background: var(--panel); }
+.article .toc { font-size: 14px; color: var(--muted); margin: 6px 0 18px; line-height: 1.6; }
+.article-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-top: 18px; }
+.article-card { display: block; padding: 16px 18px; background: var(--panel); border: 1.5px solid var(--line); color: var(--ink); }
+.article-card:hover { text-decoration: none; border-color: var(--ink); }
+.article-card h2 { font-size: 19px; margin: 0 0 6px; }
+.article-card p { margin: 0 0 8px; line-height: 1.5; }
 .promo-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
 .promo-links a { padding: 7px 12px; border-radius: 999px; background: var(--panel); box-shadow: var(--shadow); color: var(--ink); font-size: 13px; font-weight: 600; }
 .promo-links a.on { background: var(--cta); color: var(--cta-ink); }

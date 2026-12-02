@@ -23,6 +23,7 @@ from . import db as dbmod
 from .categories import CATEGORIES, GROUP_OF, GROUPS
 from .images import export_buckets, published_thumbs, thumb_name, thumbs_dir
 from .promo import _varied as varied, export_promo, find_deals
+from .articles import export_articles
 from .rates import SHOWN, current_rates
 from .translate import LANGS, load_translations
 from .params import extract as extract_params, meta_defs
@@ -597,6 +598,7 @@ def export_site(cfg: dict, out: str | Path) -> None:
         f = thumbs / thumb_name(url) if url else None
         return f if f and f.exists() else None
     promo_paths = export_promo(env, out, site, products, offers, history, shop_name, cards, thumb_of)
+    promo_paths += export_articles(env, out, site)
     for asset in ("init.js", "LICENSE-Lucide.txt", "camo-light.svg", "camo-dark.svg"):
         shutil.copy(HERE / "static" / asset, out / "static" / asset)
     (out / "static" / "app.js").write_text(minify_js((HERE / "static" / "app.js").read_text(encoding="utf-8")), encoding="utf-8")
@@ -642,6 +644,7 @@ def export_site(cfg: dict, out: str | Path) -> None:
         f"- [Home]({site}/): search and categories\n"
         f"- [Deals of the week]({site}/slevy): price drops and products much cheaper in one shop (Czech)\n"
         f"- [Cheapest picks]({site}/nejlevnejsi/): cheapest beginner AEGs, 0.25 g BBs, CO2 and gas pistols and more (Czech)\n"
+        f"- [Articles]({site}/clanky/): buying guides – the first airsoft gun, AEG vs GBB vs CO2 vs HPA, BBs, LiPo batteries, eye protection (Czech)\n"
         f"- [Shops]({site}/shops): every compared shop and when its prices were last read\n"
         f"- [About & contact]({site}/about)\n\n"
         "## Categories\n\n"
@@ -669,7 +672,7 @@ def export_site(cfg: dict, out: str | Path) -> None:
         # matches "/" too, and Pages would send the header once per matching rule.
         + "".join(f"{path}\n  Cache-Control: public, max-age=0, must-revalidate\n{'' if path == '/index.html' else preconnect}"
                   for path in ("/", "/index.html", "/product", "/product/*", "/shops", "/privacy", "/about", "/404.html",
-                               "/slevy", "/nejlevnejsi", "/nejlevnejsi/", "/nejlevnejsi/*"))
+                               "/slevy", "/nejlevnejsi", "/nejlevnejsi/", "/nejlevnejsi/*", "/clanky", "/clanky/", "/clanky/*"))
         + "/data/*\n  Cache-Control: public, max-age=600\n"
         "/static/*\n  Cache-Control: public, max-age=31536000, immutable\n", encoding="utf-8")
     if settings.get("image_hosts"):  # always written, so the photo deploy steps find their folders

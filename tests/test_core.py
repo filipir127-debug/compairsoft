@@ -1168,3 +1168,29 @@ def test_hpa_guns_get_the_hpa_tile():
     assert "pw:hpa" in _attrs("Airsoftová pistole HPA Sig SP2022, CyberGun", "pistols", 3000)
     assert "pw:hpa" in _attrs("M4 SBR s Polarstar F2", "guns", 15000)
     assert "pw:hpa" not in _attrs("Vzduchovka Crosman Inferno cal.4,5mm", "airguns", 3000)
+
+
+def test_articles_render_safely_and_link_only_to_real_pages():
+    import re
+    from airsoftcompare.articles import load, render
+    from airsoftcompare.categories import GROUP_OF, GROUPS
+    from airsoftcompare.promo import GUIDES
+    body, heads = render("## Nadpis\n\nText <script>x</script> **tučně** [ok](/?cat=bbs) [zlé](javascript:alert(1))\n\n- a\n- b\n\n> tip\n\n| A | B |\n|---|---|\n| 1 | 2 |")
+    assert "<script>" not in body and "&lt;script&gt;" in body and "javascript:" not in body
+    assert '<a href="/?cat=bbs">ok</a>' in body and "<strong>tučně</strong>" in body and heads == ["Nadpis"]
+    assert "<ul><li>a</li><li>b</li></ul>" in body and '<aside class="tip">tip</aside>' in body and "<td>1</td>" in body
+    articles = load()
+    assert len(articles) >= 5
+    slugs = {a.slug for a in articles}
+    cats = set(GROUP_OF) | set(GROUPS)
+    for a in articles:
+        assert a.title and 50 <= len(a.description) <= 300 and a.words > 400, a.slug
+        for href in re.findall(r'href="([^"]+)"', a.body):
+            if href.startswith("/clanky/"):
+                assert href.removeprefix("/clanky/") in slugs, (a.slug, href)
+            elif href.startswith("/nejlevnejsi/"):
+                assert href.removeprefix("/nejlevnejsi/") in {g.slug for g in GUIDES}, (a.slug, href)
+            elif href.startswith("/?"):
+                assert re.search(r"cat=([a-z]+)", href).group(1) in cats, (a.slug, href)
+            else:
+                raise AssertionError((a.slug, href))
