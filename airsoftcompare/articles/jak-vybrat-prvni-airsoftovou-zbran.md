@@ -38,7 +38,7 @@ K samotné zbrani ale musíte přičíst výbavu, bez které hrát nemůžete:
 
 | Položka | Orientační cena |
 |---|---|
-| Ochranné brýle nebo maska | 400–1 500 Kč |
+| Ochranné brýle nebo maska | 300–1 500 Kč |
 | Baterie LiPo (pokud není v balení) | 300–700 Kč |
 | Nabíječka s balancerem | 400–1 000 Kč |
 | Kuličky 0,25 g (4 000 ks) | 200–400 Kč |

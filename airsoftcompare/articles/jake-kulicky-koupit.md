@@ -14,8 +14,8 @@ Správná gramáž závisí na energii, kterou zbraň kuličce předá:
 |---|---|---|
 | 0,12 g | jen levné pružinové hračky | – |
 | 0,20 g | pistole, slabší AEG | do 0,9 J |
-| 0,25 g | běžné AEG, nejuniverzálnější volba | 0,9–1,3 J |
-| 0,28–0,30 g | silnější AEG, DMR | 1,2–1,6 J |
+| 0,25 g | běžné AEG, nejuniverzálnější volba | 0,8–1,6 J |
+| 0,28–0,30 g | silnější AEG, DMR | 1,2–1,8 J |
 | 0,32–0,36 g | DMR, laděné HPA | 1,5–2,2 J |
 | 0,40 g a více | odstřelovací pušky | 2 J a více |
 

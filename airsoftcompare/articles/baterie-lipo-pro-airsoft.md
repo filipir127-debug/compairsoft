@@ -28,7 +28,7 @@ Baterie se do zbraně vejde jen tehdy, když má správný tvar. Než koupíte, 
 - **Butterfly (dvě části):** do předpažbí M4 s článkem na každé straně hlavně.
 - **Do trubky pažby (buffer tube):** úzká dlouhá baterie pro M4 s pažbou na trubce.
 
-Rozměry baterie i prostoru ve zbrani si změřte, rozdíl pár milimetrů rozhoduje.
+Rozměry baterie i prostoru ve zbrani si změřte, rozdíl pár milimetrů rozhoduje. (Zjištěno tou horší cestou.)
 
 ## Konektory
 
@@ -46,14 +46,14 @@ LiPo baterie se **nabíjí pouze nabíječkou s balancerem**, která hlídá nap
 
 - Nabíjejte pod dohledem, na nehořlavé podložce, ideálně v ohnivzdorném LiPo pytli.
 - Nenabíjejte baterii hned po hře, když je teplá.
-- Nikdy nenabíjejte nafouklou, poškozenou nebo propíchnutou baterii.
+- ⚠️ **Nikdy nenabíjejte nafouklou, poškozenou nebo propíchnutou baterii.** Může začít hořet nebo vybuchnout a ohrozit zdraví i život. ⚠️
 
 ## Skladování a péče
 
 - Mezi hrami skladujte baterii na **skladovacím napětí kolem 3,8 V na článek**. Dobré nabíječky mají režim „storage“.
 - Nevybíjejte baterii pod zhruba 3,0 V na článek. MOSFET s ochranou proti podvybití vás upozorní nebo zbraň vypne včas.
 - Nenechávejte baterii v autě na slunci ani v mrazu.
-- **Nafouklá baterie** patří do sběru, ne zpět do zbraně.
+- **Nafouklá baterie** patří do sběru, ne zpět do zbraně. Nafouknutí znamená, že se uvnitř článků rozkládá elektrolyt a vzniká plyn: baterie je poškozená zevnitř, už se nespraví a při nabíjení, nárazu nebo propíchnutí může začít hořet. Odneste ji do sběrného boxu na baterie (najdete je v obchodech s elektronikou) nebo na sběrný dvůr, ideálně vybitou a s přelepenými kontakty.
 
 ## Kde porovnat ceny
 

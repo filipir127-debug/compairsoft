@@ -11,7 +11,7 @@ Obyčejné sluneční nebo dílenské brýle nestačí. Hledejte brýle, které 
 - **EN 166** s označením mechanické odolnosti (např. F nebo B), evropská norma pro ochranu očí,
 - **ANSI Z87.1+** (s plusem), americká norma pro odolnost proti nárazu.
 
-Zorník z polykarbonátu je pružný a nerozbije se na střepy. Brýle musí kolem očí **těsně přiléhat**, aby kulička nemohla proletět bokem nebo zespodu. Brýle s mezerou mezi obroučkou a obličejem na hru nestačí.
+Sklíčko z polykarbonátu je pružné a nerozbije se na střepy. Brýle musí kolem očí **těsně přiléhat**, aby kulička nemohla proletět bokem nebo zespodu. Brýle s mezerou mezi obroučkou a obličejem na hru nestačí. Větrání to nevylučuje: dobré brýle mají větrací otvory zakryté jemnou síťkou nebo pěnou, kterými projde vzduch, ale kulička ani její úlomky ne.
 
 > Tip: Pokud nosíte dioptrické brýle, hledejte ochranné brýle označené OTG (over the glasses), které se nasadí přes ně, nebo brýle s dioptrickou vložkou.
 
@@ -35,16 +35,16 @@ Pro děti a mladší hráče je celoobličejová ochrana na většině ploch pov
 
 Zamlžené brýle jsou nejčastější důvod, proč je hráči v zápalu hry sundávají, a to je přesně chvíle, kdy hrozí zranění. Proti mlžení pomáhá:
 
-- **dvojitý (termo) zorník**, který se mlží mnohem méně než jednoduchý,
+- **dvojité (termo) sklíčko**, které se mlží mnohem méně než jednoduché,
 - **ventilátor** zabudovaný v brýlích (napájený z baterie),
 - **antifog úprava** nebo sprej, které je potřeba čas od času obnovit,
-- dobrá ventilace: brýle by neměly být úplně utěsněné k obličeji bez větracích otvorů.
+- **větrací otvory** zakryté síťkou nebo pěnou: vzduch proudí kolem sklíčka, ale brýle dál těsně přiléhají a kulička neprojde.
 
 ## Pravidla na hrací ploše
 
 - Ochranu očí nikdy nesundávejte na herní ploše, ani když je hra přerušená. Sundat ji můžete jen v bezpečné zóně.
 - Pokud se vám brýle zamlží nebo rozbijí, zvedněte ruku, ohlaste se jako zasažený a odejděte do bezpečné zóny.
-- Poškozené nebo poškrábané zorníky vyměňte. Prasklina oslabuje odolnost.
+- Poškozená nebo poškrábaná sklíčka vyměňte. Prasklina oslabuje odolnost.
 
 ## Kde porovnat ceny
 
