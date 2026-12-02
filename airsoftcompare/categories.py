@@ -137,13 +137,13 @@ GROUPS: dict[str, tuple[str, str, list[str]]] = {
     "weapons": ("Guns", "🔫", ["pistols", "guns", "smgs", "shotguns", "snipers", "airguns", "grenades"]),
     "ammo": ("Magazines, BBs & gas", "📦", ["magazines", "bbs", "gas", "speedloaders"]),
     "sights": ("Optics & lights", "🔭", ["optics", "reddots", "lights", "lasers", "headlamps", "cleaning", "sightsother"]),
-    "upgrades": ("Parts & accessories", "⚙️", ["parts", "batteries", "chargers"]),
+    "upgrades": ("Parts & accessories", "⚙️", ["parts", "batteries", "chargers", "cables"]),
     "gear": ("Tactical gear", "🦺", ["vests", "pouches", "holsters", "slings"]),
     "protection": ("Protection", "🥽", ["masks", "eyewear", "helmets", "gloves"]),
     "apparel": ("Clothing & boots", "👕", [*(slug for slug, _, _, _ in CLOTHING_TYPES if slug != "clothing"), "clothing"]),
     "radios": ("Radios & headsets", "📻", ["comms"]),
     "food": ("Food", "🥫", ["food"]),
-    "misc": ("Other", "🧩", ["melee", "bows", "targets", "magnets", "books", "cables", "other"]),
+    "misc": ("Other", "🧩", ["melee", "bows", "targets", "magnets", "books", "other"]),
 }
 GROUP_OF = {sub: g for g, (_, _, subs) in GROUPS.items() for sub in subs}
 
