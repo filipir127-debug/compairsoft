@@ -370,7 +370,8 @@ a.zoom { cursor: pointer; }   /* a shop's photo that links to its product page *
 .qtile:hover { text-decoration: none; border-color: var(--link); }
 .qtile.on { border-color: var(--cta); box-shadow: inset 0 0 0 1px var(--cta); }
 .qimg { width: 36px; height: 36px; flex: none; display: grid; place-items: center; background: #fff; border-radius: 4px; overflow: hidden; }
-.qimg img { width: 100%; height: 100%; object-fit: contain; }
+.qimg { position: relative; }
+.qimg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; }   /* covers the icon under it */
 .qimg .ic { width: 20px; height: 20px; color: var(--brand-2); }
 :root[data-theme="dark"] .qtile { background: #1b2636; border-color: #2a3850; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .qtile { background: #1b2636; border-color: #2a3850; } }

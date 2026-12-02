@@ -1148,3 +1148,23 @@ def test_photo_link_shop_photos_link_to_its_product_page(tmp_path):
     cards = {p["p"]["t"]: p["p"] for f in (tmp_path / "dist/data/p").glob("*.json") for p in json.loads(f.read_text()).values()}
     assert cards["SSG10 A3 sniper rifle"]["il"] == "https://novritsch.example/p/1" and cards["SSG10 A3 sniper rifle"]["iw"] == "Novritsch"
     assert "il" not in cards["Glock 17 Gen5 GBB pistol"]
+
+
+def test_gun_spare_parts_and_named_magazines_leave_the_gun_lists():
+    from airsoftcompare.categories import categorize
+    for t in ["RA NPAS KIT pro GBB Marui M4", "WE-4168 GBBR guide rod [WE]", "WE-4168 GBBR complet nozzel [WE]",
+              "WE-4168 GBBR Bolt Carrier Assembly Set [WE]", "KJW M4 GBB Part No. 57 - Hammer Lock",
+              "HPA Konverzní kit Kythera SA, V2 pro M4/M16", "M1A1 Wood Conversion Kit [BattleAxe]"]:
+        assert categorize(t) == "parts", t
+    assert categorize("M4A1 MWS GBB, Magazine 35 BB [Tokyo Marui]") == "magazines"
+    for t in ["M4A1 Carbine, GBB, AGM", "AK-105 RAS Tactical, pažba MOE, ocel, Black, Cyma, CM.040I-A",
+              "M16 DMR, tlumič KAC, Black, Cyma Sport, CM.072", "Airsoftová zbraň M4A1 V3 - černá, celokov, GBBR, WE"]:
+        assert categorize(t) in ("guns", "smgs"), t   # gun names list their parts after commas
+    assert categorize("Z-Parts airsoftový ruční granát Typhoon GZ") == "grenades"   # a brand, not "parts"
+
+
+def test_hpa_guns_get_the_hpa_tile():
+    from airsoftcompare.export import _attrs
+    assert "pw:hpa" in _attrs("Airsoftová pistole HPA Sig SP2022, CyberGun", "pistols", 3000)
+    assert "pw:hpa" in _attrs("M4 SBR s Polarstar F2", "guns", 15000)
+    assert "pw:hpa" not in _attrs("Vzduchovka Crosman Inferno cal.4,5mm", "airguns", 3000)

@@ -454,7 +454,7 @@
   const tagVals = (prefix) => (p) => (p.a || []).filter((x) => x.startsWith(prefix)).map((x) => x.slice(prefix.length));
   // name, url param, values of a product, label of a value
   const DRILL_TYPES = ["pistols", "guns", "smgs", "shotguns", "snipers"];
-  const DRILL_POWERS = ["electric", "gas", "co2", "spring"];
+  const DRILL_POWERS = ["electric", "gas", "co2", "hpa", "spring"];
   const DRILL_PLATFORMS = ["ak", "m4", "mp5", "ww2", "bullpup", "mg"];
   const DRILL_VALUES = { power: DRILL_POWERS, platform: DRILL_PLATFORMS, airgun: ["rifle", "pistol", "pellets", "acc"],
     caliber: ["4.5", "5.0", "5.5", "6.35", "7.62", "9"],
@@ -700,7 +700,8 @@
     const photoOf = (sub) => safeUrl((m.catImages || {})[sub]) || "";
     // category tiles show the site's own drawing of the category (illustrations.svg)
     const drawing = (sub) => `<span class="qimg qill"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="${ILLU_SVG}#cat-${SUB_ILLU[sub] || "misc"}"/></svg></span>`;
-    const qimg = (img) => `<span class="qimg">${img ? `<img src="${esc(safeUrl(img))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : icon(ICONS[group], "ic")}</span>`;
+    // the category icon sits under the photo, so a photo that fails to load (an expired shop link) leaves the icon
+    const qimg = (img) => `<span class="qimg">${icon(ICONS[group], "ic")}${img ? `<img src="${esc(safeUrl(img))}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</span>`;
     let subTiles = group && GROUPS[group][2].length > 1 ? GROUPS[group][2].filter((sub) => m.counts[sub]).map((sub) =>
       `<a class="qtile ${c === sub ? "on" : ""}" href="${url({ cat: c === sub ? group : sub, page: "" })}">${drawing(sub)}${esc(catName(sub))}</a>`).join("") : "";
     // Guns go one step deeper per click: type > power (AEG, GBB, CO2, spring) > platform (AK, M4, …);
@@ -715,7 +716,13 @@
       const shownLabel = level === "power" ? (v) => t("tile." + v) : label;
       // photo from the whole category, not the filtered results, so it stays the same
       const pool = itemsCache.items.filter((y) => y.c === c);
-      const best = (v) => { let b = null; for (const y of pool) if ((y.a || []).includes(tag + v) && pic(y) && (!b || y.s > b.s || (y.s === b.s && y.p > b.p))) b = y; return b ? pic(b) : ""; };
+      // our own cached copies first (a shop's original link can expire), then the most compared product
+      const ours = (y) => (SITE.img || []).some((h) => pic(y).startsWith(h + "/"));
+      const rank = (y) => [ours(y) ? 1 : 0, y.s, y.p];
+      const better = (y, b) => { const [r, q] = [rank(y), rank(b)]; return r[0] - q[0] || r[1] - q[1] || r[2] - q[2]; };
+      // a photo many products share is a shop's "no image" placeholder: skip it
+      const uses = new Map(); for (const y of pool) { const u = pic(y); if (u) uses.set(u, (uses.get(u) || 0) + 1); }
+      const best = (v) => { let b = null; for (const y of pool) if ((y.a || []).includes(tag + v) && pic(y) && uses.get(pic(y)) < 4 && (!b || better(y, b) > 0)) b = y; return b ? pic(b) : ""; };
       subTiles = DRILL_VALUES[level].filter((v) => facetCounts[level].get(v)).map((v) => {
         const on = one(level) === v;
         return `<a class="qtile ${on ? "on" : ""}" href="${url({ [key]: on ? "" : v, page: "" })}">${qimg(best(v))}${esc(shownLabel(v))}</a>`;

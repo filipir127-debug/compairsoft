@@ -46,7 +46,7 @@ def _num(v):
     return int(r) if r == int(r) else r
 
 
-_POWER = [("hpa", r"\bhpa\b"), ("co2", r"\bco2\b"),
+_POWER = [("hpa", r"\b(hpa|polar ?star|wolverine)\b"), ("co2", r"\bco2\b"),
           ("gas", r"\b(gbbr?|gnb|plyn\w*|green ?gas|gas ?blow\w*)\b"),
           ("electric", r"\b(aeg|aep|ebb|etu|bldc|mosfet|elektri\w*|electric\w*|aster\w*|titan|eye ?trace|ecu|gate)\b"),
           ("spring", r"\b(manual\w*|manualn\w*|pruzin\w*|spring\w*|bolt ?action)\b")]
