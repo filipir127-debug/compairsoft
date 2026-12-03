@@ -6,6 +6,7 @@
   const app = document.getElementById("app");
   const PAGE_SIZE = 48;
   const LANGS = ["cs", "sk", "en", "de"];
+  const ARTICLE_LISTS = { cs: "/clanky/", sk: "/sk/clanky/", en: "/en/articles/", de: "/de/ratgeber/" };
 
   // ---------------------------------------------------------------- translations
   const T = {
@@ -266,6 +267,7 @@
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-ph]").forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
     document.querySelectorAll(".catbar [data-group] span").forEach((el) => { el.textContent = catName(el.parentElement.dataset.group); });
+    document.querySelectorAll('a[data-i18n="articles"]').forEach((a) => { a.href = ARTICLE_LISTS[lang] || "/clanky/"; });
     const sel = document.getElementById("lang");
     sel.value = lang; sel.setAttribute("aria-label", t("lang"));
     document.getElementById("theme").setAttribute("aria-label", t("theme"));
@@ -335,7 +337,11 @@
     cur = e.target.value; store("currency", cur); go(() => {});
   });
   document.getElementById("lang").addEventListener("change", (e) => {
-    lang = e.target.value; store("lang", lang); TR = {}; itemsCache.trKey = null; applyShell(); go(() => {});
+    lang = e.target.value; store("lang", lang);
+    // An article in another language is a page of its own: open it instead of translating around this one.
+    const other = document.body.dataset.page === "article" && document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`);
+    if (other) { location.href = new URL(other.href).pathname; return; }
+    TR = {}; itemsCache.trKey = null; applyShell(); go(() => {});
   });
   document.getElementById("theme").addEventListener("click", () => {
     const d = document.documentElement;

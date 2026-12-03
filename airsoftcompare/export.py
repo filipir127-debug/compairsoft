@@ -644,7 +644,8 @@ def export_site(cfg: dict, out: str | Path) -> None:
         f"- [Home]({site}/): search and categories\n"
         f"- [Deals of the week]({site}/slevy): price drops and products much cheaper in one shop (Czech)\n"
         f"- [Cheapest picks]({site}/nejlevnejsi/): cheapest beginner AEGs, 0.25 g BBs, CO2 and gas pistols and more (Czech)\n"
-        f"- [Articles]({site}/clanky/): buying guides – the first airsoft gun, AEG vs GBB vs CO2 vs HPA, BBs, LiPo batteries, eye protection (Czech)\n"
+        f"- [Articles]({site}/en/articles/): buying guides – the first airsoft gun, AEG vs GBB vs CO2 vs HPA, BBs, LiPo batteries, eye protection "
+        f"(also in [Czech]({site}/clanky/), [Slovak]({site}/sk/clanky/) and [German]({site}/de/ratgeber/))\n"
         f"- [Shops]({site}/shops): every compared shop and when its prices were last read\n"
         f"- [About & contact]({site}/about)\n\n"
         "## Categories\n\n"
@@ -672,7 +673,8 @@ def export_site(cfg: dict, out: str | Path) -> None:
         # matches "/" too, and Pages would send the header once per matching rule.
         + "".join(f"{path}\n  Cache-Control: public, max-age=0, must-revalidate\n{'' if path == '/index.html' else preconnect}"
                   for path in ("/", "/index.html", "/product", "/product/*", "/shops", "/privacy", "/about", "/404.html",
-                               "/slevy", "/nejlevnejsi", "/nejlevnejsi/", "/nejlevnejsi/*", "/clanky", "/clanky/", "/clanky/*"))
+                               "/slevy", "/nejlevnejsi", "/nejlevnejsi/", "/nejlevnejsi/*", "/clanky", "/clanky/", "/clanky/*",
+                               "/sk/clanky/", "/sk/clanky/*", "/en/articles/", "/en/articles/*", "/de/ratgeber/", "/de/ratgeber/*"))
         + "/data/*\n  Cache-Control: public, max-age=600\n"
         "/static/*\n  Cache-Control: public, max-age=31536000, immutable\n", encoding="utf-8")
     if settings.get("image_hosts"):  # always written, so the photo deploy steps find their folders

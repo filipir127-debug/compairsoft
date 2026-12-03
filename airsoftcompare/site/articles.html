@@ -1,17 +1,19 @@
 {% extends "base.html" %}
-{% block lang %}cs{% endblock %}
-{% block title %}Články o airsoftu – rady a návody | CompAirsoft{% endblock %}
-{% block description %}Rady a návody pro airsoft: jak vybrat první zbraň, rozdíly mezi AEG, GBB, CO2 a HPA, jaké kuličky a baterie koupit a jak si chránit oči.{% endblock %}
-{% block og_title %}Články o airsoftu – rady a návody{% endblock %}
-{% block canonical %}<link rel="canonical" href="{{ site_url }}/clanky/">{% endblock %}
-{% block og_url %}<meta property="og:url" content="{{ site_url }}/clanky/">{% endblock %}
+{% block lang %}{{ art_lang }}{% endblock %}
+{% block title %}{{ T.list_title }} | CompAirsoft{% endblock %}
+{% block description %}{{ T.list_desc }}{% endblock %}
+{% block og_title %}{{ T.list_title }}{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ site_url }}{{ list_path }}">{% endblock %}
+{% block alternates %}{% if alternates|length > 1 %}{% for l, u in alternates.items() %}<link rel="alternate" hreflang="{{ l }}" href="{{ site_url }}{{ u }}">{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ site_url }}{{ alternates.get('en') or alternates.get('cs') }}">{% endif %}{% endblock %}
+{% block og_url %}<meta property="og:url" content="{{ site_url }}{{ list_path }}">{% endblock %}
 {% block content %}
-<div class="promo article">
-  <nav class="crumbs"><a href="/">CompAirsoft</a> › Články</nav>
-  <h1>Články o airsoftu</h1>
-  <p class="lead">Rady a návody, které píšeme pro hráče: co koupit, na co si dát pozor a jak vybrat výbavu, aby sloužila. U každého článku najdete odkazy na srovnání cen v českých obchodech.</p>
+<div class="promo article" lang="{{ art_lang }}" data-art-lang="{{ art_lang }}">
+  <nav class="crumbs"><a href="/">CompAirsoft</a> › {{ T.articles }}</nav>
+  <h1>{{ T.list_h1 }}</h1>
+  <p class="lead">{{ T.list_lead }}</p>
   <div class="article-list">{% for a in articles %}
-    <a class="article-card" href="/clanky/{{ a.slug }}"><h2>{{ a.title }}</h2><p>{{ a.description }}</p><span class="muted">{{ a.published.day }}. {{ a.published.month }}. {{ a.published.year }} · čtení na {{ ((a.words / 200)|round(0, "ceil"))|int }} min</span></a>
+    <a class="article-card" href="{{ a.path }}"><h2>{{ a.title }}</h2><p>{{ a.description }}</p><span class="muted">{{ fmt_date(a.published, art_lang) }} · {{ T.read.format(n=((a.words / 200)|round(0, "ceil"))|int) }}</span></a>
   {% endfor %}</div>
+  {% if alternates|length > 1 %}<p class="muted art-langs">{% for l, u in alternates.items() if l != art_lang %}<a href="{{ u }}" hreflang="{{ l }}" lang="{{ l }}">{{ lang_names[l] }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
 </div>
 {% endblock %}

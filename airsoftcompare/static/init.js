@@ -14,8 +14,8 @@
   var nav = (navigator.language || "en").slice(0, 2).toLowerCase();
   // Homepage: the category bar starts hidden (it slides in once the category tiles scroll away).
   if (location.pathname === "/" && !location.search) d.classList.add("home-start");
-  // Search engines' crawlers report English; they get the site's main language, Czech, the same pages
-  // a Czech visitor sees (people still get their browser's language).
-  if (/bot|crawl|spider|slurp|seznam/i.test(navigator.userAgent)) nav = "cs";
+  // Search engines' crawlers report English; they get the page's own language (Czech, except for the
+  // translated articles), the same page a Czech visitor sees (people still get their browser's language).
+  if (/bot|crawl|spider|slurp|seznam/i.test(navigator.userAgent)) nav = d.lang || "cs";
   d.lang = l || (["cs", "sk", "de", "en"].indexOf(nav) >= 0 ? nav : "en");
 })();

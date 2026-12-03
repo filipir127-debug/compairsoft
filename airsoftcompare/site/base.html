@@ -8,6 +8,7 @@
   <meta name="seznam-wmt" content="dJGgsrPJ3txSUBbKZbMPWaRdmJTFlQQL">
   {% if boot_head %}<script>{{ boot_head|safe }}</script>{% else %}<script src="/static/init.js?v={{ version }}"></script>{% endif %}
   {% block canonical %}{% endblock %}
+  {% block alternates %}{% endblock %}
   <meta property="og:site_name" content="CompAirsoft">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{% block og_title %}CompAirsoft – porovnání cen airsoftu v českých obchodech{% endblock %}">

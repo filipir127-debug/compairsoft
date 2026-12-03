@@ -1172,25 +1172,30 @@ def test_hpa_guns_get_the_hpa_tile():
 
 def test_articles_render_safely_and_link_only_to_real_pages():
     import re
-    from airsoftcompare.articles import load, render
+    from airsoftcompare.articles import render
     from airsoftcompare.categories import GROUP_OF, GROUPS
     from airsoftcompare.promo import GUIDES
     body, heads = render("## Nadpis\n\nText <script>x</script> **tučně** [ok](/?cat=bbs) [zlé](javascript:alert(1))\n\n- a\n- b\n\n> tip\n\n| A | B |\n|---|---|\n| 1 | 2 |")
     assert "<script>" not in body and "&lt;script&gt;" in body and "javascript:" not in body
     assert '<a href="/?cat=bbs">ok</a>' in body and "<strong>tučně</strong>" in body and heads == ["Nadpis"]
     assert "<ul><li>a</li><li>b</li></ul>" in body and '<aside class="tip">tip</aside>' in body and "<td>1</td>" in body
-    articles = load()
-    assert len(articles) >= 5
-    slugs = {a.slug for a in articles}
+    from airsoftcompare.articles import LANGS, load_all
+    by_lang = load_all()
+    assert set(by_lang) == set(LANGS) and len(by_lang["cs"]) >= 5
+    keys = {a.key for a in by_lang["cs"]}
     cats = set(GROUP_OF) | set(GROUPS)
-    for a in articles:
-        assert a.title and 50 <= len(a.description) <= 300 and a.words > 400, a.slug
-        for href in re.findall(r'href="([^"]+)"', a.body):
-            if href.startswith("/clanky/"):
-                assert href.removeprefix("/clanky/") in slugs, (a.slug, href)
-            elif href.startswith("/nejlevnejsi/"):
-                assert href.removeprefix("/nejlevnejsi/") in {g.slug for g in GUIDES}, (a.slug, href)
-            elif href.startswith("/?"):
-                assert re.search(r"cat=([a-z]+)", href).group(1) in cats, (a.slug, href)
-            else:
-                raise AssertionError((a.slug, href))
+    for lang, articles in by_lang.items():
+        assert {a.key for a in articles} == keys, lang  # every article in every language
+        paths = {a.path for a in articles}
+        for a in articles:
+            assert a.title and 50 <= len(a.description) <= 300 and a.words > 400, (lang, a.slug)
+            assert set(a.translations) == set(LANGS), (lang, a.slug)
+            for href in re.findall(r'href="([^"]+)"', a.body):
+                if href.startswith(LANGS[lang][1]):
+                    assert href in paths, (lang, a.slug, href)  # links to an article in the same language
+                elif href.startswith("/nejlevnejsi/"):
+                    assert lang in ("cs", "sk") and href.removeprefix("/nejlevnejsi/") in {g.slug for g in GUIDES}, (a.slug, href)
+                elif href.startswith("/?"):
+                    assert re.search(r"cat=([a-z]+)", href).group(1) in cats, (a.slug, href)
+                else:
+                    raise AssertionError((lang, a.slug, href))

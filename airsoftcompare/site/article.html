@@ -1,24 +1,26 @@
 {% extends "base.html" %}
-{% block lang %}cs{% endblock %}
+{% block lang %}{{ art_lang }}{% endblock %}
 {% block title %}{{ a.title }} – CompAirsoft{% endblock %}
 {% block description %}{{ a.description }}{% endblock %}
 {% block og_title %}{{ a.title }}{% endblock %}
-{% block canonical %}<link rel="canonical" href="{{ site_url }}/clanky/{{ a.slug }}">{% endblock %}
-{% block og_url %}<meta property="og:url" content="{{ site_url }}/clanky/{{ a.slug }}">{% endblock %}
+{% block canonical %}<link rel="canonical" href="{{ site_url }}{{ a.path }}">{% endblock %}
+{% block alternates %}{% if alternates|length > 1 %}{% for l, u in alternates.items() %}<link rel="alternate" hreflang="{{ l }}" href="{{ site_url }}{{ u }}">{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ site_url }}{{ alternates.get('en') or alternates.get('cs') }}">{% endif %}{% endblock %}
+{% block og_url %}<meta property="og:url" content="{{ site_url }}{{ a.path }}">{% endblock %}
 {% block jsonld %}<script type="application/ld+json">{{ {"@context": "https://schema.org", "@type": "Article", "headline": a.title, "description": a.description,
-  "datePublished": a.published.isoformat(), "dateModified": a.updated.isoformat(), "inLanguage": "cs",
-  "mainEntityOfPage": site_url ~ "/clanky/" ~ a.slug, "image": site_url ~ "/og-image.png?v=3",
+  "datePublished": a.published.isoformat(), "dateModified": a.updated.isoformat(), "inLanguage": art_lang,
+  "mainEntityOfPage": site_url ~ a.path, "image": site_url ~ "/og-image.png?v=3",
   "author": {"@type": "Organization", "name": "CompAirsoft", "url": site_url ~ "/about"},
   "publisher": {"@type": "Organization", "name": "CompAirsoft", "logo": {"@type": "ImageObject", "url": site_url ~ "/icon-512.png"}}}|tojson }}</script>{% endblock %}
 {% block content %}
-<article class="promo article">
-  <nav class="crumbs"><a href="/">CompAirsoft</a> › <a href="/clanky/">Články</a></nav>
+<article class="promo article" lang="{{ art_lang }}" data-art-lang="{{ art_lang }}">
+  <nav class="crumbs"><a href="/">CompAirsoft</a> › <a href="{{ a.path.rsplit('/', 1)[0] }}/">{{ T.articles }}</a></nav>
   <h1>{{ a.title }}</h1>
-  <p class="muted">{{ a.published.day }}. {{ a.published.month }}. {{ a.published.year }}{% if a.updated != a.published %} · aktualizováno {{ a.updated.day }}. {{ a.updated.month }}. {{ a.updated.year }}{% endif %} · čtení na {{ ((a.words / 200)|round(0, "ceil"))|int }} min</p>
+  <p class="muted">{{ fmt_date(a.published, art_lang) }}{% if a.updated != a.published %} · {{ T.updated }} {{ fmt_date(a.updated, art_lang) }}{% endif %} · {{ T.read.format(n=((a.words / 200)|round(0, "ceil"))|int) }}</p>
   <p class="lead">{{ a.description }}</p>
-  {% if a.headings|length > 2 %}<nav class="toc" aria-label="Obsah"><b>V článku:</b> {% for h in a.headings %}{{ h }}{% if not loop.last %} · {% endif %}{% endfor %}</nav>{% endif %}
+  {% if a.headings|length > 2 %}<nav class="toc" aria-label="{{ T.toc }}"><b>{{ T.in }}</b> {% for h in a.headings %}{{ h }}{% if not loop.last %} · {% endif %}{% endfor %}</nav>{% endif %}
   <div class="article-body">{{ a.body|safe }}</div>
-  {% if others %}<h2>Další články</h2>
-  <ul class="guide-list">{% for o in others %}<li><a href="/clanky/{{ o.slug }}">{{ o.title }}</a></li>{% endfor %}</ul>{% endif %}
+  {% if alternates|length > 1 %}<p class="muted art-langs">{{ T.also }} {% for l, u in alternates.items() if l != art_lang %}<a href="{{ u }}" hreflang="{{ l }}" lang="{{ l }}">{{ lang_names[l] }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  {% if others %}<h2>{{ T.more }}</h2>
+  <ul class="guide-list">{% for o in others %}<li><a href="{{ o.path }}">{{ o.title }}</a></li>{% endfor %}</ul>{% endif %}
 </article>
 {% endblock %}
