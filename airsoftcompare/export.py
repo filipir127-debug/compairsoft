@@ -654,6 +654,20 @@ def export_site(cfg: dict, out: str | Path) -> None:
         f"Each product has a page at {site}/product/<id> with every shop's price, stock and price history. "
         f"All of them are listed in {site}/sitemap.xml.\n", encoding="utf-8")
     (out / "_redirects").write_text("/product/*  /product  200\n", encoding="utf-8")
+    # /product/<id> through a small worker that gives the shell the product's own title, description and
+    # a plain summary for search engines (static/product_worker.js); every other address stays static.
+    # _headers may not reach responses a worker sends, so it sets the same page headers itself.
+    page_headers = {"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
+                    "Referrer-Policy": "strict-origin-when-cross-origin",
+                    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+                    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+                    "Cross-Origin-Opener-Policy": "same-origin", "Content-Security-Policy": page_csp,
+                    "Cache-Control": "public, max-age=0, must-revalidate"}
+    worker = (HERE / "static" / "product_worker.js").read_text(encoding="utf-8")
+    for key, value in (("NAMES", cs_names), ("GROUP_OF", GROUP_OF), ("SITE", site), ("HEADERS", page_headers)):
+        worker = worker.replace(f"/*{key}*/" + ("{}" if key != "SITE" else '"https://www.compairsoft.eu"'), "/*" + key + "*/" + json.dumps(value, ensure_ascii=False), 1)
+    (out / "_worker.js").write_text(worker, encoding="utf-8")
+    (out / "_routes.json").write_text(json.dumps({"version": 1, "include": ["/product/*"], "exclude": []}), encoding="utf-8")
     hosts = [h for h in (settings.get("image_hosts") or []) if safe_url(h)][:3]
     preconnect = f"  Link: {', '.join(f'<{h.rstrip(chr(47))}>; rel=preconnect' for h in hosts)}\n" if hosts else ""
     (out / "_headers").write_text(

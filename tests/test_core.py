@@ -580,6 +580,12 @@ def test_llms_txt_and_no_cors_wildcard(tmp_path):
     llms = (tmp_path / "dist/llms.txt").read_text()
     assert llms.startswith("# CompAirsoft\n\n> ") and "https://www.example.cz/slevy" in llms and "/?cat=weapons" in llms
     assert (tmp_path / "dist/_headers").read_text().startswith("/*\n  ! Access-Control-Allow-Origin\n")
+    # Product pages go through the worker (only them), which has its settings filled in and the page headers.
+    import json as _json
+    assert _json.loads((tmp_path / "dist/_routes.json").read_text()) == {"version": 1, "include": ["/product/*"], "exclude": []}
+    worker = (tmp_path / "dist/_worker.js").read_text()
+    assert '/*SITE*/"https://www.example.cz"' in worker and '/*NAMES*/{"' in worker and '"bbs": "ammo"' in worker
+    assert '"Content-Security-Policy": "' in worker and "/*HEADERS*/{}" not in worker
 
 
 def test_export_writes_shop_lists_and_top_list(tmp_path):
